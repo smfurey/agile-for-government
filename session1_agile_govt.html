@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 1 — What is agile and why does government care?</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;padding:24px 16px}
+.page{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:28px 28px 40px;border:1px solid #e0ddd5}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#EEEDFE;color:#3C3489;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;margin-bottom:14px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#7F77DD}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.meta{font-size:13px;color:#6b6960;margin:0 0 24px;display:flex;gap:12px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #e8e6e0;margin:22px 0}
+.slbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9c9a92;margin:0 0 10px}
+.objs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:22px}
+.obj{background:#EEEDFE;border-radius:8px;padding:11px 13px}
+.obj-n{font-size:11px;font-weight:600;color:#534AB7;margin:0 0 4px}
+.obj-t{font-size:12px;color:#3C3489;margin:0;line-height:1.45}
+.gb{margin-bottom:20px}
+.gb h3{font-size:16px;font-weight:600;margin:0 0 9px}
+.gb p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 9px}
+.gb p:last-child{margin:0}
+.pq{border-left:3px solid #7F77DD;padding:9px 15px;margin:12px 0;background:#EEEDFE;border-radius:0 8px 8px 0}
+.pq p{font-size:14px;color:#3C3489;margin:0;font-style:italic;line-height:1.55}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.compare-card{border-radius:8px;padding:12px 14px;border:1px solid #e0ddd5}
+.compare-card h4{font-size:12px;font-weight:600;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.compare-card ul{margin:0;padding-left:16px}
+.compare-card li{font-size:13px;line-height:1.6;margin-bottom:3px}
+.compare-card.trad{background:#FAEEDA;border-color:#EF9F27}
+.compare-card.trad h4{color:#633806}
+.compare-card.trad li{color:#854F0B}
+.compare-card.agile{background:#E1F5EE;border-color:#5DCAA5}
+.compare-card.agile h4{color:#085041}
+.compare-card.agile li{color:#0F6E56}
+.card{background:#f8f7f4;border:1px solid #e0ddd5;border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.card p{font-size:14px;color:#4a4a48;margin:0;line-height:1.65}
+.myth-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #e8e6e0}
+.myth-item:last-child{border-bottom:none}
+.myth-label{font-size:11px;font-weight:600;padding:2px 8px;border-radius:10px;white-space:nowrap;margin-top:2px;flex-shrink:0}
+.myth-label.myth{background:#FCEBEB;color:#791F1F}
+.myth-text{font-size:13px;color:#4a4a48;line-height:1.6;margin:0}
+.myth-text strong{font-weight:600;color:#1a1a1a}
+.tab-bar{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid #e0ddd5}
+.tab{font-size:14px;padding:8px 13px;cursor:pointer;color:#6b6960;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .15s}
+.tab:hover{color:#1a1a1a}
+.tab.active{color:#1a1a1a;border-bottom-color:#7F77DD;font-weight:600}
+.tp{display:none}
+.tp.active{display:block}
+.slide{background:#fff;border:1px solid #e0ddd5;border-radius:12px;padding:15px 17px;margin-bottom:8px}
+.sln{font-size:11px;color:#9c9a92;font-weight:600;margin:0 0 4px}
+.slt{font-size:15px;font-weight:600;margin:0 0 7px}
+.sln2{font-size:13px;color:#4a4a48;line-height:1.6;margin:0}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:8px;border:1px solid #e0ddd5;cursor:pointer;font-size:14px;color:#4a4a48;background:#fff;line-height:1.5;margin-bottom:6px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b0ada5;background:#f8f7f4}
+.opt.sc{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt.sw{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.opt.rv{background:#EAF3DE;border-color:#639922;color:#27500A}
+.ol{font-size:12px;font-weight:600;min-width:17px;padding-top:1px;flex-shrink:0}
+.qb{margin-bottom:20px}
+.qt{font-size:14px;font-weight:600;margin:0 0 9px;line-height:1.5}
+.qn{color:#9c9a92;font-weight:400}
+.fb{font-size:13px;margin:7px 0 0;padding:10px 11px;border-radius:8px;line-height:1.5}
+.fb.correct{background:#EAF3DE;color:#27500A}
+.fb.wrong{background:#FCEBEB;color:#791F1F}
+.sbg{height:8px;background:#f0ede8;border-radius:4px;overflow:hidden;border:1px solid #e0ddd5;margin:14px 0 6px}
+.sbf{height:100%;background:#7F77DD;border-radius:4px;transition:width .5s}
+.ss{font-size:14px;color:#4a4a48;margin:0}
+.rb{font-size:13px;padding:5px 13px;border-radius:8px;border:1px solid #d0cdc5;background:#fff;color:#4a4a48;cursor:pointer;margin-top:4px}
+.rb:hover{background:#f8f7f4}
+@media(max-width:600px){.objs{grid-template-columns:1fr 1fr}.compare-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="badge"><div class="dot"></div>Session 1 of 8</div>
+  <h1>What is agile — and why does government care?</h1>
+  <div class="meta"><span>Phase 1: Foundations</span><span>·</span><span>15 min</span><span>·</span><span>All staff and managers</span></div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('guide',this)">Written guide</button>
+    <button class="tab" onclick="showTab('slides',this)">Slide deck outline</button>
+    <button class="tab" onclick="showTab('quiz',this)">Knowledge check</button>
+  </div>
+
+  <div id="tab-guide" class="tp active">
+    <div class="slbl">Learning objectives</div>
+    <div class="objs">
+      <div class="obj"><div class="obj-n">Objective 1</div><p class="obj-t">Explain the core values of agile in plain language</p></div>
+      <div class="obj"><div class="obj-n">Objective 2</div><p class="obj-t">Describe how agile applies to program and policy work</p></div>
+      <div class="obj"><div class="obj-n">Objective 3</div><p class="obj-t">Identify why traditional approaches struggle with change</p></div>
+      <div class="obj"><div class="obj-n">Objective 4</div><p class="obj-t">Bust three common myths about agile in government</p></div>
+    </div>
+    <hr>
+    <div class="slbl">Guide content</div>
+
+    <div class="gb">
+      <h3>So what is agile, really?</h3>
+      <p>Agile is not a software thing. It started in the technology world, but its core idea is much simpler and far more universal: <em>plan enough to start, learn as you go, and adjust when reality differs from the plan.</em></p>
+      <p>In 2001, a group of software developers wrote the Agile Manifesto — a short document expressing four core values. Translated into program and policy terms, those values say:</p>
+      <div class="pq"><p>Working programs and services delivered to citizens matter more than comprehensive documentation. Responding to a minister's changed priorities matters more than rigidly following the original plan.</p></div>
+      <p>That probably sounds familiar. Government work has always required this kind of judgment. Agile simply gives it a name, a structure, and a set of practices to make it repeatable.</p>
+    </div>
+
+    <div class="gb">
+      <h3>Why does the traditional approach struggle?</h3>
+      <p>The traditional project management approach — often called "waterfall" — works by completing each phase fully before starting the next: plan everything, get approval, execute, deliver. This works well when requirements are stable and the end state is clear from the beginning.</p>
+      <p>Program delivery and policy development rarely look like that. A policy proposal reaches Cabinet with the world having already shifted. A program is approved with one set of eligibility criteria and delivered with another. Consultation surfaces community needs that were not anticipated at the design stage.</p>
+      <div class="compare-grid">
+        <div class="compare-card trad">
+          <h4>Traditional approach</h4>
+          <ul>
+            <li>Plan fully before acting</li>
+            <li>Change = delay and cost</li>
+            <li>Stakeholders consulted once, early</li>
+            <li>Success measured at the end</li>
+            <li>Problems surface late</li>
+          </ul>
+        </div>
+        <div class="compare-card agile">
+          <h4>Agile approach</h4>
+          <ul>
+            <li>Plan enough to start; refine as you go</li>
+            <li>Change = expected and managed</li>
+            <li>Stakeholders involved continuously</li>
+            <li>Progress visible at every stage</li>
+            <li>Problems surface early, when cheaper to fix</li>
+          </ul>
+        </div>
+      </div>
+      <p>Neither approach is universally superior. When requirements will change — and in government, they often will — agile gives teams a structured way to adapt without chaos.</p>
+    </div>
+
+    <div class="gb">
+      <h3>What does agile look like in program and policy work?</h3>
+      <p>Rather than planning an entire program design before any delivery begins, an agile team might:</p>
+      <div class="card"><p>Run a short, focused work cycle (a "sprint") of two to four weeks with a defined, achievable goal — for example, completing a stakeholder consultation framework or drafting the first version of eligibility criteria for internal review.</p></div>
+      <div class="card"><p>At the end of that cycle, review what was completed, gather feedback from the people who will use or be affected by the work, and incorporate that learning into the next cycle's plan.</p></div>
+      <div class="card"><p>Hold a brief team retrospective to ask: what worked well, what didn't, and what will we do differently next time? This is the engine of continuous improvement.</p></div>
+      <p>Over time, this creates a rhythm of small, reviewable pieces of work rather than one large, high-stakes deliverable at the end.</p>
+    </div>
+
+    <div class="gb">
+      <h3>Three myths — and the reality</h3>
+      <div class="myth-item">
+        <span class="myth-label myth">Myth</span>
+        <p class="myth-text"><strong>"Agile means no planning."</strong> Agile teams plan constantly — they just plan in shorter horizons. A sprint starts with a planning session. The team maintains a prioritized list of all work to be done. The difference is that detailed plans are made close to execution, when information is more reliable.</p>
+      </div>
+      <div class="myth-item">
+        <span class="myth-label myth">Myth</span>
+        <p class="myth-text"><strong>"Agile doesn't work with approval processes."</strong> It does — but approvals become checkpoints within a delivery rhythm, not the trigger for all work to begin. A sprint can be designed specifically to produce a deliverable that satisfies an approval gate: a business case, a policy options paper, a program design document.</p>
+      </div>
+      <div class="myth-item">
+        <span class="myth-label myth">Myth</span>
+        <p class="myth-text"><strong>"Agile means everything changes all the time."</strong> Agile provides structure for managing change, not permission for unlimited scope creep. Changes are assessed, prioritized, and worked into the plan — they don't interrupt work mid-cycle without a deliberate decision to do so.</p>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>Key takeaway</h3>
+      <div class="pq"><p>Agile is a mindset and a set of practices for delivering value incrementally and responding to change without losing direction. In government program and policy work, it is a way of building in the flexibility that the work already demands — and making it visible, structured, and repeatable.</p></div>
+    </div>
+  </div>
+
+  <div id="tab-slides" class="tp">
+    <div class="slbl">Slide deck — facilitator outline (8 slides, ~20 min facilitated)</div>
+    <div class="slide"><div class="sln">Slide 1 — Title</div><div class="slt">Agile in government: what it is and why it matters</div><p class="sln2">Opening slide. Session 1 of 8. 15 min self-paced / 20 min facilitated. All staff and managers. Facilitator note: start by asking participants "has your team ever had to change direction mid-project?" — a brief show of hands sets the tone.</p></div>
+    <div class="slide"><div class="sln">Slide 2 — Hook</div><div class="slt">A familiar situation</div><p class="sln2">Present a brief scenario: a policy team has spent four months developing a program framework. Three weeks before launch, a new ministerial priority shifts the target population. Show two responses: a team with no process for this (chaos, overtime, delays) vs. a team with an agile rhythm in place (replanning session, adjusted backlog, sprint reset). No jargon yet — just the contrast.</p></div>
+    <div class="slide"><div class="sln">Slide 3 — Core concept</div><div class="slt">What agile actually means</div><p class="sln2">Introduce the four Agile Manifesto values, translated for government. Keep them on screen as a reference card. Emphasize that this is a mindset, not a software tool. Avoid the word "sprint" here — introduce it in Session 2 once the values are established.<ul style="margin:6px 0 0;padding-left:16px"><li style="font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px">Working outcomes over exhaustive documentation</li><li style="font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px">Collaboration with stakeholders over contract negotiation</li><li style="font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px">Responding to change over following a fixed plan</li><li style="font-size:13px;color:#4a4a48;line-height:1.6">People and interactions over processes and tools</li></ul></p></div>
+    <div class="slide"><div class="sln">Slide 4 — Comparison</div><div class="slt">Traditional vs. agile: a side-by-side</div><p class="sln2">Use a simple two-column table. Left: traditional waterfall (plan everything → approve → execute → deliver → evaluate). Right: agile cycle (plan a small piece → do → review → learn → repeat). Key message: neither is wrong — the question is which fits the certainty level of your work. Facilitator: invite participants to place their current projects on a spectrum.</p></div>
+    <div class="slide"><div class="sln">Slide 5 — Application</div><div class="slt">Agile in program and policy work: what it looks like</div><p class="sln2">Three concrete examples. (1) A grants program team using two-week cycles to develop and test eligibility criteria with sample applicants before finalizing. (2) A policy team running iterative drafts of a regulatory proposal with staged internal review. (3) A service delivery team using fortnightly check-ins to surface delivery barriers before they become escalations. Facilitator: ask participants which example resonates most with their own context.</p></div>
+    <div class="slide"><div class="sln">Slide 6 — Myth-busting</div><div class="slt">Three things agile is not</div><p class="sln2">Present each myth as a card that flips to the reality. Myths: "no planning," "incompatible with approvals," "constant chaos." Facilitator note: leave two minutes for participants to share myths they have heard in their own teams.</p></div>
+    <div class="slide"><div class="sln">Slide 7 — Reflection</div><div class="slt">Where could your team use more agility?</div><p class="sln2">A guided reflection prompt. Ask participants to think of one current or recent project where: (a) requirements changed after work had started, (b) problems were discovered late, or (c) stakeholder input came too late to influence the design. These are the agile entry points. Facilitator: give 90 seconds of silent reflection, then invite two or three brief shares.</p></div>
+    <div class="slide"><div class="sln">Slide 8 — Close and preview</div><div class="slt">What's next</div><p class="sln2">Summarize the session's key message in one sentence. Preview Session 2 (sprints, backlogs, and iterations) — "now that we know why, next session we look at how." Direct participants to the knowledge check before the next session. Allow two to three minutes for questions.</p></div>
+  </div>
+
+  <div id="tab-quiz" class="tp">
+    <div class="slbl">Knowledge check — 5 questions</div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q1. </span>Which of the following best describes the core idea of agile?</p>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">A</span>Plan everything in detail before any work begins, then execute without deviation.</div>
+      <div class="opt" onclick="ans(this,0,true)"><span class="ol">B</span>Work in short cycles, review progress, learn from feedback, and adjust the plan as needed.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">C</span>Skip planning entirely and respond to problems as they arise.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">D</span>Deliver the full scope of work in one final release at the end of the project.</div>
+      <div class="fb" id="fb0"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q2. </span>A policy team is six weeks into developing a new regulatory framework when the minister announces a shift in policy direction. Under an agile approach, what is the most appropriate first response?</p>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">A</span>Continue with the original plan to avoid disrupting the project timeline.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">B</span>Restart the entire project from the beginning.</div>
+      <div class="opt" onclick="ans(this,1,true)"><span class="ol">C</span>Hold a replanning session to assess what work remains valid, reprioritize the backlog, and reset the next cycle's focus.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">D</span>Wait for written confirmation of the new direction before taking any action.</div>
+      <div class="fb" id="fb1"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q3. </span>Which of the following is a genuine advantage of traditional waterfall project management?</p>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">A</span>It handles changing requirements well.</div>
+      <div class="opt" onclick="ans(this,2,true)"><span class="ol">B</span>It works well when requirements are stable and the end state is clearly defined from the outset.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">C</span>It surfaces problems earlier than agile.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">D</span>It requires less documentation than agile methods.</div>
+      <div class="fb" id="fb2"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q4. </span>"Agile is incompatible with government approval processes." This statement is:</p>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">A</span>True — formal approvals require all work to be planned before it begins.</div>
+      <div class="opt" onclick="ans(this,3,true)"><span class="ol">B</span>False — approval gates can be built into the agile delivery rhythm as sprint milestones.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">C</span>True — agile was designed for private sector environments only.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">D</span>False — agile eliminates the need for formal approvals altogether.</div>
+      <div class="fb" id="fb3"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q5. </span>Which scenario is the best example of agile thinking applied to program delivery?</p>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">A</span>A grants team designs full eligibility criteria, approval process, and applicant guide before consulting any stakeholders.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">B</span>A program manager delays delivery until all possible policy scenarios have been analysed and documented.</div>
+      <div class="opt" onclick="ans(this,4,true)"><span class="ol">C</span>A program team develops a draft eligibility framework, tests it with a small group of intended applicants, gathers feedback, and refines it before finalizing.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">D</span>A delivery team skips internal review steps to move faster toward the launch date.</div>
+      <div class="fb" id="fb4"></div>
+    </div>
+
+    <div id="score-area" style="display:none;margin-top:16px">
+      <div class="sbg"><div class="sbf" id="sbf" style="width:0%"></div></div>
+      <p class="ss" id="stxt"></p>
+      <button class="rb" onclick="resetQ()">Reset quiz</button>
+    </div>
+  </div>
+</div>
+<script>
+var fbs=[
+  {c:"Correct. Agile is built around short cycles of work, review, and adjustment — not exhaustive upfront planning or skipping planning altogether.",w:"Not quite. Agile is neither about exhaustive upfront planning nor about skipping planning. It emphasizes short, structured cycles with regular review and adjustment."},
+  {c:"Correct. An agile team's first response to a significant change is a structured replanning session — not ignoring the change or restarting from scratch.",w:"Not quite. Agile doesn't mean ignoring change or restarting entirely. The appropriate response is a structured replanning session to assess what remains valid and reset priorities."},
+  {c:"Correct. Waterfall works best when requirements are stable and well-understood from the start. It is not designed for environments where change is frequent.",w:"Not quite. Waterfall's strength is in stable, well-defined projects — not in handling change. Agile surfaces problems earlier than waterfall, not the other way around."},
+  {c:"Correct. Agile is compatible with formal approval processes. Sprints can be planned specifically to produce the deliverables required at approval gates.",w:"Not quite. Agile does not eliminate approvals, nor is it incompatible with them. Approval gates can be integrated into the agile delivery rhythm as sprint milestones."},
+  {c:"Correct. Testing a draft with real users and refining based on feedback is a textbook example of iterative, agile delivery — working in cycles with real-world input.",w:"Not quite. The agile approach involves working in short cycles with real-world feedback built in. Neither delaying for exhaustive analysis nor skipping review steps reflects agile values."}
+];
+var answered=new Array(5).fill(false),scores=new Array(5).fill(null);
+function ans(el,q,correct){
+  if(answered[q])return;
+  answered[q]=true;scores[q]=correct;
+  var opts=el.parentElement.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    var h=o.getAttribute('onclick')||'';
+    var isThis=(o===el),isCorrect=h.indexOf(',true)')>-1;
+    if(isThis&&correct)o.classList.add('sc');
+    else if(isThis&&!correct)o.classList.add('sw');
+    else if(!correct&&isCorrect)o.classList.add('rv');
+  });
+  var fb=document.getElementById('fb'+q);
+  fb.textContent=correct?fbs[q].c:fbs[q].w;
+  fb.className='fb '+(correct?'correct':'wrong');
+  if(answered.every(function(a){return a;}))showScore();
+}
+function showScore(){
+  var t=scores.filter(function(s){return s===true;}).length,pct=Math.round(t/5*100);
+  document.getElementById('sbf').style.width=pct+'%';
+  var m=t===5?'Excellent — full marks! You are ready for Session 2.':t>=4?'Great work. Review any questions you missed before moving on.':t>=3?'Good effort. Re-read the guide sections for the concepts you missed.':'Consider re-reading the written guide and trying again before moving to Session 2.';
+  document.getElementById('stxt').textContent='You scored '+t+' out of 5 ('+pct+'%). '+m;
+  document.getElementById('score-area').style.display='block';
+}
+function resetQ(){
+  answered=new Array(5).fill(false);scores=new Array(5).fill(null);
+  document.querySelectorAll('.opt').forEach(function(o){o.className='opt';});
+  document.querySelectorAll('.fb').forEach(function(f){f.textContent='';f.className='fb';});
+  document.getElementById('score-area').style.display='none';
+  document.getElementById('sbf').style.width='0%';
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

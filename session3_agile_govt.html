@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 3 — Hybrid agile/waterfall: living in both worlds</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;padding:24px 16px}
+.page{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:28px 28px 40px;border:1px solid #e0ddd5}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#EEEDFE;color:#3C3489;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;margin-bottom:14px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#7F77DD}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.meta{font-size:13px;color:#6b6960;margin:0 0 24px;display:flex;gap:12px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #e8e6e0;margin:22px 0}
+.slbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9c9a92;margin:0 0 10px}
+.objs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:22px}
+.obj{background:#EEEDFE;border-radius:8px;padding:11px 13px}
+.obj-n{font-size:11px;font-weight:600;color:#534AB7;margin:0 0 4px}
+.obj-t{font-size:12px;color:#3C3489;margin:0;line-height:1.45}
+.gb{margin-bottom:20px}
+.gb h3{font-size:16px;font-weight:600;margin:0 0 9px}
+.gb p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 9px}
+.gb p:last-child{margin:0}
+.pq{border-left:3px solid #7F77DD;padding:9px 15px;margin:12px 0;background:#EEEDFE;border-radius:0 8px 8px 0}
+.pq p{font-size:14px;color:#3C3489;margin:0;font-style:italic;line-height:1.55}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.col-card{border-radius:8px;padding:13px 15px;border:1px solid #e0ddd5}
+.col-card h4{font-size:13px;font-weight:600;margin:0 0 8px}
+.col-card ul{margin:0;padding-left:16px}
+.col-card li{font-size:13px;line-height:1.6;margin-bottom:3px}
+.col-card.wfall{background:#FAEEDA;border-color:#EF9F27}
+.col-card.wfall h4{color:#633806}
+.col-card.wfall li{color:#854F0B}
+.col-card.agile{background:#E1F5EE;border-color:#5DCAA5}
+.col-card.agile h4{color:#085041}
+.col-card.agile li{color:#0F6E56}
+.phase-strip{margin:14px 0}
+.phase-item{display:flex;gap:0;margin-bottom:6px;align-items:stretch}
+.phase-lbl{min-width:130px;background:#EEEDFE;border-radius:8px 0 0 8px;padding:10px 13px;border:1px solid #AFA9EC;border-right:none;display:flex;align-items:center}
+.phase-lbl span{font-size:12px;font-weight:600;color:#3C3489}
+.phase-content{flex:1;background:#f8f7f4;border:1px solid #e0ddd5;border-radius:0 8px 8px 0;padding:10px 13px}
+.phase-content p{font-size:13px;color:#4a4a48;margin:0;line-height:1.55}
+.phase-content .tag-row{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600}
+.tag.wf{background:#FAEEDA;color:#633806}
+.tag.ag{background:#E1F5EE;color:#085041}
+.wagile-card{border-radius:8px;border:1px solid #F0997B;background:#FAECE7;padding:15px 17px;margin:14px 0}
+.wagile-card h4{font-size:14px;font-weight:600;color:#712B13;margin:0 0 8px}
+.wagile-card p{font-size:13px;color:#993C1D;margin:0 0 8px;line-height:1.6}
+.wagile-list{margin:6px 0 0;padding-left:16px}
+.wagile-list li{font-size:13px;color:#993C1D;line-height:1.6;margin-bottom:3px}
+.replan-card{background:#E1F5EE;border:1px solid #5DCAA5;border-radius:8px;padding:12px 15px;margin:14px 0}
+.replan-card ul{margin:0;padding-left:16px}
+.replan-card li{font-size:13px;color:#0F6E56;line-height:1.6;margin-bottom:3px}
+.tab-bar{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid #e0ddd5}
+.tab{font-size:14px;padding:8px 13px;cursor:pointer;color:#6b6960;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .15s}
+.tab:hover{color:#1a1a1a}
+.tab.active{color:#1a1a1a;border-bottom-color:#7F77DD;font-weight:600}
+.tp{display:none}
+.tp.active{display:block}
+.slide{background:#fff;border:1px solid #e0ddd5;border-radius:12px;padding:15px 17px;margin-bottom:8px}
+.sln{font-size:11px;color:#9c9a92;font-weight:600;margin:0 0 4px}
+.slt{font-size:15px;font-weight:600;margin:0 0 7px}
+.sln2{font-size:13px;color:#4a4a48;line-height:1.6;margin:0}
+.sc-shell{border:1px solid #e0ddd5;border-radius:12px;overflow:hidden}
+.sc-hdr{background:#EEEDFE;padding:12px 15px;border-bottom:1px solid #AFA9EC}
+.sc-hdr h4{font-size:14px;font-weight:600;color:#3C3489;margin:0 0 3px}
+.sc-hdr p{font-size:13px;color:#534AB7;margin:0;line-height:1.45}
+.sc-body{padding:13px 15px}
+.sc-body p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 11px}
+.sdots{display:flex;gap:6px;margin-bottom:13px}
+.sdot{width:8px;height:8px;border-radius:50%;background:#d0cdc5}
+.sdot.active{background:#7F77DD}
+.sdot.done{background:#1D9E75}
+.sstage{display:none}
+.sstage.active{display:block}
+.clbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#9c9a92;margin:0 0 7px}
+.ch{border-radius:8px;border:1px solid #e0ddd5;padding:10px 12px;margin-bottom:6px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.ch:hover{border-color:#b0ada5;background:#f8f7f4}
+.chl{font-size:12px;font-weight:600;color:#9c9a92;margin-bottom:2px}
+.cht{font-size:13px;color:#4a4a48;line-height:1.5}
+.ch.cg{background:#EAF3DE;border-color:#639922}
+.ch.cg .chl,.ch.cg .cht{color:#27500A}
+.ch.co{background:#FAEEDA;border-color:#EF9F27}
+.ch.co .chl,.ch.co .cht{color:#854F0B}
+.ch.cp{background:#FCEBEB;border-color:#E24B4A}
+.ch.cp .chl,.ch.cp .cht{color:#791F1F}
+.ch.rg{background:#EAF3DE;border-color:#639922}
+.oc{font-size:13px;padding:10px 12px;border-radius:8px;margin-top:7px;line-height:1.55;display:none}
+.oc.vis{display:block}
+.oc.good{background:#EAF3DE;color:#27500A}
+.oc.ok{background:#FAEEDA;color:#633806}
+.oc.poor{background:#FCEBEB;color:#791F1F}
+.nb{font-size:13px;padding:6px 15px;border-radius:8px;border:1px solid #7F77DD;background:#EEEDFE;color:#3C3489;cursor:pointer;margin-top:11px;display:none}
+.nb.vis{display:inline-block}
+.nb:hover{background:#CECBF6}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:8px;border:1px solid #e0ddd5;cursor:pointer;font-size:14px;color:#4a4a48;background:#fff;line-height:1.5;margin-bottom:6px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b0ada5;background:#f8f7f4}
+.opt.sc{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt.sw{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.opt.rv{background:#EAF3DE;border-color:#639922;color:#27500A}
+.ol{font-size:12px;font-weight:600;min-width:17px;padding-top:1px;flex-shrink:0}
+.qb{margin-bottom:20px}
+.qt{font-size:14px;font-weight:600;margin:0 0 9px;line-height:1.5}
+.qn{color:#9c9a92;font-weight:400}
+.fb{font-size:13px;margin:7px 0 0;padding:10px 11px;border-radius:8px;line-height:1.5}
+.fb.correct{background:#EAF3DE;color:#27500A}
+.fb.wrong{background:#FCEBEB;color:#791F1F}
+.sbg{height:8px;background:#f0ede8;border-radius:4px;overflow:hidden;border:1px solid #e0ddd5;margin:14px 0 6px}
+.sbf{height:100%;background:#7F77DD;border-radius:4px;transition:width .5s}
+.ss{font-size:14px;color:#4a4a48;margin:0}
+.rb{font-size:13px;padding:5px 13px;border-radius:8px;border:1px solid #d0cdc5;background:#fff;color:#4a4a48;cursor:pointer;margin-top:4px}
+.rb:hover{background:#f8f7f4}
+@media(max-width:600px){.objs{grid-template-columns:1fr 1fr}.two-col{grid-template-columns:1fr}.phase-item{flex-direction:column}.phase-lbl{min-width:0;border-radius:8px 8px 0 0;border-right:1px solid #AFA9EC;border-bottom:none}.phase-content{border-radius:0 0 8px 8px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="badge"><div class="dot"></div>Session 3 of 8</div>
+  <h1>Hybrid agile/waterfall: living in both worlds</h1>
+  <div class="meta"><span>Phase 1: Foundations</span><span>·</span><span>20 min</span><span>·</span><span>All staff and managers</span></div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('guide',this)">Written guide</button>
+    <button class="tab" onclick="showTab('slides',this)">Slide deck outline</button>
+    <button class="tab" onclick="showTab('scenario',this)">Scenario</button>
+    <button class="tab" onclick="showTab('quiz',this)">Knowledge check</button>
+  </div>
+
+  <!-- GUIDE -->
+  <div id="tab-guide" class="tp active">
+    <div class="slbl">Learning objectives</div>
+    <div class="objs">
+      <div class="obj"><div class="obj-n">Objective 1</div><p class="obj-t">Identify which parts of government work require waterfall and which can flex</p></div>
+      <div class="obj"><div class="obj-n">Objective 2</div><p class="obj-t">Describe the hybrid model: waterfall milestones with agile execution inside phases</p></div>
+      <div class="obj"><div class="obj-n">Objective 3</div><p class="obj-t">Recognise the "wagile" trap and explain how to avoid it</p></div>
+      <div class="obj"><div class="obj-n">Objective 4</div><p class="obj-t">Apply hybrid thinking to a realistic government project scenario</p></div>
+    </div>
+    <hr>
+    <div class="slbl">Guide content</div>
+
+    <div class="gb">
+      <h3>Government work does not fit neatly into one box</h3>
+      <p>In government program delivery and policy development, the honest answer is that you almost always need both waterfall and agile. Some parts of your work are genuinely constrained by fixed structures: legislation, Cabinet processes, Treasury Board submissions, procurement rules, and audit requirements. These are not obstacles to agile; they are the environment agile must work within.</p>
+      <p>Other parts of your work — how you develop content, gather input, draft documents, test ideas, and coordinate internally — are far more flexible than most teams realize. The hybrid model draws a clear line between the two.</p>
+      <div class="pq"><p>Waterfall governs the gates. Agile governs the work between them.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>What must stay waterfall — and what can go agile</h3>
+      <div class="two-col">
+        <div class="col-card wfall">
+          <h4>Must stay waterfall</h4>
+          <ul>
+            <li>Cabinet and ministerial approval processes</li>
+            <li>Treasury Board or budget submissions</li>
+            <li>Procurement and contract award</li>
+            <li>Legislative or regulatory tabling</li>
+            <li>Formal audit and accountability reporting</li>
+            <li>Signed-off project charters and mandates</li>
+          </ul>
+        </div>
+        <div class="col-card agile">
+          <h4>Can go agile</h4>
+          <ul>
+            <li>Policy options development and drafting</li>
+            <li>Stakeholder consultation and synthesis</li>
+            <li>Program design and eligibility criteria</li>
+            <li>Internal review and clearance cycles</li>
+            <li>Training and guidance material development</li>
+            <li>Operational process improvement</li>
+          </ul>
+        </div>
+      </div>
+      <p>You cannot make a Cabinet submission agile, but you can absolutely use sprints to develop the options paper that feeds it.</p>
+    </div>
+
+    <div class="gb">
+      <h3>The hybrid model in practice</h3>
+      <p>The hybrid model treats a project as a series of waterfall phases — each ending in a formal milestone — with agile sprints running inside each phase. Here is what this looks like for a typical program design project:</p>
+      <div class="phase-strip">
+        <div class="phase-item">
+          <div class="phase-lbl"><span>Phase 1: Mandate</span></div>
+          <div class="phase-content"><p>Project charter approved, resources confirmed, scope defined. This is a waterfall gate — nothing begins until it is passed.</p><div class="tag-row"><span class="tag wf">Waterfall gate</span></div></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-lbl"><span>Phase 2: Discovery</span></div>
+          <div class="phase-content"><p>2–3 sprints: stakeholder mapping, environmental scan, consultation with delivery partners. Each sprint produces a reviewable output.</p><div class="tag-row"><span class="tag ag">Agile sprints</span><span class="tag wf">Ends at waterfall gate</span></div></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-lbl"><span>Phase 3: Design</span></div>
+          <div class="phase-content"><p>3–4 sprints: program logic, eligibility criteria, assessment process, service delivery model. Each sprint deliverable is reviewed and refined.</p><div class="tag-row"><span class="tag ag">Agile sprints</span><span class="tag wf">Ends at waterfall gate</span></div></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-lbl"><span>Phase 4: Approval</span></div>
+          <div class="phase-content"><p>Ministerial briefing, Treasury Board submission, or equivalent formal approval. Fixed process, fixed sequence.</p><div class="tag-row"><span class="tag wf">Waterfall gate</span></div></div>
+        </div>
+        <div class="phase-item">
+          <div class="phase-lbl"><span>Phase 5: Delivery</span></div>
+          <div class="phase-content"><p>Ongoing sprints: launch materials, training, applicant guidance, operational improvements. Agile continues through delivery.</p><div class="tag-row"><span class="tag ag">Agile sprints</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>The "wagile" trap — and how to avoid it</h3>
+      <div class="wagile-card">
+        <h4>What is "wagile"?</h4>
+        <p>"Wagile" is what happens when a team adopts agile terminology without changing how it actually works. The result delivers the worst of both approaches: the rigidity of waterfall combined with the uncertainty of agile.</p>
+        <p>Signs your team may have fallen into the wagile trap:</p>
+        <ul class="wagile-list">
+          <li>Sprints are used as just another name for "deadline fortnight" — work is not reviewed or adapted at the end</li>
+          <li>The backlog is actually a Gantt chart with different labels</li>
+          <li>Retrospectives are held but nothing changes as a result</li>
+          <li>The "sprint goal" is identical to the project milestone — there is no room to learn and adjust</li>
+          <li>Stakeholder feedback is gathered but not genuinely incorporated</li>
+          <li>Daily standups function as status reporting to a manager rather than peer coordination</li>
+        </ul>
+      </div>
+      <div class="pq"><p>Agile ceremonies without agile thinking are just more meetings. The value is in the learning and adapting, not the rituals themselves.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>Planning your sprints around waterfall gates</h3>
+      <p>If a ministerial briefing is due in eight weeks, work backwards:</p>
+      <div class="replan-card">
+        <ul>
+          <li><strong>Week 8:</strong> Briefing submitted — waterfall gate</li>
+          <li><strong>Week 7:</strong> Final clearance from legal and finance — Sprint 4 goal</li>
+          <li><strong>Week 5–6:</strong> Director General review and revisions — Sprint 3 goal</li>
+          <li><strong>Week 3–4:</strong> Full draft with all options developed — Sprint 2 goal</li>
+          <li><strong>Week 1–2:</strong> Stakeholder input gathered and options framed — Sprint 1 goal</li>
+        </ul>
+      </div>
+      <p>Each sprint produces something concrete and reviewable. Problems are caught in Sprint 1 or 2, not in the week before submission.</p>
+    </div>
+
+    <div class="gb">
+      <h3>Key takeaway</h3>
+      <div class="pq"><p>In government, the hybrid model is not a compromise — it is the right answer. Use waterfall to honour the formal commitments your organization must make. Use agile to do the work between those commitments in a way that is adaptive, visible, and continuously improving.</p></div>
+    </div>
+  </div>
+
+  <!-- SLIDES -->
+  <div id="tab-slides" class="tp">
+    <div class="slbl">Slide deck — facilitator outline (9 slides, ~25 min facilitated)</div>
+    <div class="slide"><div class="sln">Slide 1 — Title</div><div class="slt">Hybrid agile/waterfall: working in both worlds</div><p class="sln2">Session 3 of 8. 20 min self-paced / 25 min facilitated. Facilitator note: open with "Has anyone here been told agile won't work in government because of approval processes?" — nearly every room will have hands up. This session directly addresses that concern.</p></div>
+    <div class="slide"><div class="sln">Slide 2 — Reframe</div><div class="slt">The question is not "agile or waterfall" — it is "where does each belong?"</div><p class="sln2">Introduce the core reframe: government work has fixed external constraints and flexible internal execution space. Waterfall governs the gates; agile governs the work between them. Emphasize that this is not a workaround — it is the model that best fits how government actually works.</p></div>
+    <div class="slide"><div class="sln">Slide 3 — Two-column sort</div><div class="slt">What must stay waterfall — and what can flex</div><p class="sln2">Show the two-column comparison from the guide. Walk through each item. Facilitator activity: ask participants to call out examples from their own work and place them in one column or the other. Common edge cases: internal review cycles (agile), formal sign-off chains (waterfall gate, but the content feeding them is agile), stakeholder consultation (agile). Give this slide 4–5 minutes.</p></div>
+    <div class="slide"><div class="sln">Slide 4 — The hybrid model</div><div class="slt">Waterfall phases, agile sprints inside each phase</div><p class="sln2">Show the five-phase hybrid model from the guide as a visual timeline: Mandate → Discovery (sprints) → Design (sprints) → Approval → Delivery (sprints). Key message: the gates are not removed — they are respected. The sprints are designed to produce exactly what the next gate requires.</p></div>
+    <div class="slide"><div class="sln">Slide 5 — Worked example</div><div class="slt">Working backwards from a ministerial deadline</div><p class="sln2">Show the reverse-engineering example: an eight-week ministerial briefing worked backwards into four sprints. Key message: the waterfall deadline is known; the agile sprints are planned to reach it with quality built in. Ask: "Does your team currently plan work this way, or does the last week before a deadline tend to be the most chaotic?"</p></div>
+    <div class="slide"><div class="sln">Slide 6 — The wagile trap</div><div class="slt">Wagile: agile in name only</div><p class="sln2">Introduce "wagile" — adopting agile language without agile thinking. Show the six warning signs. Facilitator: read each sign aloud and ask participants to quietly note whether they have seen it in their own teams. The goal is self-awareness, not blame. Wagile is extremely common in organizations new to agile, and recognizing it is the first step to fixing it.</p></div>
+    <div class="slide"><div class="sln">Slide 7 — The antidote</div><div class="slt">The one question that reveals wagile</div><p class="sln2">Present the single diagnostic question: "At the end of our last sprint, did we actually change anything based on what we learned?" If the answer is always no, the team is performing agile rather than practicing it. Give participants 60 seconds to reflect silently, then invite one or two honest responses. Normalize the finding — most teams starting out answer "not yet."</p></div>
+    <div class="slide"><div class="sln">Slide 8 — Scenario preview</div><div class="slt">Scenario: a mid-project pivot</div><p class="sln2">Introduce the session scenario — a policy team six weeks into a program design project receives new ministerial direction. Participants will work through the scenario in the scenario tab. Facilitator: if running as a group, assign the three response options to small groups and ask each to argue for their choice before revealing outcomes.</p></div>
+    <div class="slide"><div class="sln">Slide 9 — Close and preview</div><div class="slt">What's next</div><p class="sln2">Summarize: the hybrid model is not a compromise — it is the right fit for government. Waterfall for gates, agile for the work between them, and vigilance against wagile. Preview Session 4: "Now that we have the model, next session we look at the hardest skill — adapting when direction changes mid-project." Direct to knowledge check.</p></div>
+  </div>
+
+  <!-- SCENARIO -->
+  <div id="tab-scenario" class="tp">
+    <div class="slbl">Decision scenario — three stages</div>
+    <div class="sc-shell">
+      <div class="sc-hdr">
+        <h4>The mid-project pivot</h4>
+        <p>A policy team navigates a significant change in ministerial direction. Your choices shape what happens next.</p>
+      </div>
+      <div class="sc-body">
+        <div class="sdots">
+          <div class="sdot active" id="sd0"></div>
+          <div class="sdot" id="sd1"></div>
+          <div class="sdot" id="sd2"></div>
+        </div>
+
+        <div class="sstage active" id="ss0">
+          <p>The Regional Economic Development Grants Program team has been working for six weeks on a redesign of the program's eligibility criteria. They are midway through their second sprint. The project charter was approved by the Deputy Minister eight weeks ago.</p>
+          <p>This morning, the Minister's office sends a directive: the program must now prioritize rural and remote communities rather than the broader regional focus originally scoped. This affects roughly 60% of the eligibility criteria work completed so far.</p>
+          <p>The branch director calls a meeting. What should the team do first?</p>
+          <div class="clbl">Choose a response</div>
+          <div class="ch" onclick="sc(0,0,'ok')"><div class="chl">A</div><div class="cht">Continue the current sprint to completion, then address the ministerial direction in the next sprint planning session.</div></div>
+          <div class="ch" onclick="sc(0,1,'good')"><div class="chl">B</div><div class="cht">Pause the current sprint, hold an emergency replanning session to assess what work remains valid, and reset the sprint goal to reflect the new direction.</div></div>
+          <div class="ch" onclick="sc(0,2,'poor')"><div class="chl">C</div><div class="cht">Restart the entire project from the beginning, as the original charter is no longer valid.</div></div>
+          <div class="oc ok" id="oc0-0">Reasonable, but not ideal. Completing the current sprint before responding means two more weeks of work that may need to be discarded. In agile, when a significant external change arrives, the sprint can be paused and reset — this is not a failure, it is the model working as intended.</div>
+          <div class="oc good" id="oc0-1">Good choice. Pausing and replanning is exactly what the agile approach enables. Not all work is lost — some will still apply to rural and remote communities. A replanning session lets the team quickly sort what to keep, what to revise, and what to set aside.</div>
+          <div class="oc poor" id="oc0-2">This is an overreaction. Restarting from scratch discards six weeks of work, much of which will still be relevant. The project charter needs updating, not replacing. An agile replanning session is the right tool — not a full reset.</div>
+          <button class="nb" id="nb0" onclick="ns(1)">See what happens next →</button>
+        </div>
+
+        <div class="sstage" id="ss1">
+          <p>The team holds a replanning session. After reviewing the backlog, they find that about 40% of completed work — the consultation framework and the assessment process design — is still valid and can be adapted. The eligibility criteria themselves need significant revision.</p>
+          <p>The branch director asks how the team should communicate the change to their key stakeholders — including two peak bodies already briefed on the original program scope.</p>
+          <div class="clbl">Choose a response</div>
+          <div class="ch" onclick="sc(1,0,'poor')"><div class="chl">A</div><div class="cht">Say nothing to stakeholders until the revised criteria are fully developed and approved — avoid creating confusion by communicating an incomplete picture.</div></div>
+          <div class="ch" onclick="sc(1,1,'good')"><div class="chl">B</div><div class="cht">Contact the peak bodies promptly to acknowledge the direction has changed, explain what is known so far, and invite them into the revised consultation process as it develops.</div></div>
+          <div class="ch" onclick="sc(1,2,'ok')"><div class="chl">C</div><div class="cht">Send a brief written update explaining the ministerial direction has changed and that the team will be in touch once the revised criteria are ready for consultation.</div></div>
+          <div class="oc poor" id="oc1-0">This approach risks damaging trust. Peak bodies that have invested time engaging on the original scope will feel blindsided when a new direction emerges without warning. Early, honest communication is almost always better, even when the picture is incomplete.</div>
+          <div class="oc good" id="oc1-1">Strong approach. Proactive, transparent communication protects the relationship with peak bodies and keeps them engaged. In an agile model, stakeholders are partners throughout. Inviting them into the revised process early also means the team gets better input sooner.</div>
+          <div class="oc ok" id="oc1-2">This is acceptable, but it misses an opportunity. A written update keeps stakeholders informed, but it keeps them at arm's length. The stronger agile approach is to bring them into the revised process — their insight into rural and remote community needs may be exactly what the team needs right now.</div>
+          <button class="nb" id="nb1" onclick="ns(2)">See the final stage →</button>
+        </div>
+
+        <div class="sstage" id="ss2">
+          <p>Three sprints later, the revised eligibility criteria are ready for ministerial review. The branch director asks the team to reflect: was this project managed as a genuine hybrid, or did it slip into wagile territory?</p>
+          <p>Which of the following findings would be the strongest indicator that they worked in a genuinely hybrid agile way?</p>
+          <div class="clbl">Choose the strongest indicator</div>
+          <div class="ch" onclick="sc(2,0,'ok')"><div class="chl">A</div><div class="cht">The team held a sprint planning session, daily standups, a sprint review, and a retrospective for every sprint.</div></div>
+          <div class="ch" onclick="sc(2,1,'poor')"><div class="chl">B</div><div class="cht">The team completed all work on time and within the original budget estimate.</div></div>
+          <div class="ch" onclick="sc(2,2,'good')"><div class="chl">C</div><div class="cht">At the end of each sprint, the team made at least one concrete change to either the work itself or the way the team operated, based on what was learned.</div></div>
+          <div class="oc ok" id="oc2-0">Running ceremonies is necessary but not sufficient. Holding all four sprint events is good practice, but wagile teams do this too — without genuine reflection or adaptation. The ceremonies are the structure; learning and changing is the substance.</div>
+          <div class="oc poor" id="oc2-1">On-time and on-budget delivery is a good outcome, but it is not specific to agile. What distinguishes genuine agile working is not the outcome alone, but whether the team adapted based on what they learned along the way.</div>
+          <div class="oc good" id="oc2-2">This is the strongest indicator. Genuine agile working is defined by learning and adapting — not by running ceremonies or hitting deadlines. If each sprint produced a change based on real feedback, the team was iterating rather than just executing. That is hybrid agile working at its best.</div>
+          <div id="sc-done" style="display:none;margin-top:13px;background:#E1F5EE;border:1px solid #5DCAA5;color:#085041;padding:11px 13px;border-radius:8px;font-size:13px;line-height:1.6"><strong>Scenario complete.</strong> This team navigated a significant mid-project pivot by replanning rather than restarting, communicating openly with stakeholders, and staying focused on genuine learning and adaptation. These are the hallmarks of hybrid agile working in a government context.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="tab-quiz" class="tp">
+    <div class="slbl">Knowledge check — 5 questions</div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q1. </span>In a hybrid agile/waterfall government project, which of the following best describes the role of waterfall gates?</p>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">A</span>Waterfall gates are obstacles that agile teams should find ways to work around.</div>
+      <div class="opt" onclick="ans(this,0,true)"><span class="ol">B</span>Waterfall gates are fixed external commitments — formal approvals, submissions, or sign-offs — that agile sprints are designed to feed into.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">C</span>Waterfall gates replace sprint reviews at the end of each phase.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">D</span>Waterfall gates only apply to IT projects, not program or policy work.</div>
+      <div class="fb" id="fb0"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q2. </span>A policy team needs to prepare a Treasury Board submission due in ten weeks. They decide to plan their sprints by working backwards from the deadline. Which of the following best describes why this is good hybrid practice?</p>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">A</span>It ensures the team finishes all work in the first half of the project, leaving buffer time at the end.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">B</span>It removes the need for a backlog, since the submission requirements define the work.</div>
+      <div class="opt" onclick="ans(this,1,true)"><span class="ol">C</span>It aligns agile sprint goals to the waterfall deadline, so each sprint produces reviewable progress rather than a last-minute rush.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">D</span>It replaces the need for sprint retrospectives, since the deadline provides the quality standard.</div>
+      <div class="fb" id="fb1"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q3. </span>Which of the following is the clearest sign that a team has fallen into the "wagile" trap?</p>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">A</span>The team holds two-week sprints instead of four-week sprints.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">B</span>The team's backlog has more than ten items on it.</div>
+      <div class="opt" onclick="ans(this,2,true)"><span class="ol">C</span>Retrospectives are held regularly but nothing ever changes as a result.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">D</span>The team uses agile terminology in their project plan.</div>
+      <div class="fb" id="fb2"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q4. </span>A program team is redesigning a grants program. They are in the Design phase. Which of the following activities is most appropriate to treat as an agile sprint deliverable?</p>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">A</span>Obtaining ministerial sign-off on the new program framework.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">B</span>Submitting the program budget to Treasury Board.</div>
+      <div class="opt" onclick="ans(this,3,true)"><span class="ol">C</span>A draft assessment rubric developed with input from assessment officers and reviewed by the branch director.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">D</span>Signing the contract with the external delivery partner.</div>
+      <div class="fb" id="fb3"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q5. </span>Which of the following statements about stakeholder consultation in a hybrid agile model is most accurate?</p>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">A</span>Stakeholder consultation should be completed in the waterfall planning phase before any agile sprints begin.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">B</span>Stakeholder consultation is a waterfall activity because it requires formal documentation.</div>
+      <div class="opt" onclick="ans(this,4,true)"><span class="ol">C</span>Stakeholder consultation is well-suited to agile sprints — input can be gathered iteratively, refined across multiple cycles, and used to improve work in progress.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">D</span>Stakeholder consultation should only happen at the end of a phase, once the team has something fully developed to present.</div>
+      <div class="fb" id="fb4"></div>
+    </div>
+
+    <div id="score-area" style="display:none;margin-top:16px">
+      <div class="sbg"><div class="sbf" id="sbf" style="width:0%"></div></div>
+      <p class="ss" id="stxt"></p>
+      <button class="rb" onclick="resetQ()">Reset quiz</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var fbs=[
+  {c:"Correct. In the hybrid model, waterfall gates are formal external commitments that must be respected. Agile sprints are planned to produce what those gates require — not to avoid them.",w:"Not quite. Waterfall gates are not obstacles or replacements for agile practices — they are fixed external commitments that the agile work is designed to feed into. They apply to program and policy work just as much as to IT projects."},
+  {c:"Correct. Reverse-engineering sprint goals from a waterfall deadline means each sprint produces reviewable, progressively refined work — catching problems early rather than scrambling in the final week.",w:"Not quite. Working backwards from a deadline is about aligning agile sprint goals to a fixed waterfall commitment, so quality is built in across the project rather than compressed at the end. It does not remove the need for backlogs or retrospectives."},
+  {c:"Correct. Retrospectives with no resulting changes are the clearest sign of wagile — the team is performing the ceremony without doing the actual work of reflection and improvement.",w:"Not quite. Sprint length and backlog size are not wagile indicators — they are just configuration choices. Wagile is identified by whether the team is genuinely learning and adapting. Retrospectives that never produce change are the most reliable warning sign."},
+  {c:"Correct. Developing and reviewing a draft assessment rubric with relevant stakeholders is a classic agile sprint deliverable — iterative, reviewable, and directly useful. Ministerial sign-offs, Treasury Board submissions, and contract awards are waterfall gates, not sprint deliverables.",w:"Not quite. Ministerial sign-offs, Treasury Board submissions, and contract awards are waterfall gates. Sprint deliverables are the work produced between those gates: drafts, frameworks, consultation outputs, and internal reviews."},
+  {c:"Correct. Stakeholder consultation is one of the activities most naturally suited to agile sprints. It can be done in rounds — gathering early input, using it to refine the work, then returning for further input — which produces better outcomes than a single consultation event at the end.",w:"Not quite. Stakeholder consultation is not a waterfall activity and should not wait until a deliverable is fully developed. Iterative consultation — gathering input, incorporating it, and returning for more — is one of the clearest practical applications of agile in government."}
+];
+var answered=new Array(5).fill(false),scores=new Array(5).fill(null);
+function ans(el,q,correct){
+  if(answered[q])return;
+  answered[q]=true;scores[q]=correct;
+  var opts=el.parentElement.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    var h=o.getAttribute('onclick')||'';
+    var isThis=(o===el),isCorrect=h.indexOf(',true)')>-1;
+    if(isThis&&correct)o.classList.add('sc');
+    else if(isThis&&!correct)o.classList.add('sw');
+    else if(!correct&&isCorrect)o.classList.add('rv');
+  });
+  var fb=document.getElementById('fb'+q);
+  fb.textContent=correct?fbs[q].c:fbs[q].w;
+  fb.className='fb '+(correct?'correct':'wrong');
+  if(answered.every(function(a){return a;}))showScore();
+}
+function showScore(){
+  var t=scores.filter(function(s){return s===true;}).length,pct=Math.round(t/5*100);
+  document.getElementById('sbf').style.width=pct+'%';
+  var m=t===5?'Excellent — full marks! You are ready for Session 4.':t>=4?'Great work. Review any questions you missed before moving on.':t>=3?'Good effort. Re-read the guide sections for the concepts you missed.':'Consider re-reading the written guide before moving to Session 4.';
+  document.getElementById('stxt').textContent='You scored '+t+' out of 5 ('+pct+'%). '+m;
+  document.getElementById('score-area').style.display='block';
+}
+function resetQ(){
+  answered=new Array(5).fill(false);scores=new Array(5).fill(null);
+  document.querySelectorAll('.opt').forEach(function(o){o.className='opt';});
+  document.querySelectorAll('.fb').forEach(function(f){f.textContent='';f.className='fb';});
+  document.getElementById('score-area').style.display='none';
+  document.getElementById('sbf').style.width='0%';
+}
+var sAns=[false,false,false];
+function sc(stage,idx,q){
+  if(sAns[stage])return;
+  sAns[stage]=true;
+  var chs=document.querySelectorAll('#ss'+stage+' .ch');
+  chs.forEach(function(c,i){
+    if(i===idx){
+      if(q==='good')c.classList.add('cg');
+      else if(q==='ok')c.classList.add('co');
+      else c.classList.add('cp');
+    } else if(q!=='good'){
+      var h=c.getAttribute('onclick')||'';
+      if(h.indexOf("'good'")>-1)c.classList.add('rg');
+    }
+  });
+  var oc=document.getElementById('oc'+stage+'-'+idx);
+  if(oc)oc.classList.add('vis');
+  var nb=document.getElementById('nb'+stage);
+  if(nb)nb.classList.add('vis');
+  if(stage===2){
+    document.getElementById('sd2').classList.remove('active');
+    document.getElementById('sd2').classList.add('done');
+    setTimeout(function(){var d=document.getElementById('sc-done');if(d)d.style.display='block';},400);
+  }
+}
+function ns(n){
+  document.getElementById('ss'+(n-1)).style.display='none';
+  document.getElementById('sd'+(n-1)).classList.remove('active');
+  document.getElementById('sd'+(n-1)).classList.add('done');
+  document.getElementById('ss'+n).classList.add('active');
+  document.getElementById('sd'+n).classList.add('active');
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

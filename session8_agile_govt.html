@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 8 — Putting it all together: your agile action plan</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;padding:24px 16px}
+.page{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:28px 28px 40px;border:1px solid #e0ddd5}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#FAEEDA;color:#633806;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;margin-bottom:14px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#EF9F27}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.meta{font-size:13px;color:#6b6960;margin:0 0 24px;display:flex;gap:12px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #e8e6e0;margin:22px 0}
+.slbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9c9a92;margin:0 0 10px}
+.objs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:22px}
+.obj{background:#FAEEDA;border-radius:8px;padding:11px 13px}
+.obj-n{font-size:11px;font-weight:600;color:#854F0B;margin:0 0 4px}
+.obj-t{font-size:12px;color:#633806;margin:0;line-height:1.45}
+.gb{margin-bottom:22px}
+.gb h3{font-size:16px;font-weight:600;margin:0 0 9px}
+.gb p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 9px}
+.gb p:last-child{margin:0}
+.pq{border-left:3px solid #EF9F27;padding:9px 15px;margin:12px 0;background:#FAEEDA;border-radius:0 8px 8px 0}
+.pq p{font-size:14px;color:#633806;margin:0;font-style:italic;line-height:1.55}
+.recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.recap-card{border-radius:8px;padding:13px 15px;border:1px solid #e0ddd5;background:#f8f7f4}
+.phase-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:9px;margin-bottom:8px;display:inline-block}
+.recap-card h4{font-size:13px;font-weight:600;margin:0 0 6px}
+.recap-card ul{margin:0;padding-left:15px}
+.recap-card li{font-size:12px;color:#4a4a48;line-height:1.6;margin-bottom:2px}
+.rc-p1 .phase-tag{background:#EEEDFE;color:#3C3489}
+.rc-p1 h4{color:#3C3489}
+.rc-p2 .phase-tag{background:#E1F5EE;color:#085041}
+.rc-p2 h4{color:#085041}
+.rc-p3 .phase-tag{background:#FAEEDA;color:#633806}
+.rc-p3 h4{color:#633806}
+.peer-box{background:#f8f7f4;border:1px solid #e0ddd5;border-radius:8px;padding:13px 15px;margin:12px 0}
+.peer-box h4{font-size:13px;font-weight:600;margin:0 0 6px}
+.peer-box ul{margin:0;padding-left:15px}
+.peer-box li{font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:3px}
+.tab-bar{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid #e0ddd5}
+.tab{font-size:14px;padding:8px 13px;cursor:pointer;color:#6b6960;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .15s}
+.tab:hover{color:#1a1a1a}
+.tab.active{color:#1a1a1a;border-bottom-color:#EF9F27;font-weight:600}
+.tp{display:none}
+.tp.active{display:block}
+.slide{background:#fff;border:1px solid #e0ddd5;border-radius:12px;padding:15px 17px;margin-bottom:8px}
+.sln{font-size:11px;color:#9c9a92;font-weight:600;margin:0 0 4px}
+.slt{font-size:15px;font-weight:600;margin:0 0 7px}
+.sln2{font-size:13px;color:#4a4a48;line-height:1.6;margin:0}
+.slb{margin:5px 0 0;padding-left:15px}
+.slb li{font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px}
+.wk-shell{border-radius:12px;overflow:hidden;border:1px solid #EF9F27}
+.wk-hdr{background:#FAEEDA;padding:13px 16px;border-bottom:1px solid #EF9F27}
+.wk-hdr h4{font-size:14px;font-weight:600;color:#633806;margin:0 0 3px}
+.wk-hdr p{font-size:13px;color:#854F0B;margin:0;line-height:1.5}
+.wk-body{padding:14px 16px}
+.wk-section{margin-bottom:18px}
+.wk-section:last-child{margin-bottom:0}
+.wk-section-title{font-size:12px;font-weight:600;color:#1a1a1a;text-transform:uppercase;letter-spacing:.07em;margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #e0ddd5}
+.wk-row{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.wk-row:last-child{margin:0}
+.wk-q{font-size:13px;color:#633806;font-weight:600;min-width:175px;flex-shrink:0;line-height:1.5;padding-top:2px}
+.wk-a{flex:1;background:#FAEEDA;border-radius:6px;padding:8px 10px;font-size:12px;color:#854F0B;font-style:italic;line-height:1.5}
+.wk-box{background:#FAEEDA;border:1px solid #EF9F27;border-radius:12px;padding:14px 16px;margin:14px 0}
+.wk-box h4{font-size:14px;font-weight:600;color:#633806;margin:0 0 6px}
+.wk-box p{font-size:13px;color:#854F0B;margin:0 0 6px;line-height:1.6}
+.wk-box p:last-child{margin:0}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:8px;border:1px solid #e0ddd5;cursor:pointer;font-size:14px;color:#4a4a48;background:#fff;line-height:1.5;margin-bottom:6px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b0ada5;background:#f8f7f4}
+.opt.sc{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt.sw{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.opt.rv{background:#EAF3DE;border-color:#639922;color:#27500A}
+.ol{font-size:12px;font-weight:600;min-width:17px;padding-top:1px;flex-shrink:0}
+.qb{margin-bottom:20px}
+.qt{font-size:14px;font-weight:600;margin:0 0 9px;line-height:1.5}
+.qn{color:#9c9a92;font-weight:400}
+.fb{font-size:13px;margin:7px 0 0;padding:10px 11px;border-radius:8px;line-height:1.5}
+.fb.correct{background:#EAF3DE;color:#27500A}
+.fb.wrong{background:#FCEBEB;color:#791F1F}
+.prog-bar{height:6px;background:#f0ede8;border-radius:3px;overflow:hidden;border:1px solid #e0ddd5;margin:0 0 4px}
+.prog-fill{height:100%;border-radius:3px;background:#EF9F27;transition:width .4s}
+.prog-lbl{font-size:12px;color:#9c9a92;margin:0 0 16px}
+.score-card{border-radius:12px;padding:20px;text-align:center;margin:16px 0;border:1px solid #e0ddd5;background:#f8f7f4}
+.score-big{font-size:36px;font-weight:700;margin:0 0 4px}
+.score-sub{font-size:14px;color:#4a4a48;margin:0 0 10px}
+.score-msg{font-size:13px;color:#4a4a48;line-height:1.6;margin:0 0 12px}
+.score-card.pass .score-big{color:#27500A}
+.score-card.fail .score-big{color:#791F1F}
+.cert-shell{border:1px solid #EF9F27;border-radius:12px;padding:24px;text-align:center;margin:16px 0;background:#f8f7f4}
+.cert-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#854F0B;margin:0 0 8px}
+.cert-name{font-size:20px;font-weight:700;color:#1a1a1a;margin:0 0 6px}
+.cert-body{font-size:13px;color:#4a4a48;margin:0 0 10px;line-height:1.6}
+.cert-sessions{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.cert-session{font-size:11px;padding:3px 10px;border-radius:10px;background:#FAEEDA;color:#633806;font-weight:600}
+.cert-line{border:none;border-top:1px solid #e0ddd5;margin:12px 0}
+.cert-footer{font-size:11px;color:#9c9a92}
+.rb{font-size:13px;padding:6px 14px;border-radius:8px;border:1px solid #d0cdc5;background:#fff;color:#4a4a48;cursor:pointer;margin-top:4px}
+.rb:hover{background:#f8f7f4}
+@media(max-width:600px){.objs{grid-template-columns:1fr 1fr}.recap-grid{grid-template-columns:1fr}.wk-row{flex-direction:column}.wk-q{min-width:0}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="badge"><div class="dot"></div>Session 8 of 8 — Capstone</div>
+  <h1>Putting it all together: your agile action plan</h1>
+  <div class="meta"><span>Phase 3: Embed</span><span>·</span><span>30 min</span><span>·</span><span>All staff and managers</span></div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('guide',this)">Written guide</button>
+    <button class="tab" onclick="showTab('slides',this)">Slide deck outline</button>
+    <button class="tab" onclick="showTab('workshop',this)">Capstone workshop</button>
+    <button class="tab" onclick="showTab('quiz',this)">Final assessment</button>
+  </div>
+
+  <div id="tab-guide" class="tp active">
+    <div class="slbl">Learning objectives</div>
+    <div class="objs">
+      <div class="obj"><div class="obj-n">Objective 1</div><p class="obj-t">Consolidate learning across all eight sessions</p></div>
+      <div class="obj"><div class="obj-n">Objective 2</div><p class="obj-t">Map a current project to the hybrid agile model</p></div>
+      <div class="obj"><div class="obj-n">Objective 3</div><p class="obj-t">Draft a first sprint plan with goal, backlog, and working agreement</p></div>
+      <div class="obj"><div class="obj-n">Objective 4</div><p class="obj-t">Identify two adoption barriers and plan concrete responses</p></div>
+    </div>
+    <hr>
+    <div class="slbl">Program recap</div>
+    <div class="gb">
+      <p>This final session brings together everything covered across the program. Here is a summary of the core ideas from each phase.</p>
+      <div class="recap-grid">
+        <div class="recap-card rc-p1">
+          <div class="phase-tag">Phase 1: Foundations</div>
+          <h4>Sessions 1–3: the why and the what</h4>
+          <ul>
+            <li>Agile delivers value incrementally and responds to change without losing direction</li>
+            <li>Sprints, backlogs, user stories, and definition of done connect to real program and policy work</li>
+            <li>The hybrid model uses waterfall gates for formal commitments and agile sprints between them</li>
+            <li>Wagile — agile in name only — is the most common failure mode; genuine reflection and follow-through are the antidote</li>
+          </ul>
+        </div>
+        <div class="recap-card rc-p2">
+          <div class="phase-tag">Phase 2: Apply</div>
+          <h4>Sessions 4–6: the how</h4>
+          <ul>
+            <li>Four change types, one five-step replanning process — applied every time direction shifts</li>
+            <li>The backlog protects the team from scope creep; all new requests are prioritized through it</li>
+            <li>Roles give clarity, ceremonies give rhythm — the working agreement captures both</li>
+            <li>Measure done not busy; three light metrics and a sprint summary give senior officials what they need</li>
+          </ul>
+        </div>
+        <div class="recap-card rc-p3" style="grid-column:1/-1">
+          <div class="phase-tag">Phase 3: Embed</div>
+          <h4>Sessions 7–8: making it stick</h4>
+          <ul>
+            <li>Resistance is rational — address the underlying concern, not the surface objection</li>
+            <li>Frame agile in outcomes language for senior officials; never lead with methodology</li>
+            <li>Buy-in is earned sprint by sprint through demonstrated results</li>
+            <li>Build a peer champion network; protect early adopters; acknowledge what does not work and adapt it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <div class="slbl">The action plan framework</div>
+    <div class="gb">
+      <h3>Element 1 — Project mapping</h3>
+      <p>Choose a current or upcoming project and map it to the hybrid model. Identify the waterfall gates — formal approvals, submissions, sign-offs — and the phases between them where agile sprints can run. Most program teams find at least one phase (policy development, stakeholder consultation, program design) where two-week sprints would work well. That is your entry point.</p>
+    </div>
+    <div class="gb">
+      <h3>Element 2 — First sprint plan</h3>
+      <p>Draft a specific sprint goal, identify three to five backlog items, assign a definition of done to each, and confirm team roles. Choose work that is genuinely completable in two weeks, produces a reviewable deliverable, and connects to a priority your director cares about.</p>
+      <div class="pq"><p>A sprint plan that fits on one page is better than one that needs a Gantt chart. If you cannot describe your sprint goal in a single sentence, it is not specific enough yet.</p></div>
+    </div>
+    <div class="gb">
+      <h3>Element 3 — Barrier identification</h3>
+      <p>Name your two most significant adoption barriers — structural or cultural — and specify one concrete action for each. Barriers named in advance with a planned response are far less disruptive than ones that appear unexpectedly mid-sprint.</p>
+    </div>
+    <div class="gb">
+      <h3>Element 4 — Peer review</h3>
+      <p>Before starting, share your plan with a colleague and ask: Is the sprint goal specific enough to evaluate at the sprint review? And is the barrier response realistic? A plan challenged and refined by a trusted colleague is almost always stronger than one produced in isolation.</p>
+      <div class="pq"><p>Your action plan does not need to be perfect. It needs to be honest, specific, and good enough to start. The first retrospective will improve it.</p></div>
+    </div>
+    <div class="gb">
+      <h3>What comes after this program</h3>
+      <div class="peer-box">
+        <h4>Six principles to carry forward</h4>
+        <ul>
+          <li>Run the first sprint even if everything is not yet in place. Starting imperfectly beats preparing indefinitely.</li>
+          <li>Hold every retrospective. Even small improvements compound into a significantly better team over time.</li>
+          <li>Protect the backlog. Every informal request that bypasses it teaches the team the process is optional.</li>
+          <li>Report honestly upward. The first honest sprint summary that surfaces a risk — with a plan — builds more credibility than any number of positive-but-vague updates.</li>
+          <li>Revisit the working agreement at Sprint 3. By then the team knows what actually needs adjusting.</li>
+          <li>Find one other team attempting agile and share what you are learning. Peer exchange accelerates adoption faster than any formal program.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-slides" class="tp">
+    <div class="slbl">Slide deck — facilitator outline (8 slides, ~35 min facilitated)</div>
+    <div class="slide"><div class="sln">Slide 1 — Title</div><div class="slt">Putting it all together: your agile action plan</div><p class="sln2">Session 8 of 8 — Capstone. 30 min self-paced / 35 min facilitated. Facilitator note: open by acknowledging the journey. "Eight sessions ago we asked whether agile had anything to offer government program and policy teams. Today you leave with a concrete plan for your first sprint." Take 2 minutes to let participants reflect: what is the single most useful thing they are taking from the program?</p></div>
+    <div class="slide"><div class="sln">Slide 2 — Program recap</div><div class="slt">Three phases — what we covered and why it connects</div><p class="sln2">Walk through the three-phase recap: Phase 1 (Foundations) — why agile, core concepts, hybrid model. Phase 2 (Apply) — managing change, roles and ceremonies, measuring progress. Phase 3 (Embed) — buy-in, culture, action planning. Key message: each phase built on the last. The action plan is what embedding looks like in practice. Facilitator: ask which session shifted participants' thinking most significantly.</p></div>
+    <div class="slide"><div class="sln">Slide 3 — Action plan overview</div><div class="slt">Four elements of your first sprint action plan</div><p class="sln2">Introduce the four elements: project mapping, first sprint plan, barrier identification, and peer review. The plan does not need to be perfect — it needs to be honest, specific, and good enough to start. Facilitator: give participants 60 seconds to write down the project they will use before proceeding.</p></div>
+    <div class="slide"><div class="sln">Slide 4 — Project mapping</div><div class="slt">Element 1: map your project to the hybrid model</div><p class="sln2">Participants identify waterfall gates and phases where sprints can run. Facilitator: sketch a simple timeline on the whiteboard and invite one participant to narrate their project while you mark gates and sprint opportunities. This makes the exercise concrete before participants do it individually.</p></div>
+    <div class="slide"><div class="sln">Slide 5 — First sprint plan</div><div class="slt">Element 2: draft your first sprint plan</div><p class="sln2">Participants draft a one-sentence sprint goal, identify 3–5 backlog items with definitions of done, and confirm roles. Facilitator: give 8 minutes for individual drafting, then ask 2–3 people to read their sprint goal aloud. Coach on specificity — "make progress on X" is not a sprint goal; "complete the first draft of X ready for branch director review" is.</p></div>
+    <div class="slide"><div class="sln">Slide 6 — Barrier identification</div><div class="slt">Element 3: name your two biggest barriers and plan your response</div><p class="sln2">Participants name their top two barriers — structural or cultural — and write a specific action for each. Facilitator: build a shared barrier list on the whiteboard. Common themes usually emerge around approval timing, manager skepticism, and workload pressure. Address each briefly before the peer review step.</p></div>
+    <div class="slide"><div class="sln">Slide 7 — Peer review</div><div class="slt">Element 4: peer review your sprint plan</div><p class="sln2">Pairs review each other's plans using two questions: Is the sprint goal specific enough to evaluate? And is the barrier response realistic? Allow 5 minutes. Facilitator: circulate and listen. Bring the group back and ask: what did peer review reveal that you had not noticed yourself?</p></div>
+    <div class="slide"><div class="sln">Slide 8 — Close and completion</div><div class="slt">What comes after this program — and congratulations</div><p class="sln2">Present the six continuing principles. Acknowledge completion — participants who pass the final assessment receive a program completion certificate. Final message: "You now have the knowledge, the framework, and a plan. The only thing left is to run the first sprint." Facilitator: end by asking each participant to name, in one sentence, the first action they will take this week.</p></div>
+  </div>
+
+  <div id="tab-workshop" class="tp">
+    <div class="slbl">Capstone workshop — agile action plan</div>
+    <div class="wk-shell">
+      <div class="wk-hdr">
+        <h4>Your agile action plan</h4>
+        <p>Work through the four elements below to produce a concrete first sprint plan for a real project. Allow approximately 20 minutes for individual completion, then 10 minutes for peer review.</p>
+      </div>
+      <div class="wk-body">
+        <div class="wk-section">
+          <div class="wk-section-title">Element 1 — Project mapping</div>
+          <div class="wk-row"><div class="wk-q">Project name and description</div><div class="wk-a">Name the project. One or two sentences on its purpose and target outcome.</div></div>
+          <div class="wk-row"><div class="wk-q">Waterfall gates in this project</div><div class="wk-a">List the formal approvals, submissions, or sign-offs that are fixed and sequential — e.g., project charter, ministerial briefing, Treasury Board submission, Cabinet decision.</div></div>
+          <div class="wk-row"><div class="wk-q">Phases where sprints can run</div><div class="wk-a">Identify phases between those gates where the work is flexible — policy development, stakeholder consultation, program design, training development, delivery operations.</div></div>
+          <div class="wk-row"><div class="wk-q">Your agile entry point</div><div class="wk-a">Which phase will your team start with — and why is this the best entry point given your team's current situation?</div></div>
+        </div>
+        <div class="wk-section">
+          <div class="wk-section-title">Element 2 — First sprint plan</div>
+          <div class="wk-row"><div class="wk-q">Sprint goal (one sentence)</div><div class="wk-a">"By the end of this sprint, the team will have..." — be specific enough that you would know unambiguously whether you succeeded.</div></div>
+          <div class="wk-row"><div class="wk-q">Backlog items for Sprint 1 (3–5)</div><div class="wk-a">List each as a user story or clear deliverable. For each, note who is responsible and estimated effort (small / medium / large).</div></div>
+          <div class="wk-row"><div class="wk-q">Definition of done for sprint goal</div><div class="wk-a">What standard must the sprint goal output meet to be accepted? Include any review, clearance, or formatting requirements.</div></div>
+          <div class="wk-row"><div class="wk-q">Role assignments</div><div class="wk-a">Name your product owner, delivery facilitator, and delivery team members. Note any gaps or unconfirmed roles.</div></div>
+          <div class="wk-row"><div class="wk-q">Sprint review audience</div><div class="wk-a">Who will attend Sprint 1 review? Is there a skeptic whose presence would build credibility? How will you invite them?</div></div>
+          <div class="wk-row"><div class="wk-q">Ceremony schedule</div><div class="wk-a">Sprint planning date and time. Daily standup time and format. Sprint review and retrospective date and time.</div></div>
+        </div>
+        <div class="wk-section">
+          <div class="wk-section-title">Element 3 — Barrier identification</div>
+          <div class="wk-row"><div class="wk-q">Barrier 1 — name and type</div><div class="wk-a">Name the barrier. Type: structural (approval process, budget cycle, HR constraint) or cultural (skeptical manager, team habit, organizational norm).</div></div>
+          <div class="wk-row"><div class="wk-q">Why it is a genuine barrier</div><div class="wk-a">What specifically will this prevent or delay if left unaddressed? Be concrete.</div></div>
+          <div class="wk-row"><div class="wk-q">Response to Barrier 1</div><div class="wk-a">One specific action — with a name and a date — that will address the root cause or establish a workable path around it.</div></div>
+          <div class="wk-row"><div class="wk-q">Barrier 2 — name, type, and response</div><div class="wk-a">Repeat for your second most significant barrier. Focus on what is most likely to appear in Sprints 1 or 2.</div></div>
+        </div>
+        <div class="wk-section">
+          <div class="wk-section-title">Element 4 — Peer review</div>
+          <div class="wk-row"><div class="wk-q">Peer reviewer name</div><div class="wk-a">Name of the colleague reviewing your plan — ideally someone who has also completed this program.</div></div>
+          <div class="wk-row"><div class="wk-q">Peer review question 1</div><div class="wk-a">"Is my sprint goal specific enough that you would know at end of sprint whether it was achieved — without asking me?" Record their answer and any suggested refinements.</div></div>
+          <div class="wk-row"><div class="wk-q">Peer review question 2</div><div class="wk-a">"Is my response to each barrier realistic given what you know about this organization?" Record their answer and any adjustments made.</div></div>
+          <div class="wk-row"><div class="wk-q">Revision after peer review</div><div class="wk-a">What did you change as a result of the peer review? If nothing changed, why not?</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="wk-box">
+      <h4>Facilitator debrief — three questions for the group</h4>
+      <p>1. Who had the hardest time writing their sprint goal in a single sentence — and what did that reveal about the project's clarity of purpose?</p>
+      <p>2. What was the most common barrier across the room? Is there something the organization could address collectively?</p>
+      <p>3. What did peer review surface that you had not noticed on your own?</p>
+    </div>
+  </div>
+
+  <div id="tab-quiz" class="tp">
+    <div class="slbl">Final assessment — 10 questions · passing score 8/10</div>
+    <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+    <p class="prog-lbl" id="pl">Question 1 of 10</p>
+
+    <div class="qb"><p class="qt"><span class="qn">Q1. </span>A policy team's sprint goal is: "Work on the regulatory options paper." What is the main problem?</p>
+      <div class="opt" onclick="a(this,0,false)"><span class="ol">A</span>The goal is too ambitious for a two-week sprint.</div>
+      <div class="opt" onclick="a(this,0,true)"><span class="ol">B</span>The goal is not specific enough — there is no clear end state to evaluate at the sprint review.</div>
+      <div class="opt" onclick="a(this,0,false)"><span class="ol">C</span>The goal should reference a user story rather than a deliverable.</div>
+      <div class="opt" onclick="a(this,0,false)"><span class="ol">D</span>The goal is suitable but should also include a timeline.</div>
+      <div class="fb" id="fb0"></div></div>
+
+    <div class="qb"><p class="qt"><span class="qn">Q2. </span>In the hybrid model, how do waterfall gates and agile sprints relate?</p>
+      <div class="opt" onclick="a(this,1,false)"><span class="ol">A</span>Waterfall gates replace sprint reviews at the end of each project phase.</div>
+      <div class="opt" onclick="a(this,1,false)"><span class="ol">B</span>Agile sprints and waterfall gates run in parallel — neither depends on the other.</div>
+      <div class="opt" onclick="a(this,1,true)"><span class="ol">C</span>Waterfall gates govern formal external commitments; agile sprints run inside the phases between gates, producing the work that feeds each milestone.</div>
+      <div class="opt" onclick="a(this,1,false)"><span class="ol">D</span>Waterfall gates are temporary and phased out as agile adoption matures.</div>
+      <div class="fb" id="fb1"></div></div>
+
+    <div class="qb"><p class="qt"><span class="qn">Q3. </span>A program team's backlog has grown for four consecutive sprints — new items are added each sprint and old ones are not completed or deferred. This is best described as:</p>
+      <div class="opt" onclick="a(this,2,false)"><span class="ol">A</span>Thorough discovery work uncovering new requirements.</div>
+      <div class="opt" onclick="a(this,2,true)"><span class="ol">B</span>A leading indicator that scope is not being managed — items accumulate without deliberate prioritization or deferral.</div>
+      <div class="opt" onclick="a(this,2,false)"><span class="ol">C</span>Normal backlog behavior — backlogs should always grow as projects progress.</div>
+      <div class="opt" onclick="a(this,2,false)"><span class="ol">D</span>A sign the product owner needs to be replaced.</div>
+      <div class="fb" id="fb2"></div></div>
+
+    <div class="qb"><p class="qt"><span class="qn">Q4. </span>Midway through Sprint 3, a senior program officer informally asks the team lead to pull together a jurisdictional scan. What is the correct response?</p>
+      <div class="opt" onclick="a(this,3,false)"><span class="ol">A</span>Agree — the request is small and the team should support senior officers.</div>
+      <div class="opt" onclick="a(this,3,false)"><span class="ol">B</span>Decline firmly — mid-sprint changes are not permitted.</div>
+      <div class="opt" onclick="a(this,3,true)"><span class="ol">C</span>Add it to the backlog, raise it at the next sprint planning session, and confirm with the product owner whether it should be prioritized above existing items.</div>
+      <div class="opt" onclick="a(this,3,false)"><span class="ol">D</span>Complete the scan outside the sprint so it does not affect velocity metrics.</div>
+      <div class="fb" id="fb3"></div></div>
+
+    <div class="qb"><p class="qt"><span class="qn">Q5. </span>For three sprints in a row, the retrospective agrees on "better communication" as the improvement — but nothing specific is ever put in place. What does this most likely indicate?</p>
+      <div class="opt" onclick="a(this,4,false)"><span class="ol">A</span>Communication is the team's biggest challenge and will take time to improve.</div>
+      <div class="opt" onclick="a(this,4,true)"><span class="ol">B</span>The improvement is too vague to act on — retrospective outcomes must be specific and observable, not general aspirations.</div>
+      <div class="opt" onclick="a(this,4,false)"><span class="ol">C</span>The delivery facilitator should be replaced with someone with stronger interpersonal skills.</div>
+      <div class="opt" onclick="a(this,4,false)"><span class="ol">D</span>Retrospectives should be held less frequently to allow agreed improvements time to take effect.</div>
+      <div class="fb" id="fb4"></div></div>
+
+    <div class="qb"><p class="qt"><span class="qn">Q6. </span>Which best describes the product owner's role in a government program team?</p>
+      <div class="opt" onclick="a(this,5,false)"><span class="ol">A</span>Manages daily tasks of team members and monitors individual output.</div>
+      <div class="opt" onclick="a(this,5,false)"><span class="ol">B</span>Facilitates sprint ceremonies and removes blockers that slow the team.</div>
+      <div class="opt" onclick="a(this,5,true)"><span class="ol">C</span>Owns the backlog — setting priorities, connecting work to program purpose and stakeholder need, and making scope decisions when direction changes.</div>
+      <div class="opt" onclick="a(this,5,false)"><span class="ol">D</span>Writes all user stories and produces all deliverables for the team's review.</div>
+      <div class="fb" id="fb5"></div></div>
+
+    <div class="qb"><p class="qt"><span class="qn">Q7. </span>A branch director is briefing her Deputy Minister on a below-target sprint with resolved blockers and an on-track milestone. Which statement best fits the three-part communication structure?</p>
+      <div class="opt" onclick="a(this,6,false)"><span class="ol">A</span>"The team has faced some challenges this sprint but is working hard to get back on track."</div>
+      <div class="opt" onclick="a(this,6,false)"><span class="ol">B</span>"Sprint 4 was impacted by external delays but we are still hopeful the submission date can be met."</div>
+      <div class="opt" onclick="a(this,6,true)"><span class="ol">C</span>"Sprint 4 completed three of five items. Two were delayed by legal clearance — now resolved. The 15 July submission remains on track; Sprint 5 delivers the remaining eligibility criteria and stakeholder summary."</div>
+      <div class="opt" onclick="a(this,6,false)"><span class="ol">D</span>"We encountered blockers in Sprint 4 that have affected our velocity average across the project."</div>
+      <div class="fb" id="fb6"></div></div>
+
+    <div class="qb"><p class="qt"><span class="qn">Q8. </span>A colleague asks: "Does agile mean you never have a fixed plan?" What is the most accurate response?</p>
+      <div class="opt" onclick="a(this,7,false)"><span class="ol">A</span>"That's right — agile teams respond to what emerges rather than planning in advance."</div>
+      <div class="opt" onclick="a(this,7,false)"><span class="ol">B</span>"No — agile teams plan everything upfront, just using different terminology."</div>
+      <div class="opt" onclick="a(this,7,true)"><span class="ol">C</span>"Agile teams plan constantly — but in shorter horizons, close to execution when information is most reliable. The backlog is the plan; sprint planning makes it specific every two weeks."</div>
+      <div class="opt" onclick="a(this,7,false)"><span class="ol">D</span>"Agile is incompatible with fixed plans, which is why it only works for software projects."</div>
+      <div class="fb" id="fb7"></div></div>
+
+    <div class="qb"><p class="qt"><span class="qn">Q9. </span>A new Deputy Director says: "I need to know what we're delivering and when — I can't have things changing every fortnight." What is the most effective first response?</p>
+      <div class="opt" onclick="a(this,8,false)"><span class="ol">A</span>Explain the Agile Manifesto values and how they apply to government work.</div>
+      <div class="opt" onclick="a(this,8,false)"><span class="ol">B</span>Revert to a traditional project plan for the Deputy Director while continuing sprints internally.</div>
+      <div class="opt" onclick="a(this,8,true)"><span class="ol">C</span>Show the Deputy Director the current sprint summary and milestone forecast — demonstrating that this approach provides more reliable delivery visibility than a traditional project plan, not less.</div>
+      <div class="opt" onclick="a(this,8,false)"><span class="ol">D</span>Ask the Deputy Director to attend three sprint reviews before forming a judgment.</div>
+      <div class="fb" id="fb8"></div></div>
+
+    <div class="qb"><p class="qt"><span class="qn">Q10. </span>Which of the following best describes what "done" means in an agile government team?</p>
+      <div class="opt" onclick="a(this,9,false)"><span class="ol">A</span>The work has been drafted and submitted to the product owner for review.</div>
+      <div class="opt" onclick="a(this,9,false)"><span class="ol">B</span>The team lead has marked the task as complete on the task board.</div>
+      <div class="opt" onclick="a(this,9,true)"><span class="ol">C</span>The work has been completed to the team's pre-agreed definition of done — including any review, clearance, or quality standard required — and accepted at the sprint review.</div>
+      <div class="opt" onclick="a(this,9,false)"><span class="ol">D</span>The work has been delivered to the stakeholder who requested it.</div>
+      <div class="fb" id="fb9"></div></div>
+
+    <div id="score-area" style="display:none">
+      <div class="score-card" id="sc">
+        <div class="score-big" id="sn"></div>
+        <div class="score-sub" id="ss"></div>
+        <div class="score-msg" id="sm"></div>
+      </div>
+      <div id="cert-area" style="display:none">
+        <div class="cert-shell">
+          <p class="cert-title">Certificate of completion</p>
+          <p class="cert-name">Agile for Government</p>
+          <p class="cert-body">This certifies successful completion of the eight-session micro-learning program on agile project management adapted for program delivery and policy development in a government environment.</p>
+          <div class="cert-sessions">
+            <span class="cert-session">Session 1: What is agile?</span>
+            <span class="cert-session">Session 2: Sprints and backlogs</span>
+            <span class="cert-session">Session 3: Hybrid model</span>
+            <span class="cert-session">Session 4: Adapting to change</span>
+            <span class="cert-session">Session 5: Roles and ceremonies</span>
+            <span class="cert-session">Session 6: Measuring progress</span>
+            <span class="cert-session">Session 7: Getting buy-in</span>
+            <span class="cert-session">Session 8: Action plan</span>
+          </div>
+          <div class="cert-line"></div>
+          <p class="cert-footer">Passed with a score of <span id="cs"></span> out of 10 on the final assessment</p>
+        </div>
+      </div>
+      <button class="rb" onclick="resetQ()">Retake assessment</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var fbs=[
+  {c:"Correct. A sprint goal must have a clear end state to evaluate at the sprint review. 'Work on the options paper' is activity language — there is no way to know at the end of the sprint whether the team succeeded. A better goal: 'Complete all three options with supporting evidence, ready for branch director review.'",w:"Not quite. The problem is specificity, not ambition or format. 'Work on X' describes activity, not an outcome. A sprint goal must define an end state that can be clearly evaluated at the sprint review."},
+  {c:"Correct. Waterfall gates govern formal external commitments — approvals, submissions, sign-offs. Agile sprints run inside the phases between those gates, producing the work that feeds each milestone with quality built in throughout rather than rushed at the end.",w:"Not quite. In the hybrid model, waterfall gates and agile sprints serve distinct, complementary purposes. Gates govern formal commitments; sprints govern the work between them. They are not parallel, interchangeable, or temporary."},
+  {c:"Correct. Consistent backlog growth across four sprints means scope is not being managed — items accumulate without deliberate prioritization or deferral. The product owner should be actively deciding what stays, what is deferred, and what is removed as priorities evolve.",w:"Not quite. Some early backlog growth is normal as teams discover new work. Growth across four consecutive sprints without completion or deferral is a scope management problem — the backlog is becoming a dumping ground rather than a prioritized plan."},
+  {c:"Correct. All new requests go to the backlog and are prioritized through sprint planning regardless of who makes them or how small they seem. This keeps trade-offs visible and decisions deliberate. Informal mid-sprint absorption — or completing work outside the sprint — both undermine the discipline the team has built.",w:"Not quite. Agile does not mean a flat refusal, but it does not permit informal mid-sprint additions either. The backlog is the correct route for all new requests — it makes the trade-off visible and puts the prioritization decision with the product owner, where it belongs."},
+  {c:"Correct. 'Better communication' is an aspiration, not an action. Retrospective improvements must be specific enough to implement and observable enough to evaluate — for example, 'the delivery facilitator will send a written blocker summary within one hour of each standup.' If it cannot be checked at the next retrospective, it is too vague.",w:"Not quite. The issue is not frequency, facilitator skill, or patience — it is that the agreed improvement is too vague to act on. Retrospective outputs must be specific and observable. 'Better communication' fails both tests."},
+  {c:"Correct. The product owner owns the backlog — setting and maintaining priorities, connecting work to program purpose and stakeholder need, and making scope decisions when direction changes. Managing individual tasks, facilitating ceremonies, and writing deliverables belong to other roles.",w:"Not quite. The product owner owns the backlog and the priorities. Managing daily tasks belongs to the delivery team; facilitating ceremonies belongs to the delivery facilitator; producing deliverables is the delivery team's work."},
+  {c:"Correct. This applies the three-part structure precisely: what was completed, what happened and how it was resolved, and confirmation the milestone is on track with specifics. It is honest, forward-looking, and gives the Deputy Minister exactly what she needs.",w:"Not quite. Vague reassurance, unresolved uncertainty, and velocity data that senior officials cannot interpret are all weaker than a specific, honest, forward-looking summary. The three-part structure — what was done, what happened, what the path forward is — produces the strongest answer."},
+  {c:"Correct. Agile teams plan constantly — the backlog is their plan and sprint planning translates the highest-priority items into a two-week commitment close to execution, when information is most reliable. This directly addresses the 'no fixed plan' misconception.",w:"Not quite. Agile teams plan constantly — the key difference is the planning horizon. The backlog is the full plan; sprint planning makes it specific and actionable every fortnight, close to execution when information is most reliable."},
+  {c:"Correct. Showing evidence directly answers the Deputy Director's concern about delivery predictability. The sprint summary and milestone forecast demonstrate that the approach provides more reliable visibility than a traditional project plan — which is exactly what she needs to see.",w:"Not quite. Methodology explanations, running dual systems, or asking for patience before engagement are all less persuasive than showing concrete evidence. The sprint summary and forecast directly answer the Deputy Director's concern in terms she can immediately evaluate."},
+  {c:"Correct. Done in an agile government team means the work has been completed to the pre-agreed definition of done — including all review, clearance, and quality requirements — and accepted at the sprint review. Drafted, submitted, marked on a board, or delivered are all intermediate stages, not done.",w:"Not quite. Done is a precise standard: completed to the pre-agreed definition of done and accepted at the sprint review. Drafting, submitting, marking on a board, or delivering to a stakeholder are earlier stages. Only sprint review acceptance against the agreed standard constitutes done."}
+];
+var answered=new Array(10).fill(false),scores=new Array(10).fill(null);
+function a(el,q,correct){
+  if(answered[q])return;
+  answered[q]=true;scores[q]=correct;
+  var opts=el.parentElement.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    var h=o.getAttribute('onclick')||'';
+    var isThis=(o===el),isCorrect=h.indexOf(',true)')>-1;
+    if(isThis&&correct)o.classList.add('sc');
+    else if(isThis&&!correct)o.classList.add('sw');
+    else if(!correct&&isCorrect)o.classList.add('rv');
+  });
+  var fb=document.getElementById('fb'+q);
+  fb.textContent=correct?fbs[q].c:fbs[q].w;
+  fb.className='fb '+(correct?'correct':'wrong');
+  var done=answered.filter(function(x){return x;}).length;
+  document.getElementById('pf').style.width=Math.round(done/10*100)+'%';
+  document.getElementById('pl').textContent=done===10?'All questions answered':'Question '+(done+1)+' of 10';
+  if(answered.every(function(x){return x;}))showScore();
+}
+function showScore(){
+  var t=scores.filter(function(s){return s===true;}).length,pct=Math.round(t/10*100),pass=t>=8;
+  document.getElementById('sc').className='score-card '+(pass?'pass':'fail');
+  document.getElementById('sn').textContent=t+'/10';
+  document.getElementById('ss').textContent=pct+'% — '+(pass?'Assessment passed':'Assessment not yet passed');
+  var msg=t===10?'Outstanding — a perfect score. You have demonstrated thorough understanding of agile principles and their application in a government context.':t===9?'Excellent result. Strong command of the program content with only one question to revisit.':t===8?'Well done — you have met the passing standard. Review the questions you missed before starting your first sprint.':t===7?'A solid attempt, just below the passing threshold of 8. Review the written guides for the sessions where you missed questions, then retake the assessment.':'Take your time to review the written guides across all eight sessions before retaking. The content is there — this is about consolidating it.';
+  document.getElementById('sm').textContent=msg;
+  document.getElementById('score-area').style.display='block';
+  if(pass){document.getElementById('cert-area').style.display='block';document.getElementById('cs').textContent=t;}
+}
+function resetQ(){
+  answered=new Array(10).fill(false);scores=new Array(10).fill(null);
+  document.querySelectorAll('.opt').forEach(function(o){o.className='opt';});
+  document.querySelectorAll('.fb').forEach(function(f){f.textContent='';f.className='fb';});
+  document.getElementById('score-area').style.display='none';
+  document.getElementById('cert-area').style.display='none';
+  document.getElementById('pf').style.width='0%';
+  document.getElementById('pl').textContent='Question 1 of 10';
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 5 — Giving staff a clear process: agile roles and ceremonies</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;padding:24px 16px}
+.page{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:28px 28px 40px;border:1px solid #e0ddd5}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#E1F5EE;color:#085041;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;margin-bottom:14px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#1D9E75}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.meta{font-size:13px;color:#6b6960;margin:0 0 24px;display:flex;gap:12px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #e8e6e0;margin:22px 0}
+.slbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9c9a92;margin:0 0 10px}
+.objs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:22px}
+.obj{background:#E1F5EE;border-radius:8px;padding:11px 13px}
+.obj-n{font-size:11px;font-weight:600;color:#0F6E56;margin:0 0 4px}
+.obj-t{font-size:12px;color:#085041;margin:0;line-height:1.45}
+.gb{margin-bottom:20px}
+.gb h3{font-size:16px;font-weight:600;margin:0 0 9px}
+.gb p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 9px}
+.gb p:last-child{margin:0}
+.pq{border-left:3px solid #1D9E75;padding:9px 15px;margin:12px 0;background:#E1F5EE;border-radius:0 8px 8px 0}
+.pq p{font-size:14px;color:#085041;margin:0;font-style:italic;line-height:1.55}
+.roles-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:12px 0}
+.role-card{border-radius:8px;padding:13px 15px;border:1px solid #e0ddd5}
+.role-tag{font-size:11px;font-weight:600;padding:2px 9px;border-radius:9px;margin-bottom:7px;display:inline-block}
+.role-card h4{font-size:13px;font-weight:600;margin:0 0 5px}
+.role-card p{font-size:12px;margin:0 0 6px;line-height:1.55}
+.role-card ul{margin:0;padding-left:15px}
+.role-card li{font-size:12px;line-height:1.55;margin-bottom:2px}
+.role-card.po{background:#EEEDFE;border-color:#AFA9EC}
+.role-card.po .role-tag{background:#EEEDFE;color:#3C3489}
+.role-card.po h4{color:#3C3489}
+.role-card.po p,.role-card.po li{color:#534AB7}
+.role-card.sm{background:#E1F5EE;border-color:#5DCAA5}
+.role-card.sm .role-tag{background:#E1F5EE;color:#085041}
+.role-card.sm h4{color:#085041}
+.role-card.sm p,.role-card.sm li{color:#0F6E56}
+.role-card.dt{background:#FAEEDA;border-color:#EF9F27}
+.role-card.dt .role-tag{background:#FAEEDA;color:#633806}
+.role-card.dt h4{color:#633806}
+.role-card.dt p,.role-card.dt li{color:#854F0B}
+.ceremony-list{margin:12px 0}
+.cer{border:1px solid #e0ddd5;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.cer-hdr{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;background:#f8f7f4;transition:background .15s}
+.cer-hdr:hover{background:#f0ede8}
+.cer-badge{font-size:11px;font-weight:600;padding:2px 9px;border-radius:9px;white-space:nowrap;flex-shrink:0}
+.cer-name{font-size:14px;font-weight:600;flex:1}
+.cer-time{font-size:12px;color:#9c9a92;white-space:nowrap}
+.cer-chev{font-size:12px;color:#9c9a92;transition:transform .2s;flex-shrink:0}
+.cer-chev.open{transform:rotate(90deg)}
+.cer-body{display:none;padding:12px 14px;border-top:1px solid #e0ddd5;background:#fff}
+.cer-body.open{display:block}
+.cer-body p{font-size:13px;color:#4a4a48;line-height:1.65;margin:0 0 8px}
+.cer-body p:last-child{margin:0}
+.cer-body ul{margin:4px 0;padding-left:16px}
+.cer-body li{font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:3px}
+.cer.plan .cer-badge{background:#E1F5EE;color:#085041}
+.cer.standup .cer-badge{background:#EEEDFE;color:#3C3489}
+.cer.review .cer-badge{background:#FAEEDA;color:#633806}
+.cer.retro .cer-badge{background:#FAECE7;color:#712B13}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.ic{border-radius:8px;padding:12px 14px;border:1px solid #e0ddd5;background:#f8f7f4}
+.ic h4{font-size:13px;font-weight:600;margin:0 0 6px}
+.ic ul{margin:0;padding-left:15px}
+.ic li{font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px}
+.tab-bar{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid #e0ddd5}
+.tab{font-size:14px;padding:8px 13px;cursor:pointer;color:#6b6960;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .15s}
+.tab:hover{color:#1a1a1a}
+.tab.active{color:#1a1a1a;border-bottom-color:#1D9E75;font-weight:600}
+.tp{display:none}
+.tp.active{display:block}
+.slide{background:#fff;border:1px solid #e0ddd5;border-radius:12px;padding:15px 17px;margin-bottom:8px}
+.sln{font-size:11px;color:#9c9a92;font-weight:600;margin:0 0 4px}
+.slt{font-size:15px;font-weight:600;margin:0 0 7px}
+.sln2{font-size:13px;color:#4a4a48;line-height:1.6;margin:0}
+.slb{margin:5px 0 0;padding-left:15px}
+.slb li{font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px}
+.wk-box{background:#E1F5EE;border:1px solid #5DCAA5;border-radius:12px;padding:15px 17px;margin:0 0 16px}
+.wk-box h4{font-size:14px;font-weight:600;color:#085041;margin:0 0 7px}
+.wk-box p{font-size:13px;color:#0F6E56;margin:0 0 7px;line-height:1.6}
+.wk-box p:last-child{margin:0}
+.wk-tpl{background:#fff;border:1px solid #5DCAA5;border-radius:8px;padding:13px 15px;margin:12px 0}
+.wt-lbl{font-size:11px;font-weight:600;color:#085041;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.wk-row{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.wk-row:last-child{margin:0}
+.wk-q{font-size:13px;color:#085041;font-weight:600;min-width:180px;flex-shrink:0;line-height:1.5;padding-top:2px}
+.wk-a{flex:1;background:#E1F5EE;border-radius:6px;padding:8px 10px;font-size:12px;color:#0F6E56;font-style:italic;line-height:1.5}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:8px;border:1px solid #e0ddd5;cursor:pointer;font-size:14px;color:#4a4a48;background:#fff;line-height:1.5;margin-bottom:6px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b0ada5;background:#f8f7f4}
+.opt.sc{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt.sw{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.opt.rv{background:#EAF3DE;border-color:#639922;color:#27500A}
+.ol{font-size:12px;font-weight:600;min-width:17px;padding-top:1px;flex-shrink:0}
+.qb{margin-bottom:20px}
+.qt{font-size:14px;font-weight:600;margin:0 0 9px;line-height:1.5}
+.qn{color:#9c9a92;font-weight:400}
+.fb{font-size:13px;margin:7px 0 0;padding:10px 11px;border-radius:8px;line-height:1.5}
+.fb.correct{background:#EAF3DE;color:#27500A}
+.fb.wrong{background:#FCEBEB;color:#791F1F}
+.sbg{height:8px;background:#f0ede8;border-radius:4px;overflow:hidden;border:1px solid #e0ddd5;margin:14px 0 6px}
+.sbf{height:100%;background:#1D9E75;border-radius:4px;transition:width .5s}
+.ss{font-size:14px;color:#4a4a48;margin:0}
+.rb{font-size:13px;padding:5px 13px;border-radius:8px;border:1px solid #d0cdc5;background:#fff;color:#4a4a48;cursor:pointer;margin-top:4px}
+.rb:hover{background:#f8f7f4}
+@media(max-width:600px){.objs{grid-template-columns:1fr 1fr}.roles-grid{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.wk-row{flex-direction:column}.wk-q{min-width:0}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="badge"><div class="dot"></div>Session 5 of 8</div>
+  <h1>Giving staff a clear process: agile roles and ceremonies</h1>
+  <div class="meta"><span>Phase 2: Apply</span><span>·</span><span>30 min</span><span>·</span><span>All staff and managers</span></div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('guide',this)">Written guide</button>
+    <button class="tab" onclick="showTab('slides',this)">Slide deck outline</button>
+    <button class="tab" onclick="showTab('workshop',this)">Workshop activity</button>
+    <button class="tab" onclick="showTab('quiz',this)">Knowledge check</button>
+  </div>
+
+  <!-- GUIDE -->
+  <div id="tab-guide" class="tp active">
+    <div class="slbl">Learning objectives</div>
+    <div class="objs">
+      <div class="obj"><div class="obj-n">Objective 1</div><p class="obj-t">Describe the three core agile roles adapted for government teams</p></div>
+      <div class="obj"><div class="obj-n">Objective 2</div><p class="obj-t">Explain what each ceremony achieves and how long it takes</p></div>
+      <div class="obj"><div class="obj-n">Objective 3</div><p class="obj-t">Run an effective 15-minute standup in a hybrid office environment</p></div>
+      <div class="obj"><div class="obj-n">Objective 4</div><p class="obj-t">Use retrospectives as a structured tool for continuous improvement</p></div>
+    </div>
+    <hr>
+    <div class="slbl">Guide content</div>
+
+    <div class="gb">
+      <h3>Why roles and ceremonies matter</h3>
+      <p>One of the most common frustrations in teams new to agile is a lack of clarity about who does what and when. Without clear roles, decisions stall. Without a shared rhythm, individuals work in parallel rather than together. Agile addresses both by defining three core roles and four regular ceremonies that together create a predictable, low-overhead structure for team delivery.</p>
+      <p>In a government context, these roles do not replace your existing organizational structure — they describe how people function within a delivery team. A policy analyst can serve as a product owner. A senior program officer can act as a delivery team member. A branch director might take a light-touch product owner role while delegating day-to-day to a team lead.</p>
+      <div class="pq"><p>Agile roles describe how people work together to deliver. They sit alongside your organizational chart, not instead of it.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>The three core roles</h3>
+      <div class="roles-grid">
+        <div class="role-card po">
+          <div class="role-tag">Product owner</div>
+          <h4>In government: the program lead or policy manager</h4>
+          <p>The product owner represents the program's purpose and stakeholders. They own the backlog — deciding what gets worked on, in what order, and why. They are the team's primary connection to ministerial direction and departmental priorities.</p>
+          <ul>
+            <li>Sets and maintains backlog priorities</li>
+            <li>Clarifies the "why" behind each piece of work</li>
+            <li>Accepts or requests revision of completed work at sprint reviews</li>
+            <li>Makes scope decisions when direction changes</li>
+          </ul>
+        </div>
+        <div class="role-card sm">
+          <div class="role-tag">Delivery facilitator</div>
+          <h4>In government: the team lead or project coordinator</h4>
+          <p>This person protects the team's ability to deliver — removing blockers, facilitating ceremonies, and shielding the team from interruptions that fall outside the sprint plan. (In traditional agile this role is called "scrum master.")</p>
+          <ul>
+            <li>Facilitates sprint planning, standups, reviews, and retrospectives</li>
+            <li>Identifies and escalates blockers the team cannot resolve</li>
+            <li>Coaches the team on agile practices</li>
+            <li>Protects the sprint from unplanned interruptions</li>
+          </ul>
+        </div>
+        <div class="role-card dt">
+          <div class="role-tag">Delivery team</div>
+          <h4>In government: program officers, policy analysts, subject matter experts</h4>
+          <p>The delivery team does the work. They self-organize to complete the sprint goal, pulling tasks from the backlog rather than waiting to be assigned.</p>
+          <ul>
+            <li>Commits to sprint goals collectively</li>
+            <li>Self-organizes around the work within the sprint</li>
+            <li>Raises blockers at standups before they become delays</li>
+            <li>Contributes to retrospective improvements</li>
+          </ul>
+        </div>
+      </div>
+      <p>Delivery teams work best at three to seven people. If your team is larger, consider splitting into sub-teams with their own sprints feeding a shared backlog.</p>
+    </div>
+
+    <div class="gb">
+      <h3>The four ceremonies</h3>
+      <p>Ceremonies are the recurring touchpoints that give the team its rhythm. Each serves a distinct function. Tap any ceremony to see what it involves in practice.</p>
+      <div class="ceremony-list">
+        <div class="cer plan">
+          <div class="cer-hdr" onclick="toggleCer(this)">
+            <span class="cer-badge">Sprint planning</span>
+            <span class="cer-name">What will we achieve this sprint, and how?</span>
+            <span class="cer-time">1–2 hrs · Start of sprint</span>
+            <span class="cer-chev">▶</span>
+          </div>
+          <div class="cer-body">
+            <p>Sprint planning answers two questions: what is the sprint goal, and what work will the team commit to this sprint? The product owner presents the top backlog items. The team discusses each, confirms the definition of done, and commits to a sprint goal in one sentence.</p>
+            <p>In a government context, the sprint goal should link to a real deliverable — not a vague direction. A strong goal: "Complete the first draft of all three policy options with supporting evidence, ready for branch director review."</p>
+            <ul>
+              <li>Review and clarify top backlog items</li>
+              <li>Agree the definition of done for each item brought into the sprint</li>
+              <li>Commit to a specific, achievable sprint goal</li>
+              <li>Assign initial tasks or allow self-assignment on day one</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cer standup">
+          <div class="cer-hdr" onclick="toggleCer(this)">
+            <span class="cer-badge">Daily standup</span>
+            <span class="cer-name">What is on track, and what is blocked?</span>
+            <span class="cer-time">15 min · Each working day</span>
+            <span class="cer-chev">▶</span>
+          </div>
+          <div class="cer-body">
+            <p>The standup is a brief daily coordination meeting — not a status report to a manager. Each team member answers three questions: what did I complete yesterday, what will I work on today, and is anything blocking my progress?</p>
+            <p>The 15-minute limit is firm. Blockers are noted but not solved in the standup — they are followed up bilaterally after the meeting. In hybrid offices, everyone joins by video, camera on.</p>
+            <ul>
+              <li>Three questions per person: done, doing, blocked</li>
+              <li>Delivery facilitator notes blockers and assigns follow-up owners immediately after</li>
+              <li>Same time, same format, every day — consistency builds the habit</li>
+              <li>Team members speak to each other, not to the manager</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cer review">
+          <div class="cer-hdr" onclick="toggleCer(this)">
+            <span class="cer-badge">Sprint review</span>
+            <span class="cer-name">What did we complete — and does it meet the need?</span>
+            <span class="cer-time">1 hr · End of sprint</span>
+            <span class="cer-chev">▶</span>
+          </div>
+          <div class="cer-body">
+            <p>The sprint review is where the team shows what was completed. It is not a presentation — it is a working session. The product owner and relevant stakeholders review actual deliverables: a draft policy document, a completed stakeholder map, a tested consultation survey.</p>
+            <p>Work is either accepted (meets the definition of done) or returned for revision. Stakeholder feedback gathered here directly feeds the next sprint's planning session.</p>
+            <ul>
+              <li>Show real, completed work — not slide decks describing work in progress</li>
+              <li>The product owner formally accepts or requests revision of each item</li>
+              <li>Stakeholder feedback is captured and added to the backlog</li>
+              <li>The review is not a blame session — it is a quality checkpoint</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cer retro">
+          <div class="cer-hdr" onclick="toggleCer(this)">
+            <span class="cer-badge">Retrospective</span>
+            <span class="cer-name">How did we work — and what will we improve?</span>
+            <span class="cer-time">45 min · End of sprint</span>
+            <span class="cer-chev">▶</span>
+          </div>
+          <div class="cer-body">
+            <p>The retrospective is a structured conversation about process — not the work itself. The team reflects on three questions: what went well, what did not go well, and what one thing will we change next sprint?</p>
+            <p>Every retrospective must end with at least one specific, agreed improvement the team will implement in the next sprint. When people see that retros produce real change, they engage honestly. When retros produce nothing, they stop trying.</p>
+            <ul>
+              <li>Three questions only: what worked, what didn't, what do we change</li>
+              <li>Every retro must produce at least one specific, actionable improvement</li>
+              <li>The improvement is reviewed at the start of the next retro — did we actually do it?</li>
+              <li>The delivery facilitator ensures no one voice dominates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>Running an effective standup in a hybrid government office</h3>
+      <div class="g2">
+        <div class="ic">
+          <h4>What works</h4>
+          <ul>
+            <li>Same time every day — 9:15am after people have settled</li>
+            <li>Visible task board so everyone sees the sprint's status</li>
+            <li>Team members speak to each other, not to the manager</li>
+            <li>Delivery facilitator keeps time firmly — "let's take that offline"</li>
+            <li>Blockers are named and owned immediately, not deferred</li>
+          </ul>
+        </div>
+        <div class="ic">
+          <h4>What to avoid</h4>
+          <ul>
+            <li>The standup becoming a daily progress report to the branch director</li>
+            <li>Problem-solving in the standup — save it for a follow-up</li>
+            <li>People joining by phone without video in hybrid settings</li>
+            <li>Skipping standups when things are busy — that is when they are most needed</li>
+            <li>The manager speaking first — it sets the wrong tone</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>Retrospectives as a safe space for improvement</h3>
+      <p>A well-run retrospective is one of the highest-value practices an agile team can adopt. The difference between a retrospective that drives real change and one that feels like a formality comes down to two things: genuine psychological safety, and disciplined follow-through.</p>
+      <p>The delivery facilitator builds safety by being consistent — every retrospective follows the same format, every concern is treated with equal seriousness, and every agreed improvement is actually implemented.</p>
+      <div class="pq"><p>A retrospective that produces no change is not a retrospective — it is a meeting. The one non-negotiable output is at least one specific improvement the team will make in the next sprint.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>Key takeaway</h3>
+      <div class="pq"><p>Roles give clarity. Ceremonies give rhythm. Together they answer the two questions every team member should be able to answer at any point in a sprint: "What am I working on and why?" and "When will I next connect with the rest of the team?"</p></div>
+    </div>
+  </div>
+
+  <!-- SLIDES -->
+  <div id="tab-slides" class="tp">
+    <div class="slbl">Slide deck — facilitator outline (9 slides, ~35 min facilitated)</div>
+    <div class="slide"><div class="sln">Slide 1 — Title</div><div class="slt">Agile roles and ceremonies: giving your team a clear process</div><p class="sln2">Session 5 of 8. Phase 2: Apply. 30 min self-paced / 35 min facilitated. All staff and managers. Facilitator note: open with "On your current team, does everyone know right now what they are working on this week and who to go to if they are stuck?" Pause for reflection. This session gives teams the structure to answer yes, consistently.</p></div>
+    <div class="slide"><div class="sln">Slide 2 — Why it matters</div><div class="slt">Two questions every team member should always be able to answer</div><p class="sln2">Present the two diagnostic questions: "What am I working on and why?" and "When will I next connect with the rest of the team?" Without clear roles, the first question often goes unanswered. Without ceremonies, the second has no reliable answer. Facilitator: ask participants whether they can answer both questions right now for their own team.</p></div>
+    <div class="slide"><div class="sln">Slide 3 — Three roles</div><div class="slt">Three roles — and what they look like in a government team</div><p class="sln2">Present the three roles as a grid: product owner (program lead / policy manager), delivery facilitator (team lead / project coordinator), delivery team (program officers, policy analysts, subject matter experts). Key message: these roles describe how people function within a delivery team — they sit alongside the org chart, not instead of it. Ask which role participants think they would most naturally take on.</p></div>
+    <div class="slide"><div class="sln">Slide 4 — Product owner</div><div class="slt">The product owner: the team's connection to purpose and priority</div><p class="sln2">Go deeper on the product owner role. Key points: the product owner owns the backlog — deciding what gets worked on and in what order. They do not manage people; they manage priorities. Address the common concern: "What if the product owner is too senior to engage daily?" — the product owner does not need to be available all day, but must be reachable for backlog decisions and available for sprint planning and reviews.</p></div>
+    <div class="slide"><div class="sln">Slide 5 — Four ceremonies</div><div class="slt">Four ceremonies — their purpose and time investment</div><p class="sln2">Show the four ceremonies on a two-week sprint timeline: planning (day 1), standups (each day), review (day 10), retrospective (day 10). Total time investment: approximately 4–5 hours per two-week sprint per person. Key message: this is not a lot of meetings — it is a small, structured overhead that replaces unplanned coordination conversations that currently absorb much more time.</p></div>
+    <div class="slide"><div class="sln">Slide 6 — The standup</div><div class="slt">Running a 15-minute standup that actually works</div><p class="sln2">Walk through the standup format: three questions, 15 minutes, blockers noted but not solved in the room. Show the two-column comparison of what works vs. what to avoid. Facilitator activity: run a mock standup with the group — ask four or five volunteers to answer the three questions as if it were a real standup. Common coaching points: one sentence per question is enough; manager speaks last; blockers need an owner assigned on the spot.</p></div>
+    <div class="slide"><div class="sln">Slide 7 — The retrospective</div><div class="slt">Retrospectives: the engine of continuous improvement</div><p class="sln2">Focus on what separates a real retrospective from a performative one: psychological safety and disciplined follow-through. The one non-negotiable output is a specific, agreed improvement. Emphasize: the first retrospective a team runs is often uncomfortable — people are not used to being asked to critique process openly. That discomfort is normal and passes quickly when improvements are actually made.</p></div>
+    <div class="slide"><div class="sln">Slide 8 — Workshop</div><div class="slt">Workshop: draft your team working agreement</div><p class="sln2">Introduce the working agreement activity from the workshop tab. Teams document role assignments, ceremony schedule, standup format, and first retrospective improvement goal. Allow 15 minutes for teams to draft their agreement. Debrief: ask one or two teams to share their standup time and their first retro improvement. The working agreement becomes the team's one-page reference document.</p></div>
+    <div class="slide"><div class="sln">Slide 9 — Close</div><div class="slt">What's next</div><p class="sln2">Summarize: roles give clarity, ceremonies give rhythm. Together they answer the two questions. Preview Session 6: "Next session we look at how managers measure progress without micromanagement — light metrics and honest reporting in a government context." Direct to knowledge check. Two minutes for questions.</p></div>
+  </div>
+
+  <!-- WORKSHOP -->
+  <div id="tab-workshop" class="tp">
+    <div class="slbl">Workshop activity — team working agreement</div>
+    <div class="wk-box">
+      <h4>What is a team working agreement?</h4>
+      <p>A working agreement is a one-page document that captures how your team has agreed to operate together. It covers role assignments, ceremony schedule, standup format, and the team's first retrospective improvement goal. It takes about 15 minutes to draft and becomes the team's reference point when processes become unclear or new members join.</p>
+      <p>Use the template below as a starting point. Fill it in as a team — the discussion during drafting is often as valuable as the document itself.</p>
+    </div>
+
+    <div class="slbl" style="margin-top:4px">Working agreement template</div>
+
+    <div class="wk-tpl">
+      <div class="wt-lbl">Part 1 — Role assignments</div>
+      <div class="wk-row"><div class="wk-q">Product owner</div><div class="wk-a">Name / title of the person who will own the backlog and make scope decisions</div></div>
+      <div class="wk-row"><div class="wk-q">Delivery facilitator</div><div class="wk-a">Name / title of the person who will run ceremonies and escalate blockers</div></div>
+      <div class="wk-row"><div class="wk-q">Delivery team members</div><div class="wk-a">Names and primary responsibilities of each team member within the sprint</div></div>
+    </div>
+
+    <div class="wk-tpl">
+      <div class="wt-lbl">Part 2 — Ceremony schedule</div>
+      <div class="wk-row"><div class="wk-q">Sprint length</div><div class="wk-a">Two weeks recommended for most government program teams</div></div>
+      <div class="wk-row"><div class="wk-q">Sprint planning</div><div class="wk-a">Day and time (e.g. Monday 9:00–10:30am, first day of each sprint)</div></div>
+      <div class="wk-row"><div class="wk-q">Daily standup</div><div class="wk-a">Time and format (e.g. 9:15am each day, 15 min, video call — three questions format)</div></div>
+      <div class="wk-row"><div class="wk-q">Sprint review</div><div class="wk-a">Day and time (e.g. Friday 2:00–3:00pm, last day of each sprint)</div></div>
+      <div class="wk-row"><div class="wk-q">Retrospective</div><div class="wk-a">Day and time (e.g. Friday 3:00–3:45pm, immediately after sprint review)</div></div>
+    </div>
+
+    <div class="wk-tpl">
+      <div class="wt-lbl">Part 3 — Standup norms</div>
+      <div class="wk-row"><div class="wk-q">Standup format</div><div class="wk-a">Three questions: what did I complete yesterday / what will I work on today / what is blocking me</div></div>
+      <div class="wk-row"><div class="wk-q">Who speaks first</div><div class="wk-a">Team members in rotation — the product owner and delivery facilitator speak last</div></div>
+      <div class="wk-row"><div class="wk-q">How blockers are handled</div><div class="wk-a">Delivery facilitator notes blockers and assigns a follow-up owner; blockers are not discussed in the standup itself</div></div>
+      <div class="wk-row"><div class="wk-q">Remote participation</div><div class="wk-a">All remote participants join by video — camera on is the norm</div></div>
+    </div>
+
+    <div class="wk-tpl">
+      <div class="wt-lbl">Part 4 — Retrospective commitment</div>
+      <div class="wk-row"><div class="wk-q">Retrospective format</div><div class="wk-a">Three questions: what went well / what did not go well / what one thing will we change next sprint</div></div>
+      <div class="wk-row"><div class="wk-q">Our first improvement goal</div><div class="wk-a">The one specific process change the team will make starting in Sprint 1 (agree as a team)</div></div>
+      <div class="wk-row"><div class="wk-q">How we will know it worked</div><div class="wk-a">A brief, observable indicator — what will be different if this improvement succeeds?</div></div>
+    </div>
+
+    <div class="wk-tpl">
+      <div class="wt-lbl">Part 5 — Team agreements</div>
+      <div class="wk-row"><div class="wk-q">How we handle new requests mid-sprint</div><div class="wk-a">All new requests go to the backlog and are prioritized at the next sprint planning — unless the product owner declares them urgent enough to trigger a sprint reset</div></div>
+      <div class="wk-row"><div class="wk-q">How we communicate when stuck</div><div class="wk-a">Raise at the next standup if it can wait; contact the delivery facilitator directly if it needs same-day resolution</div></div>
+      <div class="wk-row"><div class="wk-q">How we will review this agreement</div><div class="wk-a">At the end of Sprint 3 retrospective — is the working agreement still accurate and useful?</div></div>
+    </div>
+
+    <div class="wk-box" style="margin-top:16px">
+      <h4>Facilitator debrief questions</h4>
+      <p>1. Was there disagreement about who should be the product owner? What did that reveal about how your team currently makes priority decisions?</p>
+      <p>2. What was the hardest part of the working agreement to fill in — and why?</p>
+      <p>3. What is the one process improvement your team most wants to make in Sprint 1?</p>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="tab-quiz" class="tp">
+    <div class="slbl">Knowledge check — 5 questions</div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q1. </span>A program team's branch director attends every daily standup and asks each team member to provide a detailed update on their tasks. After a few weeks, team members are preparing notes before standups. What is the most likely problem with this pattern?</p>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">A</span>The standup is too long — it should be reduced to five minutes.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">B</span>The delivery team should prepare notes before every standup as a matter of good practice.</div>
+      <div class="opt" onclick="ans(this,0,true)"><span class="ol">C</span>The standup has become a status report to a manager rather than peer coordination — it is no longer functioning as intended.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">D</span>The branch director should not attend standups under any circumstances.</div>
+      <div class="fb" id="fb0"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q2. </span>At a sprint review, the product owner reviews a completed draft policy brief and says it is not ready — it is missing the financial implications section required by the definition of done. What should happen next?</p>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">A</span>The item should be marked complete and the financial implications added informally after the sprint ends.</div>
+      <div class="opt" onclick="ans(this,1,true)"><span class="ol">B</span>The item should be returned for revision and moved back into the backlog to be completed in the next sprint.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">C</span>The definition of done should be updated to remove the financial implications requirement.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">D</span>The sprint review should be postponed until the financial implications section is complete.</div>
+      <div class="fb" id="fb1"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q3. </span>Which of the following best describes the primary responsibility of the product owner in a government program team?</p>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">A</span>Managing the day-to-day tasks of individual team members and tracking their time.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">B</span>Facilitating sprint ceremonies and removing blockers that slow the team's progress.</div>
+      <div class="opt" onclick="ans(this,2,true)"><span class="ol">C</span>Owning the backlog — setting and maintaining priorities and connecting the team's work to program purpose and stakeholder need.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">D</span>Producing all written deliverables and reviewing them before they are submitted.</div>
+      <div class="fb" id="fb2"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q4. </span>A policy team has been running retrospectives for three sprints. Each time, the team agrees on an improvement — but by the next retrospective, the improvement has not been implemented and a different one is agreed. What is the most likely cause?</p>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">A</span>The team is holding retrospectives too frequently — monthly would be more effective.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">B</span>The retrospective format is wrong — the team should use a different set of questions.</div>
+      <div class="opt" onclick="ans(this,3,true)"><span class="ol">C</span>Agreed improvements are not being followed through — the retrospective is producing discussion but not change, which is the defining feature of a performative retro.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">D</span>The delivery facilitator is choosing improvements that are too ambitious for a single sprint.</div>
+      <div class="fb" id="fb3"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q5. </span>A new program officer joins the team mid-project. She asks: "How do I know what I should be working on and when I'm next expected to connect with the team?" Which response best equips her to function as a delivery team member?</p>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">A</span>Direct her to the project plan, which lists all tasks and their assigned owners.</div>
+      <div class="opt" onclick="ans(this,4,true)"><span class="ol">B</span>Walk her through the working agreement and the current sprint backlog, explain the standup format, and invite her to the next sprint planning session so she can commit to work with the team.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">C</span>Ask the product owner to assign her a set of tasks for the remainder of the sprint.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">D</span>Suggest she observe the team for one full sprint before participating, to understand the process first.</div>
+      <div class="fb" id="fb4"></div>
+    </div>
+
+    <div id="score-area" style="display:none;margin-top:16px">
+      <div class="sbg"><div class="sbf" id="sbf" style="width:0%"></div></div>
+      <p class="ss" id="stxt"></p>
+      <button class="rb" onclick="resetQ()">Reset quiz</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var fbs=[
+  {c:"Correct. When team members prepare notes to brief a manager rather than coordinate with peers, the standup has become a status meeting — the opposite of its purpose. The delivery facilitator should refocus the standup on peer coordination.",w:"Not quite. The problem here is not the duration or the preparation — it is the dynamic. The standup has shifted from peer coordination to upward status reporting, which defeats its purpose and adds anxiety."},
+  {c:"Correct. Work that does not meet the definition of done is not done. Returning it to the backlog for completion in the next sprint is the right call — it maintains the team's quality standard.",w:"Not quite. The definition of done exists precisely to prevent this situation. Work returned from a sprint review goes back to the backlog and is completed in the next sprint. Neither marking it complete informally nor removing the requirement maintains the team's standards."},
+  {c:"Correct. The product owner owns the backlog — setting priorities, connecting work to purpose and stakeholder need, and making scope decisions. Managing tasks, facilitating ceremonies, and producing deliverables are other roles' responsibilities.",w:"Not quite. The product owner's primary responsibility is the backlog — what gets worked on, in what order, and why. Task management belongs to the delivery team; ceremony facilitation belongs to the delivery facilitator."},
+  {c:"Correct. When improvements are agreed but never implemented, the retrospective has become performative — a conversation that feels productive but produces no actual change. The fix is accountability: start each retro by reviewing whether last sprint's improvement was made.",w:"Not quite. The frequency and format of retrospectives are not the issue here. The problem is follow-through: agreed improvements are not being implemented. Starting each retrospective by reviewing whether the previous improvement was made is the most direct fix."},
+  {c:"Correct. The working agreement and sprint backlog answer both of her questions directly: the backlog shows what the team is working on and why, and the working agreement explains the ceremony schedule. Inviting her to sprint planning lets her commit to work with the team rather than being assigned tasks top-down.",w:"Not quite. A static project plan, top-down task assignment, and a passive observation period all work against the agile model. The working agreement and current backlog are the right tools to orient a new team member — and sprint planning is where she joins as an active participant."}
+];
+var answered=new Array(5).fill(false),scores=new Array(5).fill(null);
+function ans(el,q,correct){
+  if(answered[q])return;
+  answered[q]=true;scores[q]=correct;
+  var opts=el.parentElement.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    var h=o.getAttribute('onclick')||'';
+    var isThis=(o===el),isCorrect=h.indexOf(',true)')>-1;
+    if(isThis&&correct)o.classList.add('sc');
+    else if(isThis&&!correct)o.classList.add('sw');
+    else if(!correct&&isCorrect)o.classList.add('rv');
+  });
+  var fb=document.getElementById('fb'+q);
+  fb.textContent=correct?fbs[q].c:fbs[q].w;
+  fb.className='fb '+(correct?'correct':'wrong');
+  if(answered.every(function(a){return a;}))showScore();
+}
+function showScore(){
+  var t=scores.filter(function(s){return s===true;}).length,pct=Math.round(t/5*100);
+  document.getElementById('sbf').style.width=pct+'%';
+  var m=t===5?'Excellent — full marks! You are ready for Session 6.':t>=4?'Great work. Review any questions you missed before moving on.':t>=3?'Good effort. Re-read the guide sections for the concepts you missed.':'Consider re-reading the written guide before moving to Session 6.';
+  document.getElementById('stxt').textContent='You scored '+t+' out of 5 ('+pct+'%). '+m;
+  document.getElementById('score-area').style.display='block';
+}
+function resetQ(){
+  answered=new Array(5).fill(false);scores=new Array(5).fill(null);
+  document.querySelectorAll('.opt').forEach(function(o){o.className='opt';});
+  document.querySelectorAll('.fb').forEach(function(f){f.textContent='';f.className='fb';});
+  document.getElementById('score-area').style.display='none';
+  document.getElementById('sbf').style.width='0%';
+}
+function toggleCer(hdr){
+  var body=hdr.nextElementSibling;
+  var chev=hdr.querySelector('.cer-chev');
+  var isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  chev.classList.toggle('open',!isOpen);
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

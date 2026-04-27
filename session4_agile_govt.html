@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 4 — Adapting to changing project direction</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;padding:24px 16px}
+.page{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:28px 28px 40px;border:1px solid #e0ddd5}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#E1F5EE;color:#085041;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;margin-bottom:14px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#1D9E75}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.meta{font-size:13px;color:#6b6960;margin:0 0 24px;display:flex;gap:12px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #e8e6e0;margin:22px 0}
+.slbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9c9a92;margin:0 0 10px}
+.objs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:22px}
+.obj{background:#E1F5EE;border-radius:8px;padding:11px 13px}
+.obj-n{font-size:11px;font-weight:600;color:#0F6E56;margin:0 0 4px}
+.obj-t{font-size:12px;color:#085041;margin:0;line-height:1.45}
+.gb{margin-bottom:20px}
+.gb h3{font-size:16px;font-weight:600;margin:0 0 9px}
+.gb p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 9px}
+.gb p:last-child{margin:0}
+.pq{border-left:3px solid #1D9E75;padding:9px 15px;margin:12px 0;background:#E1F5EE;border-radius:0 8px 8px 0}
+.pq p{font-size:14px;color:#085041;margin:0;font-style:italic;line-height:1.55}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.ct{border-radius:8px;padding:12px 14px;border:1px solid #e0ddd5}
+.ct .lbl{font-size:11px;font-weight:600;padding:2px 8px;border-radius:9px;margin-bottom:6px;display:inline-block}
+.ct h4{font-size:13px;font-weight:600;margin:0 0 4px}
+.ct p{font-size:12px;margin:0;line-height:1.5}
+.ct.pol{background:#EEEDFE;border-color:#AFA9EC}
+.ct.pol .lbl{background:#EEEDFE;color:#3C3489}
+.ct.pol h4{color:#3C3489}
+.ct.pol p{color:#534AB7}
+.ct.res{background:#FAEEDA;border-color:#EF9F27}
+.ct.res .lbl{background:#FAEEDA;color:#633806}
+.ct.res h4{color:#633806}
+.ct.res p{color:#854F0B}
+.ct.sco{background:#E1F5EE;border-color:#5DCAA5}
+.ct.sco .lbl{background:#E1F5EE;color:#085041}
+.ct.sco h4{color:#085041}
+.ct.sco p{color:#0F6E56}
+.ct.con{background:#FAECE7;border-color:#F0997B}
+.ct.con .lbl{background:#FAECE7;color:#712B13}
+.ct.con h4{color:#712B13}
+.ct.con p{color:#993C1D}
+.steps{margin:12px 0}
+.si{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #e8e6e0}
+.si:last-child{border-bottom:none}
+.sn{min-width:25px;height:25px;border-radius:50%;background:#E1F5EE;border:1px solid #5DCAA5;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#085041;flex-shrink:0;margin-top:1px}
+.sb h4{font-size:13px;font-weight:600;margin:0 0 3px}
+.sb p{font-size:13px;color:#4a4a48;margin:0;line-height:1.55}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.ic{border-radius:8px;padding:12px 14px;border:1px solid #e0ddd5}
+.ic h4{font-size:13px;font-weight:600;margin:0 0 6px}
+.ic ul{margin:0;padding-left:15px}
+.ic li{font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px}
+.ic.tel{background:#E1F5EE;border-color:#5DCAA5}
+.ic.tel h4{color:#085041}
+.ic.tel li{color:#0F6E56}
+.ic.cor{background:#FAECE7;border-color:#F0997B}
+.ic.cor h4{color:#712B13}
+.ic.cor li{color:#993C1D}
+.comg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.comc{border-radius:8px;padding:10px 12px;border:1px solid #e0ddd5;background:#f8f7f4}
+.comc h4{font-size:12px;font-weight:600;margin:0 0 4px}
+.comc p{font-size:12px;color:#4a4a48;margin:0;line-height:1.5}
+.tab-bar{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid #e0ddd5}
+.tab{font-size:14px;padding:8px 13px;cursor:pointer;color:#6b6960;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .15s}
+.tab:hover{color:#1a1a1a}
+.tab.active{color:#1a1a1a;border-bottom-color:#1D9E75;font-weight:600}
+.tp{display:none}
+.tp.active{display:block}
+.slide{background:#fff;border:1px solid #e0ddd5;border-radius:12px;padding:15px 17px;margin-bottom:8px}
+.sln{font-size:11px;color:#9c9a92;font-weight:600;margin:0 0 4px}
+.slt{font-size:15px;font-weight:600;margin:0 0 7px}
+.sln2{font-size:13px;color:#4a4a48;line-height:1.6;margin:0}
+.slb{margin:5px 0 0;padding-left:15px}
+.slb li{font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px}
+.sc-shell{border:1px solid #e0ddd5;border-radius:12px;overflow:hidden}
+.sc-hdr{background:#E1F5EE;padding:12px 15px;border-bottom:1px solid #5DCAA5}
+.sc-hdr h4{font-size:14px;font-weight:600;color:#085041;margin:0 0 3px}
+.sc-hdr p{font-size:13px;color:#0F6E56;margin:0;line-height:1.45}
+.sc-body{padding:13px 15px}
+.sc-body p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 11px}
+.sdots{display:flex;gap:6px;margin-bottom:13px}
+.sdot{width:8px;height:8px;border-radius:50%;background:#d0cdc5}
+.sdot.active{background:#1D9E75}
+.sdot.done{background:#7F77DD}
+.sstage{display:none}
+.sstage.active{display:block}
+.clbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#9c9a92;margin:0 0 7px}
+.ch{border-radius:8px;border:1px solid #e0ddd5;padding:10px 12px;margin-bottom:6px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.ch:hover{border-color:#b0ada5;background:#f8f7f4}
+.chl{font-size:12px;font-weight:600;color:#9c9a92;margin-bottom:2px}
+.cht{font-size:13px;color:#4a4a48;line-height:1.5}
+.ch.cg{background:#EAF3DE;border-color:#639922}
+.ch.cg .chl,.ch.cg .cht{color:#27500A}
+.ch.co{background:#FAEEDA;border-color:#EF9F27}
+.ch.co .chl,.ch.co .cht{color:#854F0B}
+.ch.cp{background:#FCEBEB;border-color:#E24B4A}
+.ch.cp .chl,.ch.cp .cht{color:#791F1F}
+.ch.rg{background:#EAF3DE;border-color:#639922}
+.oc{font-size:13px;padding:10px 12px;border-radius:8px;margin-top:7px;line-height:1.55;display:none}
+.oc.vis{display:block}
+.oc.good{background:#EAF3DE;color:#27500A}
+.oc.ok{background:#FAEEDA;color:#633806}
+.oc.poor{background:#FCEBEB;color:#791F1F}
+.nb{font-size:13px;padding:6px 15px;border-radius:8px;border:1px solid #1D9E75;background:#E1F5EE;color:#085041;cursor:pointer;margin-top:11px;display:none}
+.nb.vis{display:inline-block}
+.nb:hover{background:#9FE1CB}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:8px;border:1px solid #e0ddd5;cursor:pointer;font-size:14px;color:#4a4a48;background:#fff;line-height:1.5;margin-bottom:6px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b0ada5;background:#f8f7f4}
+.opt.sc{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt.sw{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.opt.rv{background:#EAF3DE;border-color:#639922;color:#27500A}
+.ol{font-size:12px;font-weight:600;min-width:17px;padding-top:1px;flex-shrink:0}
+.qb{margin-bottom:20px}
+.qt{font-size:14px;font-weight:600;margin:0 0 9px;line-height:1.5}
+.qn{color:#9c9a92;font-weight:400}
+.fb{font-size:13px;margin:7px 0 0;padding:10px 11px;border-radius:8px;line-height:1.5}
+.fb.correct{background:#EAF3DE;color:#27500A}
+.fb.wrong{background:#FCEBEB;color:#791F1F}
+.sbg{height:8px;background:#f0ede8;border-radius:4px;overflow:hidden;border:1px solid #e0ddd5;margin:14px 0 6px}
+.sbf{height:100%;background:#1D9E75;border-radius:4px;transition:width .5s}
+.ss{font-size:14px;color:#4a4a48;margin:0}
+.rb{font-size:13px;padding:5px 13px;border-radius:8px;border:1px solid #d0cdc5;background:#fff;color:#4a4a48;cursor:pointer;margin-top:4px}
+.rb:hover{background:#f8f7f4}
+@media(max-width:600px){.objs{grid-template-columns:1fr 1fr}.ct-grid,.two-col,.comg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="badge"><div class="dot"></div>Session 4 of 8</div>
+  <h1>Adapting to changing project direction</h1>
+  <div class="meta"><span>Phase 2: Apply</span><span>·</span><span>25 min</span><span>·</span><span>All staff and managers</span></div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('guide',this)">Written guide</button>
+    <button class="tab" onclick="showTab('slides',this)">Slide deck outline</button>
+    <button class="tab" onclick="showTab('scenario',this)">Scenario</button>
+    <button class="tab" onclick="showTab('quiz',this)">Knowledge check</button>
+  </div>
+
+  <!-- GUIDE -->
+  <div id="tab-guide" class="tp active">
+    <div class="slbl">Learning objectives</div>
+    <div class="objs">
+      <div class="obj"><div class="obj-n">Objective 1</div><p class="obj-t">Identify the four types of change that affect government projects</p></div>
+      <div class="obj"><div class="obj-n">Objective 2</div><p class="obj-t">Apply a five-step replanning process when direction changes</p></div>
+      <div class="obj"><div class="obj-n">Objective 3</div><p class="obj-t">Distinguish agile flexibility from unmanaged scope creep</p></div>
+      <div class="obj"><div class="obj-n">Objective 4</div><p class="obj-t">Communicate a scope change without losing stakeholder trust</p></div>
+    </div>
+    <hr>
+    <div class="slbl">Guide content</div>
+
+    <div class="gb">
+      <h3>Change is not the exception — it is the condition</h3>
+      <p>In government program delivery and policy development, change arrives from every direction: new ministerial priorities, budget adjustments, legislative amendments, consultation findings that overturn assumptions, or a shift in the broader policy environment. Teams that treat change as a planning failure are constantly on the back foot. Teams that treat it as a normal feature of the work — and have a structured way to respond — maintain momentum and credibility even when the ground shifts.</p>
+      <div class="pq"><p>An agile team does not fear change. It has a process for it.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>Four types of change in government work</h3>
+      <p>Not all changes are equal. Understanding the type helps calibrate the right response.</p>
+      <div class="ct-grid">
+        <div class="ct pol"><div class="lbl">Policy shift</div><h4>Ministerial or policy direction changes</h4><p>New priorities from the minister's office or Cabinet that reorient the program's purpose or target population. Often significant; requires replanning at the project level.</p></div>
+        <div class="ct res"><div class="lbl">Resource change</div><h4>Budget or capacity constraints</h4><p>A budget reduction, staff departure, or competing priority absorbs team capacity. Scope must be adjusted to match available resources without abandoning the core goal.</p></div>
+        <div class="ct sco"><div class="lbl">Scope evolution</div><h4>New information changes the design</h4><p>Consultation findings, legal advice, or evaluation data reveals the original design will not achieve its intended outcome. The work must change to reflect what has been learned.</p></div>
+        <div class="ct con"><div class="lbl">Constraint change</div><h4>External deadlines or requirements shift</h4><p>A Budget deadline moves, a reporting requirement is added, or a partner's timeline changes. The team must resequence work to meet the new constraint.</p></div>
+      </div>
+      <p>Each type has a different trigger but the same underlying response: the five-step replanning process.</p>
+    </div>
+
+    <div class="gb">
+      <h3>The five-step replanning process</h3>
+      <p>When significant change arrives, work through these steps — ideally in a focused two-hour session with the core team.</p>
+      <div class="steps">
+        <div class="si"><div class="sn">1</div><div class="sb"><h4>Understand the change fully before acting</h4><p>Get written confirmation of the new direction where possible. Clarify what is changing, what is not, and what the timeline expectation is. Replanning against a half-understood brief leads to replanning again a week later — this is the most commonly skipped step.</p></div></div>
+        <div class="si"><div class="sn">2</div><div class="sb"><h4>Assess the backlog: keep, revise, or set aside</h4><p>For every backlog item and current sprint task, ask: does this still serve the new direction? Mark each as keep (valid as-is), revise (valid with adjustment), or set aside (no longer relevant). Most changes leave 40–60% of prior work intact.</p></div></div>
+        <div class="si"><div class="sn">3</div><div class="sb"><h4>Identify what new work the change requires</h4><p>Add new backlog items in user story format with specific outcomes and a clear definition of done. Vague items like "address new direction" are not actionable.</p></div></div>
+        <div class="si"><div class="sn">4</div><div class="sb"><h4>Reprioritize and resequence</h4><p>Re-order the backlog and set a revised sprint goal. If the change is significant enough to halt the current sprint mid-cycle, that is a legitimate decision — do not continue work you know will be discarded.</p></div></div>
+        <div class="si"><div class="sn">5</div><div class="sb"><h4>Communicate — internally and externally</h4><p>Brief your sponsor on what changed, what the new plan is, and the impact on milestones. Brief external stakeholders promptly and honestly. Silence erodes trust; early communication — even when incomplete — preserves it.</p></div></div>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>Change control vs. scope creep: knowing the difference</h3>
+      <p>Agile embraces change — but this does not mean every request gets added to the sprint. There is a critical distinction between responding to genuine directional change and allowing unmanaged scope creep to erode focus and credibility.</p>
+      <div class="two-col">
+        <div class="ic tel"><h4>Genuine change — replan formally</h4><ul><li>Comes from a legitimate authority</li><li>Changes the program's purpose or core design</li><li>Requires a replanning session and backlog update</li><li>Should be documented and communicated formally</li></ul></div>
+        <div class="ic cor"><h4>Scope creep — route to the backlog</h4><ul><li>Arrives informally ("could you also just…")</li><li>Adds work without removing anything or adjusting timelines</li><li>Does not carry authority to change the project mandate</li><li>Should be added to the backlog and prioritized — not absorbed mid-sprint</li></ul></div>
+      </div>
+      <p>When a new request arrives, the right answer is not "yes" or "no" — it is "let's add it to the backlog and prioritize it properly." This keeps the team focused and makes trade-offs visible to everyone.</p>
+      <div class="pq"><p>The backlog protects the team's capacity. Routing requests through it is not a bureaucratic obstacle — it is how good scope management works.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>Communicating a change to stakeholders</h3>
+      <p>The key is to communicate early, explain the cause clearly, and lead with the plan — not just the problem. Three elements make a strong change communication:</p>
+      <div class="comg">
+        <div class="comc"><h4>What changed and why</h4><p>State the change plainly. Name the source — ministerial direction, legal advice, consultation findings. Avoid defensive framing.</p></div>
+        <div class="comc"><h4>What remains on track</h4><p>Name what is not changing. This reassures stakeholders the broader goal is intact and prior work has not been wasted.</p></div>
+        <div class="comc"><h4>What the new plan is</h4><p>Present the revised plan. Lead with the solution, not the disruption. Ask for what you need — clarity, a decision, or endorsement.</p></div>
+      </div>
+      <p>For external partners, a brief direct conversation before any written update is almost always better received than a formal letter out of the blue.</p>
+    </div>
+
+    <div class="gb">
+      <h3>Key takeaway</h3>
+      <div class="pq"><p>Agile does not make change less disruptive — it makes change manageable by giving the team a reliable process to absorb it, communicate it honestly, and keep delivering. The five-step replanning process is that structure. Use it every time.</p></div>
+    </div>
+  </div>
+
+  <!-- SLIDES -->
+  <div id="tab-slides" class="tp">
+    <div class="slbl">Slide deck — facilitator outline (9 slides, ~30 min facilitated)</div>
+    <div class="slide"><div class="sln">Slide 1 — Title</div><div class="slt">Adapting to changing project direction</div><p class="sln2">Session 4 of 8 — first session in Phase 2: Apply. 25 min self-paced / 30 min facilitated. Facilitator note: open with "Think of the last time your team had to significantly change course on a project. How did it feel? What happened?" Take two or three responses. Frame the session as giving that experience a reliable structure.</p></div>
+    <div class="slide"><div class="sln">Slide 2 — Reframe</div><div class="slt">Change is not a failure of planning — it is a condition of the work</div><p class="sln2">Challenge the framing that change equals failure. In government, change arrives from every direction. The question is not how to prevent it — it is how to respond well. Facilitator: ask "how many of you have worked on a project that delivered exactly what was originally scoped, on the original timeline, with no changes?" The near-universal answer is zero.</p></div>
+    <div class="slide"><div class="sln">Slide 3 — Four types</div><div class="slt">Four types of change — and how to recognise them</div><p class="sln2">Present the four change types as a grid: policy shift, resource change, scope evolution, constraint change. For each, describe a brief program or policy example. Key message: the type of change helps calibrate the response. Facilitator: ask which type is most common in participants' own work.</p></div>
+    <div class="slide"><div class="sln">Slide 4 — The process</div><div class="slt">Five steps to replan when direction changes</div><p class="sln2">Present the five-step process as a numbered sequence. Emphasize Step 1 as the most commonly skipped — teams that replan against incomplete information almost always replan again a week later. Frame a focused two-hour team session as a small investment to avoid weeks of misdirected work.<ul class="slb"><li>Step 1: Understand the change fully before acting</li><li>Step 2: Assess the backlog — keep, revise, or set aside</li><li>Step 3: Identify what new work the change requires</li><li>Step 4: Reprioritize and resequence</li><li>Step 5: Communicate internally and externally</li></ul></p></div>
+    <div class="slide"><div class="sln">Slide 5 — Activity</div><div class="slt">Activity: triage a backlog after a change</div><p class="sln2">Present a simplified 8-item backlog for a fictional program redesign. Announce a change: the program's in-person delivery model must shift entirely online within six weeks due to a partner withdrawal. In pairs, participants mark each item keep, revise, or set aside. Debrief: how much work was still valid? Allow 8 minutes for the activity, 4 minutes for debrief.</p></div>
+    <div class="slide"><div class="sln">Slide 6 — Scope vs. creep</div><div class="slt">Flexibility vs. scope creep: how the backlog protects the team</div><p class="sln2">Present the two-column comparison: genuine change (replan formally) vs. informal additions (backlog and prioritize). Key message: "Let me add that to the backlog" is not the same as no — it is scope management that makes trade-offs visible. Ask: "Has your team ever absorbed a request mid-sprint without formally adjusting the timeline?" Almost universally yes. Normalize it, then show the better path.</p></div>
+    <div class="slide"><div class="sln">Slide 7 — Communication</div><div class="slt">Leading with the plan, not the problem</div><p class="sln2">Present the three-part structure: what changed and why, what remains on track, what the new plan is. Key message: stakeholders respond better to "here is the situation and here is our plan" than to "we have a problem." Facilitator: give participants 3 minutes to draft a one-paragraph change communication for the activity scenario, then invite sharing.</p></div>
+    <div class="slide"><div class="sln">Slide 8 — Scenario</div><div class="slt">Scenario: a resource constraint mid-delivery</div><p class="sln2">Introduce the scenario: a program team loses two staff to a departmental reorganization with no reduction in the delivery commitment. Participants navigate three decision points in the scenario tab. If running as a group, assign the three response options to small groups before revealing outcomes.</p></div>
+    <div class="slide"><div class="sln">Slide 9 — Close</div><div class="slt">What's next</div><p class="sln2">Summarize: change is the condition, not the exception. The five-step process gives teams a low-drama way to absorb it. The backlog protects focus. Preview Session 5: "Next session we look at how to give your whole team a clear, shared process — agile roles and ceremonies in a government context." Direct to knowledge check.</p></div>
+  </div>
+
+  <!-- SCENARIO -->
+  <div id="tab-scenario" class="tp">
+    <div class="slbl">Decision scenario — three stages</div>
+    <div class="sc-shell">
+      <div class="sc-hdr">
+        <h4>The resource constraint</h4>
+        <p>A program delivery team loses capacity mid-project. How they respond will determine whether delivery stays on track.</p>
+      </div>
+      <div class="sc-body">
+        <div class="sdots">
+          <div class="sdot active" id="sd0"></div>
+          <div class="sdot" id="sd1"></div>
+          <div class="sdot" id="sd2"></div>
+        </div>
+
+        <div class="sstage active" id="ss0">
+          <p>The Skills and Employment Pathways Program team is five weeks into a twelve-week delivery project, midway through Sprint 3 of six. This week the branch director notifies the team that two of their five staff members are being temporarily reassigned to a departmental emergency response for at least four weeks. No additional resources are offered. The original milestone — a complete program framework ready for ministerial approval in seven weeks — has not been adjusted.</p>
+          <p>The team lead calls the team together. What is the right first step?</p>
+          <div class="clbl">Choose a response</div>
+          <div class="ch" onclick="sc(0,0,'poor')"><div class="chl">A</div><div class="cht">Say nothing to the branch director for now and see if the remaining three staff can absorb the workload.</div></div>
+          <div class="ch" onclick="sc(0,1,'good')"><div class="chl">B</div><div class="cht">Hold a replanning session with the remaining team, assess the backlog against reduced capacity, and bring a revised plan to the branch director within 48 hours.</div></div>
+          <div class="ch" onclick="sc(0,2,'ok')"><div class="chl">C</div><div class="cht">Immediately escalate to the branch director that the milestone is at risk and request either additional resources or a deadline extension before doing any replanning.</div></div>
+          <div class="oc poor" id="oc0-0">Without a realistic plan, the team is likely to work unsustainably, quality will drop, and the milestone will still be missed — just later, with less warning. Silence is not resilience; it is a delayed problem.</div>
+          <div class="oc good" id="oc0-1">Strong choice. Replanning first means arriving at the conversation with the branch director prepared — knowing what is still achievable, what must be deferred, and what the trade-offs are. This positions the team as problem-solvers rather than problem-reporters.</div>
+          <div class="oc ok" id="oc0-2">Escalating is necessary, but escalating without a plan puts the branch director in an awkward position. The better sequence is to replan first (two to three hours), then escalate with a clear picture of the impact and options. Escalating immediately often leads to rushed, uninformed decisions.</div>
+          <button class="nb" id="nb0" onclick="ns(1)">See what happens next →</button>
+        </div>
+
+        <div class="sstage" id="ss1">
+          <p>The team holds a replanning session. With reduced capacity, they can deliver the core program framework — eligibility criteria, assessment process, and program logic — but cannot also complete the applicant guidance materials, training resources for assessment officers, and the stakeholder communication plan that were in the original scope.</p>
+          <p>The branch director acknowledges the constraint but says the ministerial milestone cannot move. She asks how the team wants to handle the out-of-scope items.</p>
+          <div class="clbl">Choose a response</div>
+          <div class="ch" onclick="sc(1,0,'ok')"><div class="chl">A</div><div class="cht">Drop the out-of-scope items entirely and focus only on the core framework. Brief the minister on the reduced scope at submission time.</div></div>
+          <div class="ch" onclick="sc(1,1,'good')"><div class="chl">B</div><div class="cht">Keep the out-of-scope items in the backlog as deferred to a follow-on sprint, and secure written agreement from the branch director that the milestone submission covers the core framework only.</div></div>
+          <div class="ch" onclick="sc(1,2,'poor')"><div class="chl">C</div><div class="cht">Commit to delivering the full original scope by the milestone, relying on the team to work additional hours to close the gap.</div></div>
+          <div class="oc ok" id="oc1-0">Acceptable, but risky. Dropping items without formal agreement means there is no plan to complete them later — they may simply disappear. Keeping them in the backlog with a deferred status ensures accountability.</div>
+          <div class="oc good" id="oc1-1">This is the right approach. The backlog protects the deferred work — it is not abandoned, just resequenced. Getting written agreement from the branch director on what the milestone covers means no surprises at the approval stage.</div>
+          <div class="oc poor" id="oc1-2">Committing to the full scope with reduced capacity sets the team up for failure and burnout. Over-committing does not change what is actually achievable — it just means the problem is discovered later, under greater pressure, with less time to respond.</div>
+          <button class="nb" id="nb1" onclick="ns(2)">See the final stage →</button>
+        </div>
+
+        <div class="sstage" id="ss2">
+          <p>The branch director agrees to the revised scope. Two weeks later, one of the reassigned staff members returns unexpectedly. A program officer from another branch approaches the team lead informally: "Since you have a bit more capacity now, could you pull together a summary of comparable programs in other provinces? It would really strengthen the ministerial submission."</p>
+          <p>This is not part of the agreed scope. How should the team lead respond?</p>
+          <div class="clbl">Choose a response</div>
+          <div class="ch" onclick="sc(2,0,'poor')"><div class="chl">A</div><div class="cht">Agree to add the comparative summary to the current sprint — the team has capacity and it sounds like a good idea.</div></div>
+          <div class="ch" onclick="sc(2,1,'ok')"><div class="chl">B</div><div class="cht">Decline the request, explaining the team is focused on the agreed scope and cannot take on additional work before the milestone.</div></div>
+          <div class="ch" onclick="sc(2,2,'good')"><div class="chl">C</div><div class="cht">Thank the program officer for the suggestion, add it to the backlog, and raise it at the next sprint planning session — with the branch director's sign-off on any scope change.</div></div>
+          <div class="oc poor" id="oc2-0">Absorbing informal requests mid-sprint — even good ones — is how scope creep takes hold. Adding work without formal prioritization and sponsor agreement undermines the discipline that got the team back on track.</div>
+          <div class="oc ok" id="oc2-1">Declining is defensible, but it misses an opportunity. The right answer is not to refuse the idea — it may be genuinely valuable — but to route it through the proper process rather than absorbing it informally.</div>
+          <div class="oc good" id="oc2-2">Exactly right. The backlog is the correct place for new requests regardless of how they arrive. Raising it at sprint planning — with the branch director's input — means the decision is made deliberately, with visibility into trade-offs, by someone with the authority to change scope.</div>
+          <div id="sc-done" style="display:none;margin-top:13px;background:#E1F5EE;border:1px solid #5DCAA5;color:#085041;padding:11px 13px;border-radius:8px;font-size:13px;line-height:1.6"><strong>Scenario complete.</strong> This team navigated a resource constraint by replanning before escalating, managing scope transparently with documented agreements, and routing new requests through the backlog rather than absorbing them informally. These practices kept the team credible, the milestone achievable, and the work visible to the people who needed to know.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="tab-quiz" class="tp">
+    <div class="slbl">Knowledge check — 5 questions</div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q1. </span>A policy team receives legal advice indicating their draft regulatory proposal has a significant compliance gap. Using the four change types, what type is this — and what is the appropriate first response?</p>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">A</span>Policy shift — escalate immediately to the minister's office before doing anything else.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">B</span>Constraint change — resequence the work to incorporate the legal advice before the next milestone.</div>
+      <div class="opt" onclick="ans(this,0,true)"><span class="ol">C</span>Scope evolution — understand the advice fully, then replan the backlog to address the compliance gap.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">D</span>Resource change — request additional legal resources to address the gap within the existing timeline.</div>
+      <div class="fb" id="fb0"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q2. </span>Why is Step 1 of the replanning process — understanding the change fully before acting — identified as the most commonly skipped step?</p>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">A</span>Because it is the most time-consuming step and teams rarely have a spare two hours.</div>
+      <div class="opt" onclick="ans(this,1,true)"><span class="ol">B</span>Because teams feel pressure to act immediately, and replanning against incomplete information leads to replanning again shortly after.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">C</span>Because it requires written ministerial confirmation before replanning can proceed.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">D</span>Because most government changes are self-explanatory and require no clarification.</div>
+      <div class="fb" id="fb1"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q3. </span>A senior manager informally asks a program team to add a comparative jurisdictional scan to their current sprint. The team lead says: "That sounds useful — let me add it to the backlog and we can prioritize it at the next sprint planning session." This response is best described as:</p>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">A</span>Unhelpful — the team lead should either agree or decline immediately.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">B</span>Avoidant — the work should be absorbed now since a senior manager requested it.</div>
+      <div class="opt" onclick="ans(this,2,true)"><span class="ol">C</span>Good scope management — the idea is respected but routed through proper prioritization rather than absorbed informally mid-sprint.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">D</span>A sign the team's backlog is too full and capacity needs to increase.</div>
+      <div class="fb" id="fb2"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q4. </span>A program team is communicating a significant scope reduction to their external delivery partners. Which approach best fits the three-part communication structure?</p>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">A</span>Send a formal letter explaining the scope has been reduced and a new statement of work will follow in due course.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">B</span>Wait until the revised scope is fully documented and approved before contacting delivery partners.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">C</span>Call delivery partners to flag that scope changes may be coming, without yet being able to describe what they are.</div>
+      <div class="opt" onclick="ans(this,3,true)"><span class="ol">D</span>Contact delivery partners directly — explain what changed and why, confirm what remains on track, and present the revised plan, inviting questions and clarifying next steps.</div>
+      <div class="fb" id="fb3"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q5. </span>After a mid-project replanning session, a team finds that roughly 45% of their completed backlog work is no longer relevant to the new direction. What is the most constructive framing of this finding?</p>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">A</span>A planning failure — the original scope should have anticipated the change.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">B</span>A reason to avoid agile in government, since it leads to wasted effort.</div>
+      <div class="opt" onclick="ans(this,4,true)"><span class="ol">C</span>Evidence the agile model is working — the team identified the impact quickly, preserved 55% of prior work, and has a clear path forward.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">D</span>A signal the team needs more detailed upfront planning before starting future projects.</div>
+      <div class="fb" id="fb4"></div>
+    </div>
+
+    <div id="score-area" style="display:none;margin-top:16px">
+      <div class="sbg"><div class="sbf" id="sbf" style="width:0%"></div></div>
+      <p class="ss" id="stxt"></p>
+      <button class="rb" onclick="resetQ()">Reset quiz</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var fbs=[
+  {c:"Correct. New information — such as legal advice — that reveals the original design will not achieve its goal is scope evolution. The right first response is to understand the advice fully before replanning.",w:"Not quite. New legal advice revealing the original design won't work is scope evolution. The first response is to understand it fully, then replan the backlog — not escalate or request more resources."},
+  {c:"Correct. Teams feel urgency to act immediately, and replanning against incomplete information almost always leads to a second replanning session shortly after — doubling the disruption.",w:"Not quite. Step 1 is skipped because of urgency pressure, not time constraints or approval requirements. Replanning against an incomplete picture is the risk — it means replanning again a week later."},
+  {c:"Correct. Routing a new request through the backlog and sprint planning — rather than absorbing it mid-sprint — is exactly how good scope management works. The idea is respected; the team's plan is protected; the decision is made deliberately.",w:"Not quite. The team lead's response is a model of good scope management. New requests should be added to the backlog and prioritized properly — not absorbed mid-sprint without a visible trade-off decision, regardless of who asked."},
+  {c:"Correct. The three-part structure — what changed and why, what remains on track, what the new plan is — leads with the solution, reassures stakeholders, and gives them what they need to respond constructively.",w:"Not quite. The three-part structure requires explaining what changed and why, confirming what remains on track, and presenting the revised plan. Formal letters without dialogue, waiting for full documentation, or vague advance warnings all fall short of this standard."},
+  {c:"Correct. Finding 55% of prior work still valid — with a clear replanning outcome — is the agile model functioning as intended. The impact was identified quickly, waste was minimized, and the path forward is clear.",w:"Not quite. Significant change impact is evidence the model is working, not a failure. The team caught the problem quickly, preserved the majority of prior work, and has a clear forward plan. That is agile delivering its core promise."}
+];
+var answered=new Array(5).fill(false),scores=new Array(5).fill(null);
+function ans(el,q,correct){
+  if(answered[q])return;
+  answered[q]=true;scores[q]=correct;
+  var opts=el.parentElement.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    var h=o.getAttribute('onclick')||'';
+    var isThis=(o===el),isCorrect=h.indexOf(',true)')>-1;
+    if(isThis&&correct)o.classList.add('sc');
+    else if(isThis&&!correct)o.classList.add('sw');
+    else if(!correct&&isCorrect)o.classList.add('rv');
+  });
+  var fb=document.getElementById('fb'+q);
+  fb.textContent=correct?fbs[q].c:fbs[q].w;
+  fb.className='fb '+(correct?'correct':'wrong');
+  if(answered.every(function(a){return a;}))showScore();
+}
+function showScore(){
+  var t=scores.filter(function(s){return s===true;}).length,pct=Math.round(t/5*100);
+  document.getElementById('sbf').style.width=pct+'%';
+  var m=t===5?'Excellent — full marks! You are ready for Session 5.':t>=4?'Great work. Review any questions you missed before moving on.':t>=3?'Good effort. Re-read the guide sections for the concepts you missed.':'Consider re-reading the written guide before moving to Session 5.';
+  document.getElementById('stxt').textContent='You scored '+t+' out of 5 ('+pct+'%). '+m;
+  document.getElementById('score-area').style.display='block';
+}
+function resetQ(){
+  answered=new Array(5).fill(false);scores=new Array(5).fill(null);
+  document.querySelectorAll('.opt').forEach(function(o){o.className='opt';});
+  document.querySelectorAll('.fb').forEach(function(f){f.textContent='';f.className='fb';});
+  document.getElementById('score-area').style.display='none';
+  document.getElementById('sbf').style.width='0%';
+}
+var sAns=[false,false,false];
+function sc(stage,idx,q){
+  if(sAns[stage])return;
+  sAns[stage]=true;
+  var chs=document.querySelectorAll('#ss'+stage+' .ch');
+  chs.forEach(function(c,i){
+    if(i===idx){
+      if(q==='good')c.classList.add('cg');
+      else if(q==='ok')c.classList.add('co');
+      else c.classList.add('cp');
+    } else if(q!=='good'){
+      var h=c.getAttribute('onclick')||'';
+      if(h.indexOf("'good'")>-1)c.classList.add('rg');
+    }
+  });
+  var oc=document.getElementById('oc'+stage+'-'+idx);
+  if(oc)oc.classList.add('vis');
+  var nb=document.getElementById('nb'+stage);
+  if(nb)nb.classList.add('vis');
+  if(stage===2){
+    document.getElementById('sd2').classList.remove('active');
+    document.getElementById('sd2').classList.add('done');
+    setTimeout(function(){var d=document.getElementById('sc-done');if(d)d.style.display='block';},400);
+  }
+}
+function ns(n){
+  document.getElementById('ss'+(n-1)).style.display='none';
+  document.getElementById('sd'+(n-1)).classList.remove('active');
+  document.getElementById('sd'+(n-1)).classList.add('done');
+  document.getElementById('ss'+n).classList.add('active');
+  document.getElementById('sd'+n).classList.add('active');
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

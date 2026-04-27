@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 7 — Getting buy-in: culture and change management</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;padding:24px 16px}
+.page{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:28px 28px 40px;border:1px solid #e0ddd5}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#FAEEDA;color:#633806;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;margin-bottom:14px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#EF9F27}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.meta{font-size:13px;color:#6b6960;margin:0 0 24px;display:flex;gap:12px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #e8e6e0;margin:22px 0}
+.slbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9c9a92;margin:0 0 10px}
+.objs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:22px}
+.obj{background:#FAEEDA;border-radius:8px;padding:11px 13px}
+.obj-n{font-size:11px;font-weight:600;color:#854F0B;margin:0 0 4px}
+.obj-t{font-size:12px;color:#633806;margin:0;line-height:1.45}
+.gb{margin-bottom:20px}
+.gb h3{font-size:16px;font-weight:600;margin:0 0 9px}
+.gb p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 9px}
+.gb p:last-child{margin:0}
+.pq{border-left:3px solid #EF9F27;padding:9px 15px;margin:12px 0;background:#FAEEDA;border-radius:0 8px 8px 0}
+.pq p{font-size:14px;color:#633806;margin:0;font-style:italic;line-height:1.55}
+.resist-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.rc{border-radius:8px;padding:13px 15px;border:1px solid #e0ddd5;background:#f8f7f4}
+.rc .rc-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:9px;margin-bottom:7px;display:inline-block}
+.rc h4{font-size:13px;font-weight:600;margin:0 0 5px}
+.rc p{font-size:13px;margin:0 0 6px;line-height:1.55;color:#4a4a48}
+.rc .rc-resp{font-size:12px;font-style:italic;line-height:1.5;margin:0;color:#6b6960}
+.rc.staff{background:#EEEDFE;border-color:#AFA9EC}
+.rc.staff .rc-tag{background:#EEEDFE;color:#3C3489}
+.rc.staff h4{color:#3C3489}
+.rc.mgr{background:#FAECE7;border-color:#F0997B}
+.rc.mgr .rc-tag{background:#FAECE7;color:#712B13}
+.rc.mgr h4{color:#712B13}
+.rc.exec{background:#E1F5EE;border-color:#5DCAA5}
+.rc.exec .rc-tag{background:#E1F5EE;color:#085041}
+.rc.exec h4{color:#085041}
+.rc.struct{background:#FAEEDA;border-color:#EF9F27}
+.rc.struct .rc-tag{background:#FAEEDA;color:#633806}
+.rc.struct h4{color:#633806}
+.frame-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.fc{border-radius:8px;padding:13px 15px;border:1px solid #e0ddd5}
+.fc h4{font-size:13px;font-weight:600;margin:0 0 6px}
+.fc p{font-size:13px;color:#4a4a48;margin:0;line-height:1.6}
+.fc.avoid{background:#FAECE7;border-color:#F0997B}
+.fc.avoid h4{color:#712B13}
+.fc.use{background:#EAF3DE;border-color:#97C459}
+.fc.use h4{color:#27500A}
+.win-list{margin:12px 0}
+.wi{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #e8e6e0}
+.wi:last-child{border-bottom:none}
+.wi-num{min-width:24px;height:24px;border-radius:50%;background:#FAEEDA;border:1px solid #EF9F27;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#633806;flex-shrink:0;margin-top:2px}
+.wi-body h4{font-size:13px;font-weight:600;margin:0 0 3px}
+.wi-body p{font-size:13px;color:#4a4a48;margin:0;line-height:1.55}
+.champ-steps{margin:12px 0}
+.cs{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #e8e6e0}
+.cs:last-child{border-bottom:none}
+.cs-dot{width:8px;height:8px;border-radius:50%;background:#EF9F27;flex-shrink:0;margin-top:5px}
+.cs-body h4{font-size:13px;font-weight:600;margin:0 0 2px}
+.cs-body p{font-size:13px;color:#4a4a48;margin:0;line-height:1.55}
+.tab-bar{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid #e0ddd5}
+.tab{font-size:14px;padding:8px 13px;cursor:pointer;color:#6b6960;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .15s}
+.tab:hover{color:#1a1a1a}
+.tab.active{color:#1a1a1a;border-bottom-color:#EF9F27;font-weight:600}
+.tp{display:none}
+.tp.active{display:block}
+.slide{background:#fff;border:1px solid #e0ddd5;border-radius:12px;padding:15px 17px;margin-bottom:8px}
+.sln{font-size:11px;color:#9c9a92;font-weight:600;margin:0 0 4px}
+.slt{font-size:15px;font-weight:600;margin:0 0 7px}
+.sln2{font-size:13px;color:#4a4a48;line-height:1.6;margin:0}
+.slb{margin:5px 0 0;padding-left:15px}
+.slb li{font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px}
+.wk-box{background:#FAEEDA;border:1px solid #EF9F27;border-radius:12px;padding:15px 17px;margin:0 0 16px}
+.wk-box h4{font-size:14px;font-weight:600;color:#633806;margin:0 0 7px}
+.wk-box p{font-size:13px;color:#854F0B;margin:0 0 7px;line-height:1.6}
+.wk-box p:last-child{margin:0}
+.wk-tpl{background:#fff;border:1px solid #EF9F27;border-radius:8px;padding:13px 15px;margin:12px 0}
+.wt-lbl{font-size:11px;font-weight:600;color:#854F0B;text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+.wk-row{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.wk-row:last-child{margin:0}
+.wk-q{font-size:13px;color:#633806;font-weight:600;min-width:170px;flex-shrink:0;line-height:1.5;padding-top:2px}
+.wk-a{flex:1;background:#FAEEDA;border-radius:6px;padding:8px 10px;font-size:12px;color:#854F0B;font-style:italic;line-height:1.5}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:8px;border:1px solid #e0ddd5;cursor:pointer;font-size:14px;color:#4a4a48;background:#fff;line-height:1.5;margin-bottom:6px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b0ada5;background:#f8f7f4}
+.opt.sc{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt.sw{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.opt.rv{background:#EAF3DE;border-color:#639922;color:#27500A}
+.ol{font-size:12px;font-weight:600;min-width:17px;padding-top:1px;flex-shrink:0}
+.qb{margin-bottom:20px}
+.qt{font-size:14px;font-weight:600;margin:0 0 9px;line-height:1.5}
+.qn{color:#9c9a92;font-weight:400}
+.fb{font-size:13px;margin:7px 0 0;padding:10px 11px;border-radius:8px;line-height:1.5}
+.fb.correct{background:#EAF3DE;color:#27500A}
+.fb.wrong{background:#FCEBEB;color:#791F1F}
+.sbg{height:8px;background:#f0ede8;border-radius:4px;overflow:hidden;border:1px solid #e0ddd5;margin:14px 0 6px}
+.sbf{height:100%;background:#EF9F27;border-radius:4px;transition:width .5s}
+.ss{font-size:14px;color:#4a4a48;margin:0}
+.rb{font-size:13px;padding:5px 13px;border-radius:8px;border:1px solid #d0cdc5;background:#fff;color:#4a4a48;cursor:pointer;margin-top:4px}
+.rb:hover{background:#f8f7f4}
+@media(max-width:600px){.objs{grid-template-columns:1fr 1fr}.resist-grid,.frame-grid{grid-template-columns:1fr}.wk-row{flex-direction:column}.wk-q{min-width:0}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="badge"><div class="dot"></div>Session 7 of 8</div>
+  <h1>Getting buy-in: culture and change management</h1>
+  <div class="meta"><span>Phase 3: Embed</span><span>·</span><span>25 min</span><span>·</span><span>Managers focus — staff welcome</span></div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('guide',this)">Written guide</button>
+    <button class="tab" onclick="showTab('slides',this)">Slide deck outline</button>
+    <button class="tab" onclick="showTab('workshop',this)">Workshop activity</button>
+    <button class="tab" onclick="showTab('quiz',this)">Knowledge check</button>
+  </div>
+
+  <!-- GUIDE -->
+  <div id="tab-guide" class="tp active">
+    <div class="slbl">Learning objectives</div>
+    <div class="objs">
+      <div class="obj"><div class="obj-n">Objective 1</div><p class="obj-t">Identify four common resistance patterns in public sector organizations</p></div>
+      <div class="obj"><div class="obj-n">Objective 2</div><p class="obj-t">Frame agile for senior officials using outcomes language, not methodology</p></div>
+      <div class="obj"><div class="obj-n">Objective 3</div><p class="obj-t">Demonstrate value within the first sprint to build early momentum</p></div>
+      <div class="obj"><div class="obj-n">Objective 4</div><p class="obj-t">Build a coalition of agile champions at the team level</p></div>
+    </div>
+    <hr>
+    <div class="slbl">Guide content</div>
+
+    <div class="gb">
+      <h3>Why buy-in is the hardest part</h3>
+      <p>Understanding agile is relatively straightforward. Implementing it in a government organization where existing habits, structures, and incentives pull toward traditional ways of working is a different challenge entirely. This session is about the human side: how to bring colleagues, staff, and senior officials with you when the instinct — for very understandable reasons — is to resist.</p>
+      <p>Change resistance in government is rarely about obstruction for its own sake. Most of it comes from legitimate concerns: accountability for public funds, the need for audit trails, the fear of appearing chaotic to ministers, or simply the comfort of processes that have worked well enough in the past. Effective change management starts by taking those concerns seriously — not dismissing them.</p>
+      <div class="pq"><p>Resistance to agile in government is usually not about agile. It is about trust, accountability, and the fear of what happens if things go wrong in public.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>Four common resistance patterns — and how to respond</h3>
+      <div class="resist-grid">
+        <div class="rc staff">
+          <div class="rc-tag">Staff skepticism</div>
+          <h4>"This is just another management initiative that will pass."</h4>
+          <p>Staff who have lived through multiple change programs develop a healthy skepticism. They have seen things launched with great fanfare and quietly abandoned.</p>
+          <p class="rc-resp">Response: Don't promise transformation — promise a better sprint. Focus on the next two weeks, not the next two years. Small, visible improvements sustained over several sprints are more persuasive than any vision statement.</p>
+        </div>
+        <div class="rc mgr">
+          <div class="rc-tag">Manager anxiety</div>
+          <h4>"If I'm not directing the work, how do I know it's being done right?"</h4>
+          <p>Managers whose sense of control comes from assigning tasks and monitoring completion can find the agile model disorienting. Self-organizing teams can feel like a loss of oversight.</p>
+          <p class="rc-resp">Response: Reframe oversight from task management to outcome verification. The sprint review is the manager's primary oversight tool — not daily check-ins. Show what this looks like in practice before asking anyone to trust it.</p>
+        </div>
+        <div class="rc exec">
+          <div class="rc-tag">Executive concern</div>
+          <h4>"We need to tell the minister exactly what we're delivering and when."</h4>
+          <p>Senior officials responsible for ministerial reporting are legitimately concerned that agile's iterative nature makes it harder to make firm commitments. Their accountability requires predictability.</p>
+          <p class="rc-resp">Response: Show how the hybrid model delivers exactly this — waterfall milestones provide the predictable commitments, agile sprints provide the quality inside them. Velocity data makes milestone forecasts more reliable, not less.</p>
+        </div>
+        <div class="rc struct">
+          <div class="rc-tag">Structural friction</div>
+          <h4>"Our HR, finance, and procurement processes aren't designed for agile."</h4>
+          <p>Some resistance is genuinely structural. Annual budget cycles, position-based work assignment, and procurement rules can create real friction with iterative delivery.</p>
+          <p class="rc-resp">Response: Acknowledge the friction honestly. Work within the constraints rather than against them — use agile inside the phases governance structures allow, and build a documented case for adjusting constraints over time.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>Framing agile for senior officials: outcomes, not methodology</h3>
+      <p>One of the most common mistakes in agile adoption is leading with the methodology when speaking to senior officials. Describing sprints, backlogs, and retrospectives to a Deputy Minister is not going to build support. What will build support is connecting agile practices to the outcomes senior officials care about.</p>
+      <div class="frame-grid">
+        <div class="fc avoid">
+          <h4>Avoid: methodology language</h4>
+          <p>"We are adopting an agile scrum framework with two-week sprints, a product owner, and regular retrospectives to improve our delivery velocity."</p>
+        </div>
+        <div class="fc use">
+          <h4>Use: outcomes language</h4>
+          <p>"We are working in shorter cycles so that problems surface earlier, stakeholder feedback is incorporated as we go, and you will see reviewable progress every two weeks rather than a single deliverable at the end."</p>
+        </div>
+      </div>
+      <div class="frame-grid">
+        <div class="fc avoid">
+          <h4>Avoid: process arguments</h4>
+          <p>"The Agile Manifesto values responding to change over following a plan — and we think that principle applies to government work."</p>
+        </div>
+        <div class="fc use">
+          <h4>Use: risk reduction arguments</h4>
+          <p>"This approach means that if the minister's priorities shift mid-project — as they often do — we have a structured process for incorporating that change rather than discovering late that we built the wrong thing."</p>
+        </div>
+      </div>
+      <p>Senior officials do not need to understand agile to support it. They need to understand why their programs will be better managed with it. Lead with their concerns, not your solution.</p>
+      <div class="pq"><p>Never sell the method. Sell the outcome the method produces. Let agile prove itself through delivered results.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>Demonstrating value in the first sprint</h3>
+      <p>The most persuasive argument for agile is a team that has demonstrably used it well. Abstract advocacy rarely convinces skeptics in government — a visible, completed sprint review does.</p>
+      <div class="win-list">
+        <div class="wi"><div class="wi-num">1</div><div class="wi-body"><h4>Choose work with a clear end state</h4><p>The first sprint goal should produce something reviewable and unambiguous — a completed stakeholder consultation plan, finalized eligibility criteria, a confirmed assessment process. Avoid vague goals like "make progress on the policy framework."</p></div></div>
+        <div class="wi"><div class="wi-num">2</div><div class="wi-body"><h4>Invite a skeptic to the sprint review</h4><p>If a senior manager or skeptical colleague attends a sprint review and sees real, completed, quality work being reviewed and accepted, they experience the model rather than hearing about it. Experience is far more persuasive than explanation.</p></div></div>
+        <div class="wi"><div class="wi-num">3</div><div class="wi-body"><h4>Make the sprint summary visible</h4><p>After the first sprint review, produce a clean one-page sprint summary and circulate it to stakeholders. Concrete, specific reporting creates credibility faster than any methodology pitch.</p></div></div>
+        <div class="wi"><div class="wi-num">4</div><div class="wi-body"><h4>Name one retrospective improvement at the start of Sprint 2</h4><p>Being explicit about what changed as a result of the Sprint 1 retrospective signals that the process actually works and builds trust in retrospectives as a genuine improvement tool.</p></div></div>
+        <div class="wi"><div class="wi-num">5</div><div class="wi-body"><h4>Connect the sprint outcome to a senior official's priority</h4><p>After each sprint review, send a brief note to the relevant director linking the completed work directly to their stated priority. Two sentences. The goal is visibility — making the connection explicit is what matters.</p></div></div>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>Building a coalition of agile champions</h3>
+      <p>Sustainable agile adoption in government does not depend on one enthusiastic manager — it depends on a network of people across levels and teams who have experienced the approach working and are willing to say so.</p>
+      <div class="champ-steps">
+        <div class="cs"><div class="cs-dot"></div><div class="cs-body"><h4>Identify early adopters — not just volunteers</h4><p>Look for colleagues who already work iteratively, ask good questions in meetings, and are trusted by their peers. These people need to be equipped and recognized, not convinced.</p></div></div>
+        <div class="cs"><div class="cs-dot"></div><div class="cs-body"><h4>Create space for champions to share what they have learned</h4><p>A short monthly "what worked" conversation across teams attempting agile creates horizontal learning that no training program can replicate. People trust peer experience more than management advocacy.</p></div></div>
+        <div class="cs"><div class="cs-dot"></div><div class="cs-body"><h4>Protect champions from being pulled back into old patterns</h4><p>A manager who publicly backs their champion's approach — especially when questioned — signals organizational commitment in a way no policy statement can.</p></div></div>
+        <div class="cs"><div class="cs-dot"></div><div class="cs-body"><h4>Let results, not advocates, make the case</h4><p>The strongest argument for expanding adoption is a program that delivered on time, incorporated mid-project changes without crisis, and produced better stakeholder outcomes. Document these results explicitly.</p></div></div>
+        <div class="cs"><div class="cs-dot"></div><div class="cs-body"><h4>Acknowledge what does not work — and fix it</h4><p>Credibility in change management comes from honesty. If a ceremony is not working for your team's context, adjust it. Teams that only ever report success quickly lose the trust of their peers.</p></div></div>
+      </div>
+      <div class="pq"><p>Agile adoption spreads through demonstrated results and trusted peer voices, not through top-down mandates or enthusiastic methodology presentations. Build the evidence, protect the champions, and let the work speak.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>Key takeaway</h3>
+      <div class="pq"><p>Buy-in is earned, not announced. Understand what type of resistance you are facing, address the underlying concern rather than the surface objection, frame the conversation in outcomes rather than methodology, demonstrate value early and visibly, and build a network of people who have experienced it working. Agile adoption in government is a long game — and it is won sprint by sprint.</p></div>
+    </div>
+  </div>
+
+  <!-- SLIDES -->
+  <div id="tab-slides" class="tp">
+    <div class="slbl">Slide deck — facilitator outline (9 slides, ~30 min facilitated)</div>
+    <div class="slide"><div class="sln">Slide 1 — Title</div><div class="slt">Getting buy-in: culture and change management</div><p class="sln2">Session 7 of 8 — Phase 3: Embed. 25 min self-paced / 30 min facilitated. Primarily for managers; staff welcome. Facilitator note: open with "Think of someone in your organization whose support would make agile adoption significantly easier. What do you think their biggest concern about it would be?" Take two or three responses. Frame the session as giving participants the tools to address those specific concerns.</p></div>
+    <div class="slide"><div class="sln">Slide 2 — Why resistance is rational</div><div class="slt">Resistance to agile in government is usually legitimate</div><p class="sln2">Reframe resistance as rational rather than obstructionist. Staff who have lived through failed change programs have earned their skepticism. Managers whose accountability depends on predictability are right to ask hard questions. Key message: effective change management starts by taking these concerns seriously. Facilitator: ask "what is the most common objection you hear when agile comes up?" — this usually generates a rich list mapping directly to the four resistance patterns.</p></div>
+    <div class="slide"><div class="sln">Slide 3 — Four patterns</div><div class="slt">Four resistance patterns — and the right response to each</div><p class="sln2">Present the four patterns as a grid: staff skepticism, manager anxiety, executive concern, structural friction. For each, show the typical statement and the appropriate response. Key message: different resistance requires different responses — a one-size-fits-all pitch will not work. Facilitator: for each pattern, ask "does this sound familiar?" and invite brief examples. Most experienced managers recognize all four immediately.</p></div>
+    <div class="slide"><div class="sln">Slide 4 — Outcomes language</div><div class="slt">Never sell the method — sell the outcome it produces</div><p class="sln2">Show the four side-by-side comparisons: methodology language vs. outcomes language, process arguments vs. risk reduction arguments. Ask participants which version they would find more persuasive as a Deputy Minister. Facilitator: ask participants to draft a one-sentence outcomes framing of agile for their own program context. Allow 2 minutes, then invite sharing.</p></div>
+    <div class="slide"><div class="sln">Slide 5 — The first sprint</div><div class="slt">Demonstrating value in the first sprint</div><p class="sln2">Present the five quick-win strategies: clear end state, skeptic at the review, visible sprint summary, name one retrospective improvement at Sprint 2, connect to a senior official's priority. Key message: the most persuasive argument for agile is a team that has demonstrably used it well. Facilitator: ask what work item from their current project would make the strongest first sprint goal — unambiguously reviewable and connected to a priority their director cares about.</p></div>
+    <div class="slide"><div class="sln">Slide 6 — Champions</div><div class="slt">Building a coalition: five practices for sustainable adoption</div><p class="sln2">Present the five champion-building practices. Key message: sustainable adoption depends on a network of trusted peer voices, not one enthusiastic manager. Facilitator: ask participants to name one person in their organization who would make a strong agile champion — and what support that person would need to be effective.</p></div>
+    <div class="slide"><div class="sln">Slide 7 — Workshop</div><div class="slt">Activity: stakeholder mapping for agile adoption</div><p class="sln2">Introduce the stakeholder mapping activity from the workshop tab. Participants map up to six stakeholders, identify each person's likely concern, and plan a tailored approach. Allow 12 minutes for mapping, then 5 minutes for pairs to compare and identify common themes. Key debrief question: "Which stakeholder on your map would most change the situation if they became a champion rather than a skeptic?"</p></div>
+    <div class="slide"><div class="sln">Slide 8 — The long game</div><div class="slt">Agile adoption in government is won sprint by sprint</div><p class="sln2">Zoom out to the big picture: agile adoption is not a project with a completion date — it is a continuous process of demonstrating value, building trust, and adjusting based on what is learned. Adoption arc: early skepticism → first sprint evidence → peer advocacy → organizational credibility → structural adaptation. Facilitator: give participants 2 minutes to identify the single most important conversation they need to have before starting their first sprint.</p></div>
+    <div class="slide"><div class="sln">Slide 9 — Close</div><div class="slt">What's next</div><p class="sln2">Summarize: resistance is rational — address the real concern; use outcomes language; design Sprint 1 for visible impact; build a peer champion network; acknowledge what does not work. Preview Session 8: "Our final session brings everything together — you will leave with a concrete action plan for your first sprint." Direct to knowledge check. Two minutes for questions.</p></div>
+  </div>
+
+  <!-- WORKSHOP -->
+  <div id="tab-workshop" class="tp">
+    <div class="slbl">Workshop activity — stakeholder mapping</div>
+    <div class="wk-box">
+      <h4>What is stakeholder mapping for agile adoption?</h4>
+      <p>Agile adoption succeeds or stalls based on a small number of key relationships. This exercise helps you identify which stakeholders matter most, understand their likely concern, and plan a tailored approach for each — rather than using the same pitch for everyone.</p>
+      <p>Complete the template below for up to six stakeholders relevant to your agile adoption effort. Focus on the people whose support — or resistance — will most affect your team's ability to work in an agile way.</p>
+    </div>
+
+    <div class="slbl" style="margin-top:4px">Stakeholder mapping template</div>
+    <div class="wk-tpl">
+      <div class="wt-lbl">Columns to complete for each stakeholder</div>
+      <div class="wk-row"><div class="wk-q">Stakeholder name and role</div><div class="wk-a">Who they are and their relationship to your team's work</div></div>
+      <div class="wk-row"><div class="wk-q">Current stance</div><div class="wk-a">Likely supporter / neutral / skeptic / active blocker</div></div>
+      <div class="wk-row"><div class="wk-q">Their primary concern</div><div class="wk-a">What is the underlying worry driving their stance? (accountability, predictability, workload, loss of control, past experience)</div></div>
+      <div class="wk-row"><div class="wk-q">Resistance pattern type</div><div class="wk-a">Staff skepticism / manager anxiety / executive concern / structural friction</div></div>
+      <div class="wk-row"><div class="wk-q">Your approach</div><div class="wk-a">What specific conversation, evidence, or experience would most address their concern? Who should have that conversation — you, a peer champion, or a senior sponsor?</div></div>
+      <div class="wk-row"><div class="wk-q">Target outcome</div><div class="wk-a">What does success look like? (Active champion / informed neutral / agreed non-interference)</div></div>
+    </div>
+
+    <div class="wk-tpl" style="margin-top:12px">
+      <div class="wt-lbl">Prioritization prompts</div>
+      <div class="wk-row"><div class="wk-q">Highest-impact conversion</div><div class="wk-a">Which one person, if they became a champion, would most change the situation for your team? What would it take?</div></div>
+      <div class="wk-row"><div class="wk-q">Quickest credibility win</div><div class="wk-a">Which stakeholder could you most easily invite to a Sprint 1 review — someone whose positive response would carry weight with others?</div></div>
+      <div class="wk-row"><div class="wk-q">Structural blocker to address</div><div class="wk-a">Is there a process, policy, or approval requirement that will create friction with agile working? Who owns it — and what is the lowest-friction way to work within or around it for now?</div></div>
+    </div>
+
+    <div class="wk-box" style="margin-top:14px">
+      <h4>Facilitator debrief questions</h4>
+      <p>1. Which stakeholder on your map surprised you — someone whose concern you had not fully considered before?</p>
+      <p>2. Where do you see the same concern appearing across multiple stakeholders? What does that tell you about your organization's dominant anxiety about agile?</p>
+      <p>3. Which conversion would have the biggest ripple effect — and what is the first step to making it happen?</p>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="tab-quiz" class="tp">
+    <div class="slbl">Knowledge check — 5 questions</div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q1. </span>A branch director says: "I'm not sure agile will work here — I need to be able to tell the minister exactly what we're delivering and when." Which resistance pattern does this represent, and what is the most effective response?</p>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">A</span>Staff skepticism — reassure her that agile has worked in many government contexts and ask her to try one sprint.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">B</span>Structural friction — explain that ministerial reporting processes will need to be updated to accommodate agile delivery cycles.</div>
+      <div class="opt" onclick="ans(this,0,true)"><span class="ol">C</span>Executive concern — show how the hybrid model provides firm waterfall milestones for ministerial commitments while agile sprints deliver quality inside those phases, making forecasts more reliable rather than less.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">D</span>Manager anxiety — reframe oversight from task management to outcome verification using sprint reviews.</div>
+      <div class="fb" id="fb0"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q2. </span>A program manager is preparing to brief her Deputy Minister on a new agile delivery approach. Which of the following openings is most likely to build support?</p>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">A</span>"We are adopting an agile scrum framework with two-week sprints and a product owner to improve our delivery velocity."</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">B</span>"The Agile Manifesto tells us that responding to change is more valuable than following a plan — and we think that principle applies here."</div>
+      <div class="opt" onclick="ans(this,1,true)"><span class="ol">C</span>"We are working in shorter cycles so that if your priorities shift mid-project — as they often do — we have a structured process for incorporating that change rather than discovering late that we built the wrong thing."</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">D</span>"Most leading organizations have already adopted agile, and we risk falling behind if we don't modernize our approach."</div>
+      <div class="fb" id="fb1"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q3. </span>A team is about to start their first agile sprint. The team lead wants to build early credibility with a skeptical director. Which Sprint 1 strategy is most likely to be effective?</p>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">A</span>Set an ambitious sprint goal that demonstrates the team's capability — even if it stretches capacity.</div>
+      <div class="opt" onclick="ans(this,2,true)"><span class="ol">B</span>Choose a sprint goal that produces a tangible, unambiguous deliverable, invite the skeptical director to the sprint review, and send a one-page summary linking completed work to one of the director's stated priorities.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">C</span>Explain the full agile methodology to the director before the sprint begins so she understands what to expect.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">D</span>Wait until after two or three sprints before involving the director, to ensure the team has worked out any process issues first.</div>
+      <div class="fb" id="fb2"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q4. </span>A respected senior program officer who was skeptical tells a colleague after Sprint 2: "I was doubtful, but the sprint review showed us something concrete — I can see how this might work." What is the most valuable next step for the team lead?</p>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">A</span>Ask her to formally endorse the agile approach in writing for the branch director.</div>
+      <div class="opt" onclick="ans(this,3,true)"><span class="ol">B</span>Recognize her shift, equip her to share her experience with peers, and protect her ability to continue working in the agile way she has just experienced — particularly if others try to pull her back to old patterns.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">C</span>Move her into the product owner role immediately to capitalize on her growing enthusiasm.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">D</span>Thank her and continue as before — one positive response is not yet significant enough to act on.</div>
+      <div class="fb" id="fb3"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q5. </span>After three sprints, a team lead acknowledges in the retrospective that daily standups are not working — they run over 30 minutes and people have stopped attending. She proposes moving to three standups per week. A colleague says "that's not proper agile." Who is right — and why?</p>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">A</span>The colleague is right — daily standups are a core agile practice and removing them undermines the methodology.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">B</span>Neither — the team should seek external agile coaching before making changes to their ceremony schedule.</div>
+      <div class="opt" onclick="ans(this,4,true)"><span class="ol">C</span>The team lead is right — adapting practices that are not delivering value is genuine agile thinking. Agile principles should serve the team, not constrain it. A standup nobody attends is worse than no standup at all.</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">D</span>The colleague is right — ceremony frequency should only change after a formal review by the product owner and delivery facilitator.</div>
+      <div class="fb" id="fb4"></div>
+    </div>
+
+    <div id="score-area" style="display:none;margin-top:16px">
+      <div class="sbg"><div class="sbf" id="sbf" style="width:0%"></div></div>
+      <p class="ss" id="stxt"></p>
+      <button class="rb" onclick="resetQ()">Reset quiz</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var fbs=[
+  {c:"Correct. 'I need to tell the minister exactly what we're delivering and when' is a classic executive concern about ministerial accountability and delivery predictability. The right response shows how the hybrid model addresses it directly — waterfall milestones provide firm commitments, while agile sprints make the work inside those milestones more reliable, not less.",w:"Not quite. This is an executive concern about ministerial accountability and delivery predictability — not skepticism, structural friction, or manager anxiety. The effective response connects the hybrid model to exactly what the branch director needs: firm milestones she can commit to, with better visibility into whether they will be met."},
+  {c:"Correct. This framing speaks directly to the Deputy Minister's concern — managing unpredictable ministerial priorities — and explains the benefit in terms of risk reduction rather than methodology. It uses outcomes language that a senior official can immediately connect to their own experience.",w:"Not quite. Leading with methodology terminology, manifesto principles, or competitive benchmarking are all less effective than framing the benefit in terms of the senior official's actual concern. The strongest opening connects agile's value directly to what the Deputy Minister experiences and cares about."},
+  {c:"Correct. The three-part approach — tangible sprint goal, skeptic at the review, summary linked to a stated priority — addresses all three dimensions of building early credibility: demonstrating real completed work, creating a direct experience of the process, and connecting the result to what the director already cares about.",w:"Not quite. Ambitious goals risk a miss that confirms skepticism. Methodology explanations before the sprint rarely persuade. Waiting to involve the director delays the most persuasive moment — seeing real completed work at a sprint review. The combination of a clear deliverable, direct experience, and visible connection to priority is the most effective approach."},
+  {c:"Correct. A respected peer who has shifted from skeptic to tentative supporter is a potential agile champion — the most valuable kind, because their credibility comes from experience rather than advocacy. Equipping her to share that experience and protecting her ability to keep working the way she just found valuable are the two highest-leverage actions.",w:"Not quite. Requesting formal written endorsement puts her in an uncomfortable position too early. Moving her into a new role may not be appropriate. Simply continuing misses the opportunity. The right response is to recognize the shift, equip her, and protect her."},
+  {c:"Correct. Adapting practices that are not delivering value is not a deviation from agile — it is agile thinking. The retrospective is the correct forum for identifying and acting on process issues. A ceremony that undermines team coordination is worse than a modified one that actually works.",w:"Not quite. Agile principles are designed to serve teams, not constrain them. The retrospective exists precisely to surface and act on process issues. A standup that runs 30 minutes and drives people away has already failed its purpose. Adapting it based on what the team has learned is a textbook retrospective outcome."}
+];
+var answered=new Array(5).fill(false),scores=new Array(5).fill(null);
+function ans(el,q,correct){
+  if(answered[q])return;
+  answered[q]=true;scores[q]=correct;
+  var opts=el.parentElement.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    var h=o.getAttribute('onclick')||'';
+    var isThis=(o===el),isCorrect=h.indexOf(',true)')>-1;
+    if(isThis&&correct)o.classList.add('sc');
+    else if(isThis&&!correct)o.classList.add('sw');
+    else if(!correct&&isCorrect)o.classList.add('rv');
+  });
+  var fb=document.getElementById('fb'+q);
+  fb.textContent=correct?fbs[q].c:fbs[q].w;
+  fb.className='fb '+(correct?'correct':'wrong');
+  if(answered.every(function(a){return a;}))showScore();
+}
+function showScore(){
+  var t=scores.filter(function(s){return s===true;}).length,pct=Math.round(t/5*100);
+  document.getElementById('sbf').style.width=pct+'%';
+  var m=t===5?'Excellent — full marks! You are ready for the final session.':t>=4?'Great work. Review any questions you missed before moving on.':t>=3?'Good effort. Re-read the guide sections for the concepts you missed.':'Consider re-reading the written guide before moving to Session 8.';
+  document.getElementById('stxt').textContent='You scored '+t+' out of 5 ('+pct+'%). '+m;
+  document.getElementById('score-area').style.display='block';
+}
+function resetQ(){
+  answered=new Array(5).fill(false);scores=new Array(5).fill(null);
+  document.querySelectorAll('.opt').forEach(function(o){o.className='opt';});
+  document.querySelectorAll('.fb').forEach(function(f){f.textContent='';f.className='fb';});
+  document.getElementById('score-area').style.display='none';
+  document.getElementById('sbf').style.width='0%';
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

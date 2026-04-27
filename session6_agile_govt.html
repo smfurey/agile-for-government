@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 6 — Measuring progress without micromanagement</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;padding:24px 16px}
+.page{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:28px 28px 40px;border:1px solid #e0ddd5}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#E1F5EE;color:#085041;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;margin-bottom:14px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#1D9E75}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.meta{font-size:13px;color:#6b6960;margin:0 0 24px;display:flex;gap:12px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #e8e6e0;margin:22px 0}
+.slbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9c9a92;margin:0 0 10px}
+.objs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:22px}
+.obj{background:#E1F5EE;border-radius:8px;padding:11px 13px}
+.obj-n{font-size:11px;font-weight:600;color:#0F6E56;margin:0 0 4px}
+.obj-t{font-size:12px;color:#085041;margin:0;line-height:1.45}
+.gb{margin-bottom:20px}
+.gb h3{font-size:16px;font-weight:600;margin:0 0 9px}
+.gb p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 9px}
+.gb p:last-child{margin:0}
+.pq{border-left:3px solid #1D9E75;padding:9px 15px;margin:12px 0;background:#E1F5EE;border-radius:0 8px 8px 0}
+.pq p{font-size:14px;color:#085041;margin:0;font-style:italic;line-height:1.55}
+.mg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:12px 0}
+.mc{border-radius:8px;padding:13px 15px;border:1px solid #e0ddd5}
+.mc-tag{font-size:11px;font-weight:600;padding:2px 8px;border-radius:9px;margin-bottom:7px;display:inline-block}
+.mc h4{font-size:13px;font-weight:600;margin:0 0 5px}
+.mc p{font-size:12px;margin:0 0 5px;line-height:1.55}
+.mc-eg{font-size:11px;font-style:italic;margin:0;line-height:1.5}
+.mc.vel{background:#EEEDFE;border-color:#AFA9EC}
+.mc.vel .mc-tag{background:#EEEDFE;color:#3C3489}
+.mc.vel h4{color:#3C3489}
+.mc.vel p{color:#534AB7}
+.mc.vel .mc-eg{color:#7F77DD}
+.mc.bdn{background:#E1F5EE;border-color:#5DCAA5}
+.mc.bdn .mc-tag{background:#E1F5EE;color:#085041}
+.mc.bdn h4{color:#085041}
+.mc.bdn p{color:#0F6E56}
+.mc.bdn .mc-eg{color:#1D9E75}
+.mc.dne{background:#FAEEDA;border-color:#EF9F27}
+.mc.dne .mc-tag{background:#FAEEDA;color:#633806}
+.mc.dne h4{color:#633806}
+.mc.dne p{color:#854F0B}
+.mc.dne .mc-eg{color:#BA7517}
+.bn-card{border:1px solid #e0ddd5;border-radius:12px;overflow:hidden;margin:12px 0}
+.bn-hdr{background:#f8f7f4;padding:9px 14px;border-bottom:1px solid #e0ddd5}
+.bn-hdr p{font-size:11px;font-weight:600;color:#9c9a92;text-transform:uppercase;letter-spacing:.07em;margin:0}
+.bn-row{display:flex;border-bottom:1px solid #e0ddd5}
+.bn-row:last-child{border-bottom:none}
+.bn-lbl{font-size:12px;font-weight:600;color:#9c9a92;width:130px;min-width:130px;padding:9px 12px;border-right:1px solid #e0ddd5}
+.bn-val{font-size:13px;color:#4a4a48;padding:9px 12px;flex:1;line-height:1.55}
+.bn-val.ok{color:#27500A}
+.bn-val.risk{color:#712B13}
+.bn-val.info{color:#085041}
+.sig-list{margin:12px 0}
+.sig{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #e8e6e0}
+.sig:last-child{border-bottom:none}
+.sig-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.sig-dot.red{background:#E24B4A}
+.sig-dot.amb{background:#EF9F27}
+.sig-body h4{font-size:13px;font-weight:600;margin:0 0 2px}
+.sig-body p{font-size:13px;color:#4a4a48;margin:0;line-height:1.55}
+.tab-bar{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid #e0ddd5}
+.tab{font-size:14px;padding:8px 13px;cursor:pointer;color:#6b6960;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .15s}
+.tab:hover{color:#1a1a1a}
+.tab.active{color:#1a1a1a;border-bottom-color:#1D9E75;font-weight:600}
+.tp{display:none}
+.tp.active{display:block}
+.slide{background:#fff;border:1px solid #e0ddd5;border-radius:12px;padding:15px 17px;margin-bottom:8px}
+.sln{font-size:11px;color:#9c9a92;font-weight:600;margin:0 0 4px}
+.slt{font-size:15px;font-weight:600;margin:0 0 7px}
+.sln2{font-size:13px;color:#4a4a48;line-height:1.6;margin:0}
+.sc-shell{border:1px solid #e0ddd5;border-radius:12px;overflow:hidden}
+.sc-hdr{background:#E1F5EE;padding:12px 15px;border-bottom:1px solid #5DCAA5}
+.sc-hdr h4{font-size:14px;font-weight:600;color:#085041;margin:0 0 3px}
+.sc-hdr p{font-size:13px;color:#0F6E56;margin:0;line-height:1.45}
+.sc-body{padding:13px 15px}
+.sc-body p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 11px}
+.sdots{display:flex;gap:6px;margin-bottom:13px}
+.sdot{width:8px;height:8px;border-radius:50%;background:#d0cdc5}
+.sdot.active{background:#1D9E75}
+.sdot.done{background:#7F77DD}
+.sstage{display:none}
+.sstage.active{display:block}
+.clbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#9c9a92;margin:0 0 7px}
+.ch{border-radius:8px;border:1px solid #e0ddd5;padding:10px 12px;margin-bottom:6px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.ch:hover{border-color:#b0ada5;background:#f8f7f4}
+.chl{font-size:12px;font-weight:600;color:#9c9a92;margin-bottom:2px}
+.cht{font-size:13px;color:#4a4a48;line-height:1.5}
+.ch.cg{background:#EAF3DE;border-color:#639922}
+.ch.cg .chl,.ch.cg .cht{color:#27500A}
+.ch.co{background:#FAEEDA;border-color:#EF9F27}
+.ch.co .chl,.ch.co .cht{color:#854F0B}
+.ch.cp{background:#FCEBEB;border-color:#E24B4A}
+.ch.cp .chl,.ch.cp .cht{color:#791F1F}
+.ch.rg{background:#EAF3DE;border-color:#639922}
+.oc{font-size:13px;padding:10px 12px;border-radius:8px;margin-top:7px;line-height:1.55;display:none}
+.oc.vis{display:block}
+.oc.good{background:#EAF3DE;color:#27500A}
+.oc.ok{background:#FAEEDA;color:#633806}
+.oc.poor{background:#FCEBEB;color:#791F1F}
+.nb{font-size:13px;padding:6px 15px;border-radius:8px;border:1px solid #1D9E75;background:#E1F5EE;color:#085041;cursor:pointer;margin-top:11px;display:none}
+.nb.vis{display:inline-block}
+.nb:hover{background:#9FE1CB}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:8px;border:1px solid #e0ddd5;cursor:pointer;font-size:14px;color:#4a4a48;background:#fff;line-height:1.5;margin-bottom:6px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b0ada5;background:#f8f7f4}
+.opt.sc{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt.sw{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.opt.rv{background:#EAF3DE;border-color:#639922;color:#27500A}
+.ol{font-size:12px;font-weight:600;min-width:17px;padding-top:1px;flex-shrink:0}
+.qb{margin-bottom:20px}
+.qt{font-size:14px;font-weight:600;margin:0 0 9px;line-height:1.5}
+.qn{color:#9c9a92;font-weight:400}
+.fb{font-size:13px;margin:7px 0 0;padding:10px 11px;border-radius:8px;line-height:1.5}
+.fb.correct{background:#EAF3DE;color:#27500A}
+.fb.wrong{background:#FCEBEB;color:#791F1F}
+.sbg{height:8px;background:#f0ede8;border-radius:4px;overflow:hidden;border:1px solid #e0ddd5;margin:14px 0 6px}
+.sbf{height:100%;background:#1D9E75;border-radius:4px;transition:width .5s}
+.ss{font-size:14px;color:#4a4a48;margin:0}
+.rb{font-size:13px;padding:5px 13px;border-radius:8px;border:1px solid #d0cdc5;background:#fff;color:#4a4a48;cursor:pointer;margin-top:4px}
+.rb:hover{background:#f8f7f4}
+@media(max-width:600px){.objs{grid-template-columns:1fr 1fr}.mg{grid-template-columns:1fr}.bn-lbl{min-width:90px;width:90px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="badge"><div class="dot"></div>Session 6 of 8</div>
+  <h1>Measuring progress without micromanagement</h1>
+  <div class="meta"><span>Phase 2: Apply</span><span>·</span><span>20 min</span><span>·</span><span>Managers focus — staff welcome</span></div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('guide',this)">Written guide</button>
+    <button class="tab" onclick="showTab('slides',this)">Slide deck outline</button>
+    <button class="tab" onclick="showTab('scenario',this)">Scenario</button>
+    <button class="tab" onclick="showTab('quiz',this)">Knowledge check</button>
+  </div>
+
+  <!-- GUIDE -->
+  <div id="tab-guide" class="tp active">
+    <div class="slbl">Learning objectives</div>
+    <div class="objs">
+      <div class="obj"><div class="obj-n">Objective 1</div><p class="obj-t">Distinguish between "busy" and "done" as measures of progress</p></div>
+      <div class="obj"><div class="obj-n">Objective 2</div><p class="obj-t">Apply three light metrics suited to government program teams</p></div>
+      <div class="obj"><div class="obj-n">Objective 3</div><p class="obj-t">Translate sprint progress into briefing-note language for senior audiences</p></div>
+      <div class="obj"><div class="obj-n">Objective 4</div><p class="obj-t">Identify leading indicators that a project is stalling before it is too late</p></div>
+    </div>
+    <hr>
+    <div class="slbl">Guide content</div>
+
+    <div class="gb">
+      <h3>The difference between busy and done</h3>
+      <p>One of the most persistent problems in government project oversight is confusing activity with progress. A team can be fully occupied — attending meetings, drafting documents, responding to requests — while making little meaningful forward movement on the actual deliverable. Traditional oversight measures inputs: hours worked, meetings held, documents produced. Agile oversight measures outputs: work completed to the agreed standard, reviewed and accepted.</p>
+      <p>When asked "how are we tracking?", the honest answer is not "the team has been very busy" — it is "we completed three of five sprint items to the definition of done, one is in revision, and one is blocked pending legal clearance." The second answer gives you something to act on.</p>
+      <div class="pq"><p>Busy is not a project status. Done is a project status.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>Three light metrics for government program teams</h3>
+      <p>Heavy metric systems create overhead without proportionate insight. Three simple measures provide everything a manager needs to understand delivery health — without specialist tools or significant administrative effort.</p>
+      <div class="mg">
+        <div class="mc vel">
+          <div class="mc-tag">Sprint velocity</div>
+          <h4>How much are we completing per sprint?</h4>
+          <p>The number of backlog items completed to the definition of done each sprint. Track over three to four sprints to establish a reliable baseline. Use it to make realistic commitments about what can be delivered by a given milestone.</p>
+          <p class="mc-eg">Example: "Our team typically completes four to five items per sprint. The ministerial submission requires eight items. We need two full sprints to get there."</p>
+        </div>
+        <div class="mc bdn">
+          <div class="mc-tag">Burn-down</div>
+          <h4>Are we on track to finish the sprint?</h4>
+          <p>A count of remaining sprint items tracked across the sprint's days. If it trends toward zero by the sprint's end, the team is on track. If it is flat or rising mid-sprint, something needs attention now — not at the sprint review.</p>
+          <p class="mc-eg">Example: "By day six of a ten-day sprint, five of eight items should be complete or in review. If only two are done, that is a signal to act on today."</p>
+        </div>
+        <div class="mc dne">
+          <div class="mc-tag">Done vs. in progress</div>
+          <h4>How much work is actually finished?</h4>
+          <p>A count of items in three states: done (accepted), in progress, and not started. Work "in progress" for more than one sprint is a leading indicator of a problem — unclear requirements, a blocker, or quietly deprioritized work.</p>
+          <p class="mc-eg">Example: "Three items have been 'in progress' since Sprint 1. That is three sprints ago. Those items need a direct conversation."</p>
+        </div>
+      </div>
+      <p>These metrics are most useful when visible to the whole team — not just the manager. A simple task board with three columns gives everyone the same picture of delivery health at a glance.</p>
+    </div>
+
+    <div class="gb">
+      <h3>Reporting sprint progress in briefing-note language</h3>
+      <p>Sprint data maps naturally onto the structure of a good briefing note. The following format takes about 30 minutes to produce after each sprint review and gives senior officials exactly what they need.</p>
+      <div class="bn-card">
+        <div class="bn-hdr"><p>Example sprint summary — for branch director or DG</p></div>
+        <div class="bn-row"><div class="bn-lbl">Program</div><div class="bn-val">Regional Economic Development Grants — Program Redesign</div></div>
+        <div class="bn-row"><div class="bn-lbl">Sprint</div><div class="bn-val">Sprint 3 of 6 — two-week cycle ending 14 June</div></div>
+        <div class="bn-row"><div class="bn-lbl">Completed</div><div class="bn-val ok">Revised eligibility criteria (accepted). Stakeholder consultation framework (accepted). Assessment rubric draft — returned for revision pending legal input.</div></div>
+        <div class="bn-row"><div class="bn-lbl">Milestone status</div><div class="bn-val ok">Ministerial submission on 15 July remains achievable. Four backlog items remain; two planned for Sprint 4, two for Sprint 5.</div></div>
+        <div class="bn-row"><div class="bn-lbl">Risks and blockers</div><div class="bn-val risk">Legal clearance for assessment rubric pending — expected 20 June. If delayed beyond 25 June, Sprint 4 goal will need adjusting. Delivery facilitator monitoring.</div></div>
+        <div class="bn-row"><div class="bn-lbl">Decision needed</div><div class="bn-val info">None this sprint. Branch director asked to confirm availability for Sprint 4 review on 28 June.</div></div>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>Six leading indicators that a project is stalling</h3>
+      <p>These signals are almost always present one to two sprints before a crisis — if you know what to look for.</p>
+      <div class="sig-list">
+        <div class="sig"><div class="sig-dot red"></div><div class="sig-body"><h4>Sprint goals are consistently not met</h4><p>Two or more sprints in a row indicates goals are unrealistic, blockers are unresolved, or the team lacks capacity for the work it has committed to.</p></div></div>
+        <div class="sig"><div class="sig-dot red"></div><div class="sig-body"><h4>The same items appear "in progress" across multiple sprints</h4><p>Almost always signals something unresolved: unclear requirements, an unaddressed dependency, or a problem someone is reluctant to surface.</p></div></div>
+        <div class="sig"><div class="sig-dot amb"></div><div class="sig-body"><h4>Retrospectives stop producing improvements</h4><p>Either everything is genuinely fine (rare in complex projects) or psychological safety has eroded and people no longer feel it is safe to raise concerns.</p></div></div>
+        <div class="sig"><div class="sig-dot amb"></div><div class="sig-body"><h4>The backlog grows faster than it is completed</h4><p>Normal in early sprints. If still growing in Sprint 4 or 5, scope has not been managed — items are being added without others being removed or deferred.</p></div></div>
+        <div class="sig"><div class="sig-dot amb"></div><div class="sig-body"><h4>Standups become shorter and uniformly positive</h4><p>Teams under pressure sometimes shift standups toward reassurance rather than transparency. If no blockers are flagged for three consecutive days in a complex sprint, ask why.</p></div></div>
+        <div class="sig"><div class="sig-dot amb"></div><div class="sig-body"><h4>Sprint reviews become presentations rather than reviews</h4><p>When teams show polished slide decks instead of actual deliverables, they may be covering for incomplete work. Redirect: show the document, the draft, the consultation summary — not slides about them.</p></div></div>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>Psychological safety and honest reporting</h3>
+      <p>Metrics only work if the team feels safe reporting honestly. In government environments, there is often pressure — explicit or implicit — to report positively upward. A team that fears the consequences of bad news will find ways to make metrics look better than they are.</p>
+      <p>How a manager responds to the first piece of bad news sets the tone for all subsequent reporting. A manager who responds to an early warning by solving the problem collaboratively creates an environment where problems surface while they are still manageable.</p>
+      <div class="pq"><p>A manager who uses metrics as surveillance gets decorated metrics. A manager who uses them as a shared tool for honest conversation gets the truth.</p></div>
+    </div>
+
+    <div class="gb">
+      <h3>Key takeaway</h3>
+      <div class="pq"><p>Measure done, not busy. Use three light metrics to maintain an honest picture of delivery health. Translate that picture into briefing-note language for senior audiences. And watch for the six signals that tell you a project is drifting — before the milestone report confirms it.</p></div>
+    </div>
+  </div>
+
+  <!-- SLIDES -->
+  <div id="tab-slides" class="tp">
+    <div class="slbl">Slide deck — facilitator outline (9 slides, ~25 min facilitated)</div>
+    <div class="slide"><div class="sln">Slide 1 — Title</div><div class="slt">Measuring progress without micromanagement</div><p class="sln2">Session 6 of 8. Phase 2: Apply. 20 min self-paced / 25 min facilitated. Primarily for managers; staff welcome. Facilitator note: open with "When someone senior asks how a project is tracking, what do you say?" Typical answers: "We're on track," "The team is working hard," "There are a few issues but we're managing." Frame the session as replacing vague answers with specific, credible ones.</p></div>
+    <div class="slide"><div class="sln">Slide 2 — Busy vs. done</div><div class="slt">Busy is not a project status. Done is.</div><p class="sln2">Present two versions of the same status answer. Version 1: "The team has been very busy this fortnight." Version 2: "We completed three of five sprint items to the definition of done; one is in revision; one is blocked pending legal clearance." Ask: which answer is more useful to a branch director? Which tells you whether the milestone is at risk? Use this to shift the mental model before introducing the metrics.</p></div>
+    <div class="slide"><div class="sln">Slide 3 — Three metrics</div><div class="slt">Three light metrics — everything a manager needs</div><p class="sln2">Present the three metrics as cards: sprint velocity (how much per sprint), burn-down (on track within the sprint), done vs. in progress (what is actually finished). For each, show the plain-language question it answers and a brief government example. Key message: these do not require specialist tools — a shared task board is enough. Ask what tracking tools teams currently use and whether those tools provide these three signals.</p></div>
+    <div class="slide"><div class="sln">Slide 4 — Using velocity</div><div class="slt">Sprint velocity: making realistic delivery commitments</div><p class="sln2">Show how three to four sprints of data produces a reliable planning baseline. Worked example: a team with velocity of four to five items per sprint, facing a ministerial submission requiring eight items — that is two full sprints. The date can now be planned with confidence rather than optimism. Ask whether participants' teams have any data-based way to estimate how long remaining work will take. Velocity is often the missing piece.</p></div>
+    <div class="slide"><div class="sln">Slide 5 — Sprint summary</div><div class="slt">Translating sprint data into briefing-note language</div><p class="sln2">Show the sprint summary example. Walk through each field: completed this sprint, milestone status, risks and blockers, decision needed. Key message: 30 minutes after a sprint review produces a document that replaces weeks of vague status emails. Activity: ask participants to draft a two-sentence milestone status statement for a current project. Allow 3 minutes, then invite sharing.</p></div>
+    <div class="slide"><div class="sln">Slide 6 — Leading indicators</div><div class="slt">Six signals a project is stalling — before the milestone report confirms it</div><p class="sln2">Present the six signals with colour codes (red: sprint goals not met, items stuck in progress; amber: retros producing nothing, backlog growing, standups too positive, reviews becoming presentations). For each, describe what it signals and what to do. Ask participants to identify any they have seen in their own projects — usually the most animated part of the session.</p></div>
+    <div class="slide"><div class="sln">Slide 7 — Psychological safety</div><div class="slt">How managers respond to bad news determines what they hear</div><p class="sln2">If teams fear consequences of honest reporting, they make metrics look better than reality. The manager's response to the first piece of bad news sets the tone for all subsequent reporting. Key message: metrics used as surveillance produce decorated metrics; used as a shared tool they produce the truth. Ask: "What message does your team receive — implicitly or explicitly — when they surface a problem?"</p></div>
+    <div class="slide"><div class="sln">Slide 8 — Scenario</div><div class="slt">Scenario: receiving a bad signal mid-sprint</div><p class="sln2">Introduce the scenario: a branch director spots a concerning burn-down on day seven of a ten-day sprint. Three decision points explore how she investigates, responds to blockers, and reports upward. Use the scenario tab. If running as a group, discuss Stage 1 together before participants choose individually — the debate about whether to act on a signal or wait for the sprint review is productive.</p></div>
+    <div class="slide"><div class="sln">Slide 9 — Close</div><div class="slt">What's next</div><p class="sln2">Summarize: measure done not busy; three light metrics; briefing-note translation; six leading indicators; psychological safety enables honest reporting. Preview Session 7: "Next session covers change management — how to bring skeptical staff and senior officials along on the agile journey." Direct to knowledge check. Two minutes for questions.</p></div>
+  </div>
+
+  <!-- SCENARIO -->
+  <div id="tab-scenario" class="tp">
+    <div class="slbl">Decision scenario — three stages</div>
+    <div class="sc-shell">
+      <div class="sc-hdr">
+        <h4>Bad news in Sprint 4</h4>
+        <p>A manager spots a warning signal mid-sprint. How she responds determines whether the milestone stays on track.</p>
+      </div>
+      <div class="sc-body">
+        <div class="sdots">
+          <div class="sdot active" id="sd0"></div>
+          <div class="sdot" id="sd1"></div>
+          <div class="sdot" id="sd2"></div>
+        </div>
+
+        <div class="sstage active" id="ss0">
+          <p>Isabelle is the branch director overseeing the Rural Skills Development Program redesign. The team is in Sprint 4 of five, with the ministerial submission due in three weeks. On day seven of the ten-day sprint, she checks the shared task board. The burn-down shows only two of seven sprint items completed — by day seven, five should be done or in review. She also notices that one item, "Develop assessment officer training outline," has been marked "in progress" since Sprint 2.</p>
+          <p>What should Isabelle do?</p>
+          <div class="clbl">Choose a response</div>
+          <div class="ch" onclick="sc(0,0,'ok')"><div class="chl">A</div><div class="cht">Wait until the sprint review in three days — that is the correct time to formally assess whether the sprint goal has been met.</div></div>
+          <div class="ch" onclick="sc(0,1,'good')"><div class="chl">B</div><div class="cht">Speak with the delivery facilitator today — share what she has seen on the task board, ask what is causing the slow burn-down, and ask specifically about the training outline item stuck since Sprint 2.</div></div>
+          <div class="ch" onclick="sc(0,2,'poor')"><div class="chl">C</div><div class="cht">Send a message to the full team asking everyone to provide an individual update on their tasks by end of day.</div></div>
+          <div class="oc ok" id="oc0-0">Waiting for the sprint review is procedurally correct but strategically wrong. By day seven the burn-down is significantly off track with a three-week ministerial deadline at stake. The sprint review in three days will confirm the problem — but acting today gives the team three days to recover. Early warning signals exist precisely so managers can act before the crisis, not after it is confirmed.</div>
+          <div class="oc good" id="oc0-1">This is the right move. Speaking with the delivery facilitator — not the full team — is the appropriate first step. The facilitator has the context to explain what is happening without putting individuals on the spot. Asking specifically about the stuck item shows Isabelle is reading the metrics thoughtfully, not just reacting to anxiety. The conversation is collaborative, not interrogative.</div>
+          <div class="oc poor" id="oc0-2">Asking the full team for individual updates bypasses the delivery facilitator role and signals distrust. It is likely to generate anxiety rather than clarity — team members will feel surveilled, which is precisely the dynamic that leads to decorated metrics rather than honest reporting. The delivery facilitator is the right first point of contact.</div>
+          <button class="nb" id="nb0" onclick="ns(1)">See what happens next →</button>
+        </div>
+
+        <div class="sstage" id="ss1">
+          <p>Isabelle speaks with the delivery facilitator, Kwame. He explains that two items have taken longer than estimated because the program's legal team has a three-week clearance backlog. The training outline has been stuck because the assigned subject matter expert left the branch six weeks ago and no replacement has been confirmed. Kwame had been hoping to resolve both issues without escalating.</p>
+          <p>Both blockers are outside the team's ability to resolve. How should Isabelle respond?</p>
+          <div class="clbl">Choose a response</div>
+          <div class="ch" onclick="sc(1,0,'poor')"><div class="chl">A</div><div class="cht">Express frustration that these blockers were not raised earlier and ask Kwame to send a written explanation of why the sprint is off track.</div></div>
+          <div class="ch" onclick="sc(1,1,'good')"><div class="chl">B</div><div class="cht">Acknowledge the situation without blame, contact the legal director and HR today to escalate both blockers, and work with Kwame to adjust the sprint goal to reflect what is realistically achievable in the remaining three days.</div></div>
+          <div class="ch" onclick="sc(1,2,'ok')"><div class="chl">C</div><div class="cht">Ask Kwame to replan the sprint to remove the blocked items and replace them with other backlog work the team can complete without those dependencies.</div></div>
+          <div class="oc poor" id="oc1-0">Expressing frustration and requesting a written explanation teaches teams to hide problems next time. Kwame delayed escalating because he was trying to solve it himself — common and understandable in government teams where raising issues upward feels risky. Responding punitively guarantees the next problem surfaces even later.</div>
+          <div class="oc good" id="oc1-1">Right on all three counts. Responding without blame reinforces that surfacing problems is safe. Escalating the blockers is the manager's job — these are organization-level issues the team cannot solve. Adjusting the sprint goal keeps the team credible and the milestone visible. This is what good management looks like in an agile context.</div>
+          <div class="oc ok" id="oc1-2">Replanning around the blockers is reasonable and may be necessary. But it does not address the underlying issues — the legal backlog and the missing SME will affect future sprints too. Escalating to resolve the root causes is the more complete response, even if replanning is also required in the short term.</div>
+          <button class="nb" id="nb1" onclick="ns(2)">See the final stage →</button>
+        </div>
+
+        <div class="sstage" id="ss2">
+          <p>Isabelle escalates successfully. Legal prioritizes the clearances and an interim SME is confirmed. The sprint ends with four of seven items completed — below the sprint goal, but with a clear path forward. The Deputy Minister's office has asked for a project status update ahead of the ministerial submission.</p>
+          <p>How should Isabelle frame the Sprint 4 outcome in her status update?</p>
+          <div class="clbl">Choose a response</div>
+          <div class="ch" onclick="sc(2,0,'poor')"><div class="chl">A</div><div class="cht">Report that Sprint 4 was completed successfully and that the team is on track, without mentioning the blockers or the missed sprint goal.</div></div>
+          <div class="ch" onclick="sc(2,1,'ok')"><div class="chl">B</div><div class="cht">Report that Sprint 4 encountered two significant blockers that affected the sprint goal and that these have been resolved, but express uncertainty about whether the ministerial deadline is still achievable.</div></div>
+          <div class="ch" onclick="sc(2,2,'good')"><div class="chl">C</div><div class="cht">Report what was completed, name the blockers and how they were resolved, confirm the ministerial deadline remains on track with the adjusted Sprint 5 plan, and specify what Sprint 5 will deliver to meet the submission requirements.</div></div>
+          <div class="oc poor" id="oc2-0">Reporting a missed sprint goal as a success is a significant integrity risk. If the Deputy Minister's office later discovers blockers were present and not disclosed, it damages the branch's credibility far more than an honest account of a managed setback would have. Senior officials respond well to "we hit a problem and here is how we resolved it" — and very badly to discovering they were given an incomplete picture.</div>
+          <div class="oc ok" id="oc2-1">Honest about the blockers but incomplete. If the deadline is actually still achievable — which it is, given the resolved blockers and adjusted plan — expressing uncertainty understates the team's position and may create unnecessary concern at a senior level. The stronger answer confirms the deadline is on track and explains specifically how.</div>
+          <div class="oc good" id="oc2-2">This is the three-part communication structure applied to upward reporting: what happened, what was done about it, and what the path forward looks like. It is honest, specific, and forward-looking. Senior officials want to know the project is being managed competently — this answer demonstrates that it is.</div>
+          <div id="sc-done" style="display:none;margin-top:13px;background:#E1F5EE;border:1px solid #5DCAA5;color:#085041;padding:11px 13px;border-radius:8px;font-size:13px;line-height:1.6"><strong>Scenario complete.</strong> Isabelle used the burn-down signal proactively, escalated blockers without blame, responded constructively to the delivery facilitator, and reported honestly and specifically to senior officials. Each choice built trust — with the team, with the blocker owners, and with the Deputy Minister's office.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="tab-quiz" class="tp">
+    <div class="slbl">Knowledge check — 5 questions</div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q1. </span>On day seven of a ten-day sprint, a program manager checks the task board and sees six of nine items still marked "in progress." What does this most likely indicate and what should the manager do?</p>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">A</span>The team is working efficiently and will complete everything in the final three days.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">B</span>The sprint was over-planned and should be extended by a week.</div>
+      <div class="opt" onclick="ans(this,0,true)"><span class="ol">C</span>The burn-down is significantly off track — the manager should speak with the delivery facilitator today to understand what is causing the slowdown.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">D</span>The team should each provide individual written progress updates by end of day.</div>
+      <div class="fb" id="fb0"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q2. </span>A policy team has a sprint velocity of four to five items per sprint. Their backlog contains twelve items remaining before the program framework is ready for ministerial approval. How many sprints should the manager realistically plan for?</p>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">A</span>One sprint — the team can push to complete all twelve items if the deadline requires it.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">B</span>Two sprints — if the team works harder than usual.</div>
+      <div class="opt" onclick="ans(this,1,true)"><span class="ol">C</span>Two to three sprints — a realistic, data-based estimate grounded in the team's established pace.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">D</span>Four sprints — to build in a comfortable contingency buffer.</div>
+      <div class="fb" id="fb1"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q3. </span>Which of the following is the most reliable early warning signal that a government project is quietly stalling?</p>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">A</span>The team is holding all four sprint ceremonies every sprint.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">B</span>Sprint reviews are well-attended and senior stakeholders are consistently positive.</div>
+      <div class="opt" onclick="ans(this,2,true)"><span class="ol">C</span>The same backlog items have been marked "in progress" for two or more consecutive sprints without moving to done.</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">D</span>The team's backlog has grown in size since the project began.</div>
+      <div class="fb" id="fb2"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q4. </span>A branch director consistently responds to project problems by requesting written explanations and escalating to senior management. Over time, team leads begin reporting "everything is on track" at sprint reviews, even when it is not. What is the most likely cause?</p>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">A</span>Team leads are not experienced enough to accurately assess sprint progress.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">B</span>The sprint review format is not working and a different ceremony structure is needed.</div>
+      <div class="opt" onclick="ans(this,3,true)"><span class="ol">C</span>The branch director's response to bad news has made honest reporting feel unsafe — team leads are managing up rather than managing the work.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">D</span>The project is actually going well and the positive reports are accurate.</div>
+      <div class="fb" id="fb3"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q5. </span>Which of the following sprint summary statements is most useful to a Deputy Minister's office preparing for a ministerial submission?</p>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">A</span>"The team has been working hard this sprint and good progress is being made across all workstreams."</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">B</span>"Sprint 4 encountered some challenges but the team is confident these will be resolved before the submission date."</div>
+      <div class="opt" onclick="ans(this,4,true)"><span class="ol">C</span>"Sprint 4 completed three of five items to the definition of done. Two items were delayed by legal clearance — now resolved. The submission date of 15 July remains on track; Sprint 5 will deliver the remaining eligibility criteria and the stakeholder summary."</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">D</span>"Sprint velocity has averaged 4.2 items over the past three sprints, indicating a stable delivery cadence."</div>
+      <div class="fb" id="fb4"></div>
+    </div>
+
+    <div id="score-area" style="display:none;margin-top:16px">
+      <div class="sbg"><div class="sbf" id="sbf" style="width:0%"></div></div>
+      <p class="ss" id="stxt"></p>
+      <button class="rb" onclick="resetQ()">Reset quiz</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var fbs=[
+  {c:"Correct. Six of nine items still in progress with three days left is a clear burn-down warning. The right response is to speak with the delivery facilitator today — not wait for the sprint review, extend the sprint, or bypass the facilitator with individual requests.",w:"Not quite. Six of nine items still in progress with three days left is a significant burn-down warning. The correct response is to speak with the delivery facilitator today to understand the cause — not to wait, extend the sprint, or ask individuals directly."},
+  {c:"Correct. At a velocity of four to five items per sprint, twelve remaining items requires two to three sprints. This is a data-based, defensible commitment — not optimism or excessive caution.",w:"Not quite. Velocity-based planning uses the team's actual pace to make realistic commitments. At four to five items per sprint, twelve items requires two to three sprints — not one (unrealistic) or four (overly cautious)."},
+  {c:"Correct. Items stuck in progress across multiple sprints are the most reliable leading indicator of a stalling project — almost always signalling an unresolved blocker, unclear requirements, or quietly deprioritized work. The other options are neutral or potentially misleading positive signals.",w:"Not quite. Running ceremonies, positive stakeholder feedback, and a growing backlog are not reliable stall indicators on their own. Items that remain in progress sprint after sprint without moving to done are the most consistently actionable warning sign."},
+  {c:"Correct. When managers respond to bad news punitively, they teach teams to hide problems. Team leads reporting positively to avoid consequences is a direct result of an unsafe reporting environment — the metrics are being managed rather than used honestly.",w:"Not quite. The pattern here is a management response problem, not a capability or format issue. When honest reporting is met with punishment, teams stop reporting honestly. The branch director's behavior is creating the climate where decorated metrics thrive."},
+  {c:"Correct. This answer is specific (three of five items completed), honest about the problem (two delayed), shows resolution, confirms the deadline, and names what Sprint 5 will deliver. It gives senior officials everything they need without vagueness or raw metric data they cannot interpret.",w:"Not quite. Vague statements, unresolved uncertainty, and velocity figures that senior officials cannot interpret are all weaker than a specific, honest, forward-looking summary. The best answer names what was done, what happened, how it was resolved, and what comes next."}
+];
+var answered=new Array(5).fill(false),scores=new Array(5).fill(null);
+function ans(el,q,correct){
+  if(answered[q])return;
+  answered[q]=true;scores[q]=correct;
+  var opts=el.parentElement.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    var h=o.getAttribute('onclick')||'';
+    var isThis=(o===el),isCorrect=h.indexOf(',true)')>-1;
+    if(isThis&&correct)o.classList.add('sc');
+    else if(isThis&&!correct)o.classList.add('sw');
+    else if(!correct&&isCorrect)o.classList.add('rv');
+  });
+  var fb=document.getElementById('fb'+q);
+  fb.textContent=correct?fbs[q].c:fbs[q].w;
+  fb.className='fb '+(correct?'correct':'wrong');
+  if(answered.every(function(a){return a;}))showScore();
+}
+function showScore(){
+  var t=scores.filter(function(s){return s===true;}).length,pct=Math.round(t/5*100);
+  document.getElementById('sbf').style.width=pct+'%';
+  var m=t===5?'Excellent — full marks! You are ready for Session 7.':t>=4?'Great work. Review any questions you missed before moving on.':t>=3?'Good effort. Re-read the guide sections for the concepts you missed.':'Consider re-reading the written guide before moving to Session 7.';
+  document.getElementById('stxt').textContent='You scored '+t+' out of 5 ('+pct+'%). '+m;
+  document.getElementById('score-area').style.display='block';
+}
+function resetQ(){
+  answered=new Array(5).fill(false);scores=new Array(5).fill(null);
+  document.querySelectorAll('.opt').forEach(function(o){o.className='opt';});
+  document.querySelectorAll('.fb').forEach(function(f){f.textContent='';f.className='fb';});
+  document.getElementById('score-area').style.display='none';
+  document.getElementById('sbf').style.width='0%';
+}
+var sAns=[false,false,false];
+function sc(stage,idx,q){
+  if(sAns[stage])return;
+  sAns[stage]=true;
+  var chs=document.querySelectorAll('#ss'+stage+' .ch');
+  chs.forEach(function(c,i){
+    if(i===idx){
+      if(q==='good')c.classList.add('cg');
+      else if(q==='ok')c.classList.add('co');
+      else c.classList.add('cp');
+    } else if(q!=='good'){
+      var h=c.getAttribute('onclick')||'';
+      if(h.indexOf("'good'")>-1)c.classList.add('rg');
+    }
+  });
+  var oc=document.getElementById('oc'+stage+'-'+idx);
+  if(oc)oc.classList.add('vis');
+  var nb=document.getElementById('nb'+stage);
+  if(nb)nb.classList.add('vis');
+  if(stage===2){
+    document.getElementById('sd2').classList.remove('active');
+    document.getElementById('sd2').classList.add('done');
+    setTimeout(function(){var d=document.getElementById('sc-done');if(d)d.style.display='block';},400);
+  }
+}
+function ns(n){
+  document.getElementById('ss'+(n-1)).style.display='none';
+  document.getElementById('sd'+(n-1)).classList.remove('active');
+  document.getElementById('sd'+(n-1)).classList.add('done');
+  document.getElementById('ss'+n).classList.add('active');
+  document.getElementById('sd'+n).classList.add('active');
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 2 — Key concepts: sprints, backlogs, and iterations</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#1a1a1a;background:#f5f4f0;padding:24px 16px}
+.page{max-width:780px;margin:0 auto;background:#fff;border-radius:12px;padding:28px 28px 40px;border:1px solid #e0ddd5}
+.badge{display:inline-flex;align-items:center;gap:7px;background:#EEEDFE;color:#3C3489;font-size:12px;font-weight:600;padding:4px 12px;border-radius:12px;margin-bottom:14px}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:#7F77DD}
+h1{font-size:22px;font-weight:600;margin:0 0 6px}
+.meta{font-size:13px;color:#6b6960;margin:0 0 24px;display:flex;gap:12px;flex-wrap:wrap}
+hr{border:none;border-top:1px solid #e8e6e0;margin:22px 0}
+.slbl{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9c9a92;margin:0 0 10px}
+.objs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin-bottom:22px}
+.obj{background:#EEEDFE;border-radius:8px;padding:11px 13px}
+.obj-n{font-size:11px;font-weight:600;color:#534AB7;margin:0 0 4px}
+.obj-t{font-size:12px;color:#3C3489;margin:0;line-height:1.45}
+.gb{margin-bottom:20px}
+.gb h3{font-size:16px;font-weight:600;margin:0 0 9px}
+.gb p{font-size:14px;color:#4a4a48;line-height:1.7;margin:0 0 9px}
+.gb p:last-child{margin:0}
+.pq{border-left:3px solid #7F77DD;padding:9px 15px;margin:12px 0;background:#EEEDFE;border-radius:0 8px 8px 0}
+.pq p{font-size:14px;color:#3C3489;margin:0;font-style:italic;line-height:1.55}
+.concept-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.cc{border-radius:8px;padding:13px 15px;border:1px solid #e0ddd5}
+.cc h4{font-size:13px;font-weight:600;margin:0 0 6px}
+.cc p{font-size:13px;margin:0;line-height:1.6}
+.cc.pur{background:#EEEDFE;border-color:#AFA9EC}
+.cc.pur h4{color:#3C3489}
+.cc.pur p{color:#534AB7}
+.cc.tel{background:#E1F5EE;border-color:#5DCAA5}
+.cc.tel h4{color:#085041}
+.cc.tel p{color:#0F6E56}
+.cc.amb{background:#FAEEDA;border-color:#EF9F27}
+.cc.amb h4{color:#633806}
+.cc.amb p{color:#854F0B}
+.cc.cor{background:#FAECE7;border-color:#F0997B}
+.cc.cor h4{color:#712B13}
+.cc.cor p{color:#993C1D}
+.sprint-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:14px 0}
+.sp{border-radius:8px;padding:12px 14px;border:1px solid #e0ddd5}
+.sp h4{font-size:13px;font-weight:600;margin:0 0 5px}
+.sp p{font-size:12px;color:#4a4a48;margin:0;line-height:1.5}
+.sp.plan{background:#E1F5EE;border-color:#5DCAA5}
+.sp.plan h4{color:#085041}
+.sp.work{background:#EEEDFE;border-color:#AFA9EC}
+.sp.work h4{color:#3C3489}
+.sp.rev{background:#FAEEDA;border-color:#EF9F27}
+.sp.rev h4{color:#633806}
+.sp.ret{background:#FAECE7;border-color:#F0997B}
+.sp.ret h4{color:#712B13}
+.backlog-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+.backlog-table th{text-align:left;padding:8px 10px;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#9c9a92;border-bottom:1px solid #e0ddd5}
+.backlog-table td{padding:9px 10px;border-bottom:1px solid #e0ddd5;color:#4a4a48;vertical-align:top;line-height:1.5}
+.backlog-table tr:last-child td{border-bottom:none}
+.pri{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;white-space:nowrap}
+.pri.hi{background:#FAECE7;color:#712B13}
+.pri.med{background:#FAEEDA;color:#633806}
+.pri.lo{background:#EAF3DE;color:#27500A}
+.story-card{border-radius:8px;border:1px solid #AFA9EC;background:#EEEDFE;padding:14px 16px;margin:14px 0}
+.st-lbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#534AB7;margin:0 0 8px}
+.story-fmt{font-family:monospace;font-size:13px;color:#3C3489;background:#fff;border:1px solid #AFA9EC;border-radius:6px;padding:10px 13px;margin:0 0 10px;line-height:1.6}
+.story-parts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sp2{background:#fff;border:1px solid #AFA9EC;border-radius:6px;padding:9px 11px}
+.sp2-lbl{font-size:10px;font-weight:600;color:#534AB7;text-transform:uppercase;letter-spacing:.06em;margin:0 0 3px}
+.sp2-txt{font-size:12px;color:#3C3489;margin:0;line-height:1.5}
+.dod-list{margin:12px 0 0;padding:0;list-style:none}
+.dod-item{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid #e0ddd5;font-size:14px;color:#4a4a48;line-height:1.5}
+.dod-item:last-child{border-bottom:none}
+.chk{width:16px;height:16px;border-radius:50%;background:#EAF3DE;border:1px solid #639922;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.chk-i{width:6px;height:6px;border-radius:50%;background:#639922}
+.tab-bar{display:flex;gap:4px;margin-bottom:18px;border-bottom:1px solid #e0ddd5}
+.tab{font-size:14px;padding:8px 13px;cursor:pointer;color:#6b6960;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-top:none;border-left:none;border-right:none;font-family:inherit;transition:color .15s}
+.tab:hover{color:#1a1a1a}
+.tab.active{color:#1a1a1a;border-bottom-color:#7F77DD;font-weight:600}
+.tp{display:none}
+.tp.active{display:block}
+.slide{background:#fff;border:1px solid #e0ddd5;border-radius:12px;padding:15px 17px;margin-bottom:8px}
+.sln{font-size:11px;color:#9c9a92;font-weight:600;margin:0 0 4px}
+.slt{font-size:15px;font-weight:600;margin:0 0 7px}
+.sln2{font-size:13px;color:#4a4a48;line-height:1.6;margin:0}
+.slb{margin:5px 0 0;padding-left:15px}
+.slb li{font-size:13px;color:#4a4a48;line-height:1.6;margin-bottom:2px}
+.opt{display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border-radius:8px;border:1px solid #e0ddd5;cursor:pointer;font-size:14px;color:#4a4a48;background:#fff;line-height:1.5;margin-bottom:6px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#b0ada5;background:#f8f7f4}
+.opt.sc{background:#EAF3DE;border-color:#639922;color:#27500A}
+.opt.sw{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.opt.rv{background:#EAF3DE;border-color:#639922;color:#27500A}
+.ol{font-size:12px;font-weight:600;min-width:17px;padding-top:1px;flex-shrink:0}
+.qb{margin-bottom:20px}
+.qt{font-size:14px;font-weight:600;margin:0 0 9px;line-height:1.5}
+.qn{color:#9c9a92;font-weight:400}
+.fb{font-size:13px;margin:7px 0 0;padding:10px 11px;border-radius:8px;line-height:1.5}
+.fb.correct{background:#EAF3DE;color:#27500A}
+.fb.wrong{background:#FCEBEB;color:#791F1F}
+.sbg{height:8px;background:#f0ede8;border-radius:4px;overflow:hidden;border:1px solid #e0ddd5;margin:14px 0 6px}
+.sbf{height:100%;background:#7F77DD;border-radius:4px;transition:width .5s}
+.ss{font-size:14px;color:#4a4a48;margin:0}
+.rb{font-size:13px;padding:5px 13px;border-radius:8px;border:1px solid #d0cdc5;background:#fff;color:#4a4a48;cursor:pointer;margin-top:4px}
+.rb:hover{background:#f8f7f4}
+@media(max-width:600px){.objs{grid-template-columns:1fr 1fr}.concept-grid{grid-template-columns:1fr}.sprint-row{grid-template-columns:1fr 1fr}.story-parts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="badge"><div class="dot"></div>Session 2 of 8</div>
+  <h1>Key concepts: sprints, backlogs, and iterations</h1>
+  <div class="meta"><span>Phase 1: Foundations</span><span>·</span><span>20 min</span><span>·</span><span>All staff and managers</span></div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('guide',this)">Written guide</button>
+    <button class="tab" onclick="showTab('slides',this)">Slide deck outline</button>
+    <button class="tab" onclick="showTab('quiz',this)">Knowledge check</button>
+  </div>
+
+  <!-- GUIDE -->
+  <div id="tab-guide" class="tp active">
+    <div class="slbl">Learning objectives</div>
+    <div class="objs">
+      <div class="obj"><div class="obj-n">Objective 1</div><p class="obj-t">Explain what a sprint is and how it applies to policy and program work</p></div>
+      <div class="obj"><div class="obj-n">Objective 2</div><p class="obj-t">Describe a product backlog and how it differs from a task list</p></div>
+      <div class="obj"><div class="obj-n">Objective 3</div><p class="obj-t">Write a basic user story in a government delivery context</p></div>
+      <div class="obj"><div class="obj-n">Objective 4</div><p class="obj-t">Define "definition of done" and explain why it matters in a compliance environment</p></div>
+    </div>
+    <hr>
+    <div class="slbl">Guide content</div>
+
+    <div class="gb">
+      <h3>The sprint: your basic unit of work</h3>
+      <p>A sprint is a fixed, short period of focused work — typically two to four weeks — at the end of which the team produces something concrete and reviewable. Think of it as a structured work cycle with a clear start, a clear end, and a specific goal.</p>
+      <p>In program and policy work, a sprint goal might be:</p>
+      <div class="concept-grid">
+        <div class="cc tel"><h4>Program delivery example</h4><p>Draft eligibility criteria for the new housing assistance stream and have them reviewed by two regional delivery partners by end of sprint.</p></div>
+        <div class="cc pur"><h4>Policy development example</h4><p>Complete the options analysis section of the regulatory proposal and incorporate feedback from the legal services unit.</p></div>
+        <div class="cc amb"><h4>Stakeholder engagement example</h4><p>Develop and test a consultation survey with three community organizations and produce a summary of early findings.</p></div>
+        <div class="cc cor"><h4>Internal process example</h4><p>Map the current grant assessment workflow, identify the top three bottlenecks, and present findings to the branch director.</p></div>
+      </div>
+      <p>The sprint is not the same as a deadline. A deadline says "finish everything by this date." A sprint says "what is the most valuable piece of work we can complete and review in the next two weeks?" It focuses effort and creates a natural rhythm of progress.</p>
+    </div>
+
+    <div class="gb">
+      <h3>The sprint cycle: four moments that matter</h3>
+      <p>Every sprint follows the same four-part structure. These are brief, purposeful touchpoints — not lengthy meetings.</p>
+      <div class="sprint-row">
+        <div class="sp plan"><h4>Sprint planning</h4><p>What will we achieve this sprint, and how? ~1–2 hrs at the start.</p></div>
+        <div class="sp work"><h4>The work</h4><p>2–4 weeks of focused delivery against the sprint goal.</p></div>
+        <div class="sp rev"><h4>Sprint review</h4><p>Show what was completed. Gather feedback. ~1 hr at the end.</p></div>
+        <div class="sp ret"><h4>Retrospective</h4><p>How did we work? What will we improve? ~45 min.</p></div>
+      </div>
+      <p>The retrospective is particularly powerful in government environments because it gives staff a structured, safe channel to raise process issues — bureaucratic blockers, unclear direction, workload imbalances — that often go unaddressed in traditional hierarchical settings.</p>
+    </div>
+
+    <div class="gb">
+      <h3>The backlog: not a to-do list</h3>
+      <p>A product backlog is a prioritized list of all the work needed to achieve the program or project's goals. It is the team's single source of truth for what needs to be done — but it is not a static task list assigned by a manager. It is a living document, owned collectively and continuously refined.</p>
+      <p>The critical difference is prioritization. Everything on a backlog has an order. The most important work sits at the top and is well-defined. Work further down is less detailed — it will be refined as the team gets closer to it. This is called "just-in-time" planning: you invest planning effort when you need it, not months in advance.</p>
+      <div class="slbl" style="margin-top:16px">Example backlog — grants program redesign</div>
+      <table class="backlog-table">
+        <thead><tr><th>Priority</th><th>Work item</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pri hi">High</span></td><td>Draft revised eligibility criteria for ministerial review</td><td>In current sprint</td></tr>
+          <tr><td><span class="pri hi">High</span></td><td>Consult with three peak bodies on proposed program changes</td><td>In current sprint</td></tr>
+          <tr><td><span class="pri med">Medium</span></td><td>Update the applicant assessment guide to reflect new criteria</td><td>Next sprint</td></tr>
+          <tr><td><span class="pri med">Medium</span></td><td>Develop training materials for assessment officers</td><td>Next sprint</td></tr>
+          <tr><td><span class="pri lo">Low</span></td><td>Review and update program FAQ on the public website</td><td>Backlog — to be refined</td></tr>
+          <tr><td><span class="pri lo">Low</span></td><td>Archive superseded policy documents</td><td>Backlog — to be refined</td></tr>
+        </tbody>
+      </table>
+      <p>Notice that the high-priority items are specific and actionable. The lower-priority items are broader — they will be broken down and refined when they move up the order. This prevents teams from spending time planning work they may never reach, or that may change before they get to it.</p>
+    </div>
+
+    <div class="gb">
+      <h3>User stories: putting people at the centre</h3>
+      <p>A user story is a short description of a piece of work written from the perspective of the person it affects. The standard format is:</p>
+      <div class="story-card">
+        <div class="st-lbl">User story format</div>
+        <div class="story-fmt">"As a [role or person], I need [something] so that [reason or outcome]."</div>
+        <div class="story-parts">
+          <div class="sp2"><div class="sp2-lbl">Who</div><p class="sp2-txt">The person affected — a citizen, a program officer, a policy analyst, a minister's office</p></div>
+          <div class="sp2"><div class="sp2-lbl">What</div><p class="sp2-txt">The specific capability or information they need</p></div>
+          <div class="sp2"><div class="sp2-lbl">Why</div><p class="sp2-txt">The outcome or value it delivers — this keeps work connected to purpose</p></div>
+        </div>
+      </div>
+      <p>Here are four government context examples:</p>
+      <div class="concept-grid">
+        <div class="cc pur"><h4>Program applicant</h4><p>"As an applicant for the community infrastructure grant, I need clear eligibility criteria so that I can quickly determine whether my project qualifies before investing time in an application."</p></div>
+        <div class="cc tel"><h4>Assessment officer</h4><p>"As a grant assessment officer, I need an updated scoring rubric that reflects the new policy criteria so that I can assess applications consistently across the team."</p></div>
+        <div class="cc amb"><h4>Policy analyst</h4><p>"As a policy analyst, I need consolidated stakeholder feedback from the consultation process so that I can identify the key issues to address in the options paper."</p></div>
+        <div class="cc cor"><h4>Branch director</h4><p>"As a branch director, I need a fortnightly sprint summary so that I can report program progress to the Deputy Minister without needing to attend team working sessions."</p></div>
+      </div>
+    </div>
+
+    <div class="gb">
+      <h3>Definition of done: why it matters in government</h3>
+      <p>A "definition of done" (DoD) is a shared agreement within the team about what it means for a piece of work to be truly complete — not just drafted, but finished to the standard required. This is especially important in government work, where compliance, accuracy, and audit-readiness are non-negotiable.</p>
+      <div class="pq"><p>Without a definition of done, "done" means something different to every person on the team. With it, everyone knows exactly what standard must be met before work moves forward.</p></div>
+      <p>A definition of done for a policy options paper might include:</p>
+      <ul class="dod-list">
+        <li class="dod-item"><div class="chk"><div class="chk-i"></div></div>All three options have been developed to the same level of detail</li>
+        <li class="dod-item"><div class="chk"><div class="chk-i"></div></div>Legal services has reviewed and provided written clearance</li>
+        <li class="dod-item"><div class="chk"><div class="chk-i"></div></div>Financial implications have been confirmed with the finance team</li>
+        <li class="dod-item"><div class="chk"><div class="chk-i"></div></div>The document has been formatted to the departmental standard</li>
+        <li class="dod-item"><div class="chk"><div class="chk-i"></div></div>The Director General has been briefed and approved the paper for submission</li>
+      </ul>
+      <p>Each team should establish its own definition of done at the start of a project. It can be updated at retrospectives as the team learns what "good" actually requires in practice.</p>
+    </div>
+
+    <div class="gb">
+      <h3>Putting it together: how a sprint flows</h3>
+      <div style="background:#f8f7f4;border:1px solid #e0ddd5;border-radius:8px;padding:14px 16px;margin:12px 0">
+        <p style="font-size:13px;color:#4a4a48;margin:0;line-height:1.7"><strong>Day 1 — Sprint planning:</strong> The team selects the top two user stories from the backlog. They confirm the definition of done for each. Sprint goal: "Complete the stakeholder analysis and present findings to the branch."<br><br><strong>Days 2–9 — The work:</strong> Team members work on their assigned tasks. A brief daily check-in (15 minutes) keeps everyone aligned and surfaces blockers early.<br><br><strong>Day 10 — Sprint review:</strong> The team presents completed work to the branch director and two policy leads. Feedback is captured and new backlog items are added if needed.<br><br><strong>Day 10 — Retrospective:</strong> The team spends 45 minutes on three questions: What worked well? What slowed us down? What will we change next sprint?</p>
+      </div>
+      <div class="pq"><p>The sprint does not end with a perfect product — it ends with a reviewable, improvable piece of work and a team that is slightly better than it was two weeks ago.</p></div>
+    </div>
+  </div>
+
+  <!-- SLIDES -->
+  <div id="tab-slides" class="tp">
+    <div class="slbl">Slide deck — facilitator outline (9 slides, ~25 min facilitated)</div>
+    <div class="slide"><div class="sln">Slide 1 — Title</div><div class="slt">Sprints, backlogs, and iterations: the building blocks of agile delivery</div><p class="sln2">Session 2 of 8. 20 min self-paced / 25 min facilitated. Facilitator note: briefly recap Session 1 — "Last session we talked about why agile matters. Today we look at the four core mechanics you will use every day."</p></div>
+    <div class="slide"><div class="sln">Slide 2 — The sprint</div><div class="slt">The sprint: a focused work cycle with a clear goal</div><p class="sln2">Define a sprint: a fixed period (2–4 weeks) with a single, achievable goal. Emphasize that the sprint is not a deadline — it is a rhythm. Show the four examples from the guide (program, policy, stakeholder, internal process) as four tiles. Facilitator: ask participants which type of sprint goal sounds most familiar to their own work.</p></div>
+    <div class="slide"><div class="sln">Slide 3 — The sprint cycle</div><div class="slt">Four moments in every sprint</div><p class="sln2">Show the four-phase sprint cycle as a horizontal flow: Planning → Work → Review → Retrospective. Include estimated time for each. Key message: none of these are long meetings — the whole overhead is roughly half a day per sprint. Address the concern that "we don't have time for all these meetings" by showing the time investment is small relative to the clarity gained.<ul class="slb"><li>Sprint planning: 1–2 hrs</li><li>Daily check-in: 15 min</li><li>Sprint review: 1 hr</li><li>Retrospective: 45 min</li></ul></p></div>
+    <div class="slide"><div class="sln">Slide 4 — The backlog</div><div class="slt">The backlog: your team's single source of truth</div><p class="sln2">Introduce the backlog as a prioritized, living list — not a static task list. Show the sample backlog table from the guide (grants program example). Key message: the backlog is not assigned top-down; it is owned collectively and continuously refined. Facilitator: ask whether teams currently have a shared, visible list of all work to be done — and whether it is prioritized.</p></div>
+    <div class="slide"><div class="sln">Slide 5 — Activity: backlog prioritization</div><div class="slt">Activity: what would your team's backlog look like?</div><p class="sln2">Give participants 5 minutes to individually list 4–6 pieces of current or upcoming work. Then ask: if you could only complete two of these in the next two weeks, which two would have the most impact? Debrief by asking one or two participants to share their top two and their reasoning. This exercise often reveals that teams carry a large amount of low-value work without realizing it.</p></div>
+    <div class="slide"><div class="sln">Slide 6 — User stories</div><div class="slt">User stories: writing work from the outside in</div><p class="sln2">Introduce the user story format: "As a [role], I need [something] so that [outcome]." Show all four examples from the guide. Key message: user stories keep work connected to the people it serves. Facilitator: walk through the applicant example in detail, then invite participants to try writing one for their own context.</p></div>
+    <div class="slide"><div class="sln">Slide 7 — Activity: write a user story</div><div class="slt">Activity: draft one user story for your team</div><p class="sln2">Give participants 4 minutes to write one user story for a piece of work their team is currently doing. Invite two or three volunteers to share. Common coaching points: "I need" should be specific and actionable; "so that" should name a real outcome. Facilitator: write two or three live examples on the whiteboard as participants share.</p></div>
+    <div class="slide"><div class="sln">Slide 8 — Definition of done</div><div class="slt">Definition of done: shared standards in a compliance environment</div><p class="sln2">Introduce the definition of done as a team agreement on what "complete" means. Show the policy options paper example from the guide. Key message: in government, "done" is not just drafted — it has been reviewed, cleared, and meets the compliance standard. Facilitator: ask "what does 'done' mean for the last piece of work your team delivered?"</p></div>
+    <div class="slide"><div class="sln">Slide 9 — Close and preview</div><div class="slt">Putting it together — and what's next</div><p class="sln2">Briefly walk through how a full sprint connects all four concepts: backlog → sprint goal → user stories → work → review against definition of done → retrospective. Preview Session 3: "Now that we know the building blocks, next session we look at how to use them inside a government environment that also has mandatory waterfall structures." Direct participants to the knowledge check.</p></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="tab-quiz" class="tp">
+    <div class="slbl">Knowledge check — 5 questions</div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q1. </span>A program team is planning their first sprint. Which of the following is the best sprint goal?</p>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">A</span>Complete all outstanding work on the program redesign project.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">B</span>Have several meetings with stakeholders and document some feedback.</div>
+      <div class="opt" onclick="ans(this,0,true)"><span class="ol">C</span>Draft revised eligibility criteria and have them reviewed by two delivery partners by end of the two-week sprint.</div>
+      <div class="opt" onclick="ans(this,0,false)"><span class="ol">D</span>Begin work on the program assessment guide, training materials, and updated website content.</div>
+      <div class="fb" id="fb0"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q2. </span>What is the key difference between a product backlog and a traditional project task list?</p>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">A</span>A backlog only contains work that has already been approved by senior management.</div>
+      <div class="opt" onclick="ans(this,1,true)"><span class="ol">B</span>A backlog is a prioritized, living list owned by the team, with the most important work detailed at the top and lower-priority work refined as it moves up.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">C</span>A backlog is a fixed list set at the start of the project and not changed until delivery is complete.</div>
+      <div class="opt" onclick="ans(this,1,false)"><span class="ol">D</span>A backlog is a record of work that has already been completed.</div>
+      <div class="fb" id="fb1"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q3. </span>Which of the following best demonstrates the user story format applied to a policy context?</p>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">A</span>"Complete the regulatory options paper by 30 June."</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">B</span>"The policy team should consult stakeholders and document findings."</div>
+      <div class="opt" onclick="ans(this,2,true)"><span class="ol">C</span>"As a policy analyst, I need consolidated stakeholder feedback so that I can identify the key issues to address in the options paper."</div>
+      <div class="opt" onclick="ans(this,2,false)"><span class="ol">D</span>"Stakeholder consultation is a project requirement and must be completed before drafting begins."</div>
+      <div class="fb" id="fb2"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q4. </span>A grants team finishes drafting an updated assessment guide. One team member says the work is done. Another disagrees — she says it still needs legal review and formatting to the departmental standard. What is the most likely cause of this disagreement?</p>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">A</span>The team has too many items in their backlog.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">B</span>The sprint goal was not specific enough.</div>
+      <div class="opt" onclick="ans(this,3,true)"><span class="ol">C</span>The team does not have an agreed definition of done for this type of deliverable.</div>
+      <div class="opt" onclick="ans(this,3,false)"><span class="ol">D</span>The retrospective was not held at the end of the previous sprint.</div>
+      <div class="fb" id="fb3"></div>
+    </div>
+
+    <div class="qb">
+      <p class="qt"><span class="qn">Q5. </span>Which sprint ceremony is specifically designed to improve how the team works together, rather than reviewing the work itself?</p>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">A</span>Sprint planning</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">B</span>Sprint review</div>
+      <div class="opt" onclick="ans(this,4,false)"><span class="ol">C</span>Daily check-in</div>
+      <div class="opt" onclick="ans(this,4,true)"><span class="ol">D</span>Retrospective</div>
+      <div class="fb" id="fb4"></div>
+    </div>
+
+    <div id="score-area" style="display:none;margin-top:16px">
+      <div class="sbg"><div class="sbf" id="sbf" style="width:0%"></div></div>
+      <p class="ss" id="stxt"></p>
+      <button class="rb" onclick="resetQ()">Reset quiz</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var fbs=[
+  {c:"Correct. A strong sprint goal is specific, achievable within the sprint timeframe, and has a clear endpoint — in this case, a draft reviewed by external partners.",w:"Not quite. A good sprint goal is specific and achievable within the sprint window. 'Complete all outstanding work' is too broad, and tackling multiple unrelated deliverables at once dilutes focus."},
+  {c:"Correct. A backlog is prioritized, living, and team-owned. High-priority items are well-defined; lower items are refined as they approach the top. It is not a static, manager-assigned task list.",w:"Not quite. A backlog is distinct from a task list because it is prioritized, continuously refined, and owned collectively by the team — not assigned from the top down or fixed at the start of a project."},
+  {c:"Correct. This follows the user story format — a named role, a specific need, and a clear outcome. It connects the work to the person it serves and the value it delivers.",w:"Not quite. The user story format requires three parts: a role ('as a...'), a specific need ('I need...'), and a purpose ('so that...'). Deadlines and process requirements are not user stories."},
+  {c:"Correct. When two team members disagree about whether work is done, it almost always means the team has not established a shared definition of done for that deliverable type.",w:"Not quite. The disagreement here is about what standard 'done' requires — not about backlog size, sprint goals, or retrospectives. The fix is to establish a shared definition of done."},
+  {c:"Correct. The retrospective is specifically focused on how the team works — processes, collaboration, blockers — not on reviewing deliverables. That is what the sprint review is for.",w:"Not quite. The retrospective is the ceremony dedicated to team process improvement. The sprint review looks at the work itself; planning and check-ins focus on what is being done and how."}
+];
+var answered=new Array(5).fill(false),scores=new Array(5).fill(null);
+function ans(el,q,correct){
+  if(answered[q])return;
+  answered[q]=true;scores[q]=correct;
+  var opts=el.parentElement.querySelectorAll('.opt');
+  opts.forEach(function(o){
+    var h=o.getAttribute('onclick')||'';
+    var isThis=(o===el),isCorrect=h.indexOf(',true)')>-1;
+    if(isThis&&correct)o.classList.add('sc');
+    else if(isThis&&!correct)o.classList.add('sw');
+    else if(!correct&&isCorrect)o.classList.add('rv');
+  });
+  var fb=document.getElementById('fb'+q);
+  fb.textContent=correct?fbs[q].c:fbs[q].w;
+  fb.className='fb '+(correct?'correct':'wrong');
+  if(answered.every(function(a){return a;}))showScore();
+}
+function showScore(){
+  var t=scores.filter(function(s){return s===true;}).length,pct=Math.round(t/5*100);
+  document.getElementById('sbf').style.width=pct+'%';
+  var m=t===5?'Excellent — full marks! You are ready for Session 3.':t>=4?'Great work. Review any questions you missed before moving on.':t>=3?'Good effort. Re-read the guide sections for the concepts you missed.':'Consider re-reading the written guide before moving to Session 3.';
+  document.getElementById('stxt').textContent='You scored '+t+' out of 5 ('+pct+'%). '+m;
+  document.getElementById('score-area').style.display='block';
+}
+function resetQ(){
+  answered=new Array(5).fill(false);scores=new Array(5).fill(null);
+  document.querySelectorAll('.opt').forEach(function(o){o.className='opt';});
+  document.querySelectorAll('.fb').forEach(function(f){f.textContent='';f.className='fb';});
+  document.getElementById('score-area').style.display='none';
+  document.getElementById('sbf').style.width='0%';
+}
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
